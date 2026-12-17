@@ -1,0 +1,32 @@
+{
+  "_fixture_note": "FIXTURE - hand-written for offline tests and UI development. NOT LLM output.",
+  "rules": [
+    {
+      "provision_id": "BCOBS 2.2.1R",
+      "provision_type": "R",
+      "source_quote": "A firm or other provider must take reasonable steps to ensure that a communication, financial promotion or payment service or electronic money promotion is fair, clear and not misleading.",
+      "requirement": "The promotion must be fair, clear and not misleading.",
+      "test_question": "Taken as a whole, could the copy mislead a reasonable recipient about the service?",
+      "applies_when": "Any payment service or e-money promotion.",
+      "evidence_needed": null
+    },
+    {
+      "provision_id": "BCOBS 2.2.5G",
+      "provision_type": "G",
+      "source_quote": "should not describe a feature of a product or service as \"guaranteed\", \"protected\" or \"secure\", or use a similar term unless:",
+      "requirement": "Terms like 'guaranteed', 'protected' or 'secure' need to be accurate and supported by clear, prominent information.",
+      "test_question": "Does the copy use 'guaranteed', 'protected', 'secure' or a similar term without the information needed to make it fair, clear and not misleading?",
+      "applies_when": "The copy uses such a term.",
+      "evidence_needed": "What protection or guarantee actually applies to customer funds."
+    },
+    {
+      "provision_id": "BCOBS 2.3.1AR(1)",
+      "provision_type": "R",
+      "source_quote": "includes the name of the provider;",
+      "requirement": "The promotion must name the provider.",
+      "test_question": "Does the copy name the firm providing the service?",
+      "applies_when": "Any payment service or e-money promotion.",
+      "evidence_needed": null
+    }
+  ]
+}

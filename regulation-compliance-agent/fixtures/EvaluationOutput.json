@@ -1,0 +1,31 @@
+{
+  "_fixture_note": "FIXTURE - hand-written for offline tests and UI development. NOT LLM output.",
+  "scope_assessment": {
+    "product_type": "International money transfer (payment service)",
+    "source_covers_product": "yes",
+    "note": "The source covers payment service promotions, which this copy is."
+  },
+  "findings": [
+    {
+      "rule_id": "R01",
+      "status": "potential_concern",
+      "marketing_evidence": ["instantly, with zero fees and guaranteed best exchange rates"],
+      "reasoning": "Absolute speed, fee and rate claims with no qualification could mislead about what a typical customer gets.",
+      "missing_information": "Actual transfer times, fee structure and exchange-rate margins."
+    },
+    {
+      "rule_id": "R02",
+      "status": "potential_concern",
+      "marketing_evidence": ["Your money is 100% secure."],
+      "reasoning": "'Secure' is used without explaining what protection applies.",
+      "missing_information": "Whether funds are safeguarded and how."
+    },
+    {
+      "rule_id": "R03",
+      "status": "no_concern_identified",
+      "marketing_evidence": ["SwiftPay International Transfers."],
+      "reasoning": "The provider is named.",
+      "missing_information": null
+    }
+  ]
+}

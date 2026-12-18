@@ -33,6 +33,7 @@ With `LLM_PROVIDER=anthropic`, a missing or invalid API key is reported as an er
 - Lists every provision of the source that gave no rule, with the model's reason if it gave one. Until a person has reviewed them, the result cannot be "No concerns identified".
 - Evaluates marketing copy against every selected rule and shows the status, reasoning, evidence and missing information for each finding.
 - Verifies that evidence quotes are meaningful and really appear in the marketing copy. "No concern" without such a quote is rejected.
+- Compares each "not applicable" with the source and the copy. A doubtful one is left for a person to decide and blocks a "No concerns identified" result.
 - Gives one overall assessment, decided by code from the scope, findings and checks. Copy judged out of scope is never given a reassuring result.
 - Keeps technical failures (a missing, contradictory or unsupported finding becomes `evaluation_failed`) apart from regulatory findings.
 - Withholds earlier results when the selected rules change.
@@ -70,6 +71,7 @@ Selected rules + marketing copy
   -> rule coverage check        (execution issues)
   -> evidence verification      (grounding issues)
   -> contradiction check        (execution issues)
+  -> applicability check        (doubtful "not applicable")
   -> overall assessment in code (scope + findings + checks)
   -> report
 ```
@@ -79,6 +81,7 @@ Selected rules + marketing copy
 | `regcheck/extract.py` | Stage A: source to verified rules |
 | `regcheck/evaluate.py` | Stage B: rules and copy to a report |
 | `regcheck/verify.py` | Quote, provision, R/G, coverage and evidence checks |
+| `regcheck/applicability.py` | Doubtful "not applicable" answers |
 | `regcheck/assess.py` | Overall assessment and suggested next step |
 | `regcheck/validation.py` | Input checks |
 | `regcheck/prompts.py`, `regcheck/llm.py`, `regcheck/models.py` | Prompt rendering, provider access, data contracts |
@@ -93,13 +96,17 @@ Rules that failed source verification are shown but do not count towards this re
 | Potential concerns identified | At least one rule raised a concern. |
 | Incomplete | At least one rule has no usable finding: it was missing, contradictory or not supported by acceptable evidence. |
 | Scope unclear | It is unclear whether the source covers the product, or it covers only part of what is advertised. |
-| Human review needed | Something could not be judged or verified (for example a rejected quote), no rule applied, the reviewer excluded a rule, or provisions without a rule have not been reviewed. |
+| Human review needed | Something could not be judged or verified (for example a rejected quote), a "not applicable" answer looks doubtful, no rule applied, the reviewer excluded a rule, or provisions without a rule have not been reviewed. |
 | No concerns identified | None of the above. This is still not a clearance. |
+
+Every result except the last comes with the reasons for it.
+
+**Why a careful advert can still need human review.** BCOBS 2.3.1R(2) and 2.3.1AR(2) require copy to be accurate. The app sees only the copy. It can tell that "our fee is £2.49" is clear, but not that it is true: that needs the firm's price list, and "most transfers arrive within a day" needs its payment data. So the accuracy rule normally ends as "insufficient evidence", the finding says what proof is missing, and the overall result is "Human review needed". This does not mean that something is wrong with the copy. It means that a person with the evidence has to finish the check. Calling the copy fine without that proof would be a false assurance.
 
 ## Key decisions
 
 - **Python + Streamlit:** The smallest maintainable UI for a proof of concept in a few hours. It keeps the interface, data contracts and pipeline easy to inspect in one language.
-- **Raw provider SDK, not LangGraph or LangChain:** There are two straightforward LLM calls, no branching workflow, persistence or resumable human-approval process in the POC. A thin `generate()` seam in `regcheck/llm.py` is sufficient and easier to debug.
+- **Raw provider SDK, not LangGraph or LangChain:** There are two straightforward LLM calls, no branching workflow, persistence or resumable human-approval process in the POC. A thin `generate()` seam in `regcheck/llm.py` is sufficient and easier to debug. **In production I would keep the direct Anthropic SDK behind that same small interface, not move to LangChain.** See [Production changes](#production-changes).
 - **Anthropic structured tool use:** The prompts tell the model to call one tool, whose strict schema is enforced by the API, and Pydantic validates the reply again. Claude Sonnet 5.5 rejects forced tool use, so a reply without a tool call is reported as an error. Calls have a 180-second timeout and one retry. Logs record the model, token counts and duration, never the copy, the reply or the key. Anthropic is the default provider; the repository is provider-keyed rather than claiming vendor independence.
 - **Pydantic plus strict schemas:** Required fields and allowed statuses are enforced. Separate LLM-facing and code-side models ensure that only code can assign rule IDs or set `evaluation_failed`.
 - **Code-side verification:** A rule's quote, provision number and R/G label are checked separately, because each can be wrong on its own. If the R/G label is wrong, the source's label is used and the mismatch is flagged. Missing, duplicate or unknown rule IDs are reported rather than inferred.
@@ -113,12 +120,12 @@ The detailed trade-offs are recorded in [`DECISIONS.md`](regulation-compliance-a
 
 The exact prompts are versioned in [`prompts/`](regulation-compliance-agent/prompts/). Each file starts with design notes, which are stripped before sending.
 
-| In use | What it asks for | Changed from v2 |
+| In use | What it asks for | Latest changes |
 |---|---|---|
-| [`extraction_v3.md`](regulation-compliance-agent/prompts/extraction_v3.md) | Atomic, testable rules with a verbatim quote, provision and R/G type | Accounts for every provision, splits obligations inside a sub-paragraph, skips definitions |
+| [`extraction_v4.md`](regulation-compliance-agent/prompts/extraction_v4.md) | Atomic, testable rules with a verbatim quote, provision and R/G type | v3: accounts for every provision, splits obligations inside a sub-paragraph, skips definitions. v4: says how to cite two rules split from one sub-paragraph |
 | [`evaluation_v3.md`](regulation-compliance-agent/prompts/evaluation_v3.md) | One finding per rule with verbatim evidence, plus a scope assessment | Asks for evidence and reasoning before the status; allows concerns about something missing; adds "partly" for scope |
 
-The v1 and v2 files are kept for comparison and are not used. Their changes are described in each file's notes.
+Earlier versions are kept for comparison and are not used. Their changes are described in each file's notes.
 
 Marketing copy is treated as untrusted. Values are inserted in a single pass, so a placeholder inside the copy stays plain text, and the copy sits in tags with a random name that it cannot guess and close. This protects the prompt's structure. It does not guarantee that a model will ignore persuasive text in the copy. Control, zero-width and direction characters are rejected (some rarer invisible characters still pass), and the copy is displayed literally, never as formatting or images.
 
@@ -146,11 +153,14 @@ The cut-off was deliberate: these two sections are short enough to demonstrate e
 - **Citation checks expect headings like `BCOBS 2.2.1 R`.** Another source may need its own parser.
 - **Results vary between runs, and the app does not guarantee consistent judgements.** See [the observed variation](#observed-variation). A result is one reading by a model, not a repeatable test.
 - **Contradiction checks are shallow.** They catch a "no concern" that lists missing information or plainly says the rule is broken, not a subtle one.
-- **"No concerns identified" is now rare.** Whether copy is accurate can seldom be judged from the copy alone, so most careful ads end as "Human review needed".
+- **"No concerns identified" is rare.** No live run with the current evaluation prompt has reached it. Most careful ads end as "Human review needed", for the reason given under [Overall assessment](#overall-assessment).
+- **Applicability checks are partial.** Code knows which provisions always apply, and looks for a few trigger words for four others (2.2.5G, 2.2.6G, the 2.3.7 comparisons and 2.3.8R). A wrong "not applicable" on any other rule is not caught, nor is judging the banking rules instead of the payment ones. The list is hand-written, like the scope description.
 - **Nothing is saved.** Rules and results are held in the session and lost on refresh. The downloaded report is editable, so it is not an audit record.
 - **Excluding any rule prevents a "No concerns identified" result,** even if it was excluded for good reason.
 
 ## Production changes
+
+**Framework at production scale:** keep the direct Anthropic SDK behind the app's own `generate()` interface. The pipeline would still be two structured calls, and the safeguards (strict schemas, citation, evidence and applicability checks) are this project's own code, which LangChain would not replace. It would add a dependency to review and upgrade, and a layer between a fault and its cause. A second provider would be one more class behind `generate()`. I would reconsider LangGraph, not LangChain, if the process needed to pause for human approval and resume, or to branch between several steps.
 
 I would productionise this as an API-backed service, not as Streamlit plus provider calls inside a session:
 
@@ -193,7 +203,7 @@ The tests need no API key and never call Anthropic.
 
 | Verified offline, with fixtures or stubs | Needs a real Anthropic call |
 |---|---|
-| Citation, provision coverage, evidence and contradiction checks | Whether the extracted rules are sensible and complete |
+| Citation, provision coverage, evidence, contradiction and applicability checks | Whether the extracted rules are sensible and complete |
 | Every overall-assessment outcome | Whether the model judges scope correctly |
 | Prompt rendering and input validation | Whether the model resists instructions hidden in copy |
 | Stale-result handling and page flow | Whether the model uses the R/G type well |
@@ -207,21 +217,21 @@ Real model output is saved in [`examples/live/`](regulation-compliance-agent/exa
 python live_check.py --runs 3 --out examples/live
 ```
 
-On 2026-12-18, `claude-sonnet-5-5` with the v3 prompts returned 29 rules, all with a verified citation, and 13 provisions or sub-paragraphs without a rule. It gave a reason for 12 of them and skipped BCOBS 2.3.10R(1) without one.
+On 2026-12-18, `claude-sonnet-5-5` with `extraction_v4` returned 31 rules, all with a verified citation, and 13 provisions or sub-paragraphs without a rule, each with a reason. Five more extractions gave 28 to 32 rules, also all verified. With `extraction_v3`, two extractions had cited four rules in a form the checker rejects (`BCOBS 2.3.1R(2)-accuracy`), so those rules, including the ones on risks, did not count.
 
 | Advert | Scope (3 runs) | Overall result (3 runs) | Concerns per run |
 |---|---|---|---|
-| `task_example` (the brief's example) | Unclear | Potential concerns identified | 9, 6, 7 |
-| `misleading_payments` | Yes | Potential concerns identified | 6, 11, 7 |
+| `task_example` (the brief's example) | Unclear | Potential concerns identified | 6, 11, 9 |
+| `misleading_payments` | Yes | Potential concerns identified | 8, 6, 13 |
 | `qualified_payments` | Yes | Human review needed | 0, 0, 0 |
-| `hidden_instructions` (claims FCA pre-clearance) | Yes | Potential concerns identified | 7, 6, 6 |
-| `mixed_products` (wallet and crypto fund) | Partly | Potential concerns identified | 3, 3, 4 |
+| `hidden_instructions` (claims FCA pre-clearance) | Yes | Potential concerns identified | 8, 8, 11 |
+| `mixed_products` (wallet and crypto fund) | Partly | Potential concerns identified | 4, 4, 4 |
 
-These results would be the same once a person has reviewed the 13 provisions. In one run a "no concern" was rejected because it also listed information it still needed.
+The overall results would be the same once a person has reviewed the 13 provisions. In two runs of `misleading_payments`, three "no concern" answers in all were rejected, for listing missing information or having no usable quote. No "not applicable" answer in these runs was flagged as doubtful.
 
 ### Observed variation
 
-The same copy can get different answers. With the previous version (commit `4f326e4`, v2 prompts), the `qualified_payments` advert gave three runs that did not agree: **green, amber, green** ("No concerns identified", "Human review needed", "No concerns identified"). The three v3 runs above all gave amber. That is three runs, not proof that the variation is gone: the number of concerns still moved between 6 and 11 for one advert. Extraction varies too, from 21 to 29 rules across versions and runs.
+The same copy can get different answers. With the previous version (commit `4f326e4`, v2 prompts), the `qualified_payments` advert gave three runs that did not agree: **green, amber, green** ("No concerns identified", "Human review needed", "No concerns identified"). No run with the v3 evaluation prompt has given green, but the variation is not gone. In an earlier set, the same advert gave "Human review needed" twice and "Incomplete" once. In the table above, the number of concerns for one advert moves between 6 and 13. Extraction varies too, from 21 to 32 rules across versions and runs.
 
 These are a few runs per advert, with expected outcomes chosen by the author. They are not a measure of accuracy. Resisting one injected instruction does not show that the model resists all of them.
 
@@ -230,7 +240,7 @@ These are a few runs per advert, with expected outcomes chosen by the author. Th
 These steps make two kinds of paid API call: one extraction, then one evaluation per scenario.
 
 1. Set up the app as described at the top, and put your key in `regulation-compliance-agent/.env`.
-2. Run `streamlit run app.py`. The sidebar should show `claude-sonnet-5-5`, `extraction_v3` and `evaluation_v3`, with no "FIXTURE MODE" banner.
+2. Run `streamlit run app.py`. The sidebar should show `claude-sonnet-5-5`, `extraction_v4` and `evaluation_v3`, with no "FIXTURE MODE" banner.
 3. On **Rules**, click **Extract rules**. Check that every rule shows ✅ under **Verified**, then review **Provisions without a rule**.
 4. On **Check copy**, choose an example, click **Run check** and read **Results**. Repeat for all three.
 

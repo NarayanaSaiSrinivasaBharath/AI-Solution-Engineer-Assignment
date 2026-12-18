@@ -84,3 +84,9 @@ def test_missing_app_files_give_a_clear_error(tmp_path):
         load_source(tmp_path / "gone.txt")
     with pytest.raises(InputError, match="missing or unreadable"):
         load_prompt("gone", tmp_path)
+
+
+def test_report_shows_a_doubtful_not_applicable(rule_set, report):
+    report.findings[0].applicability_issue = "the copy mentions <interest>"
+    page = build_report_html(report, rule_set, AD, fixture=False)
+    assert "Decide whether this rule applies" in page and "&lt;interest&gt;" in page

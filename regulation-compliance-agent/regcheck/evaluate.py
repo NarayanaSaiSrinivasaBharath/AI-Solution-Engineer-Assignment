@@ -9,6 +9,8 @@ The code checks are the point of this module (decisions 4, 10, 16):
   such a quote, and a concern may rest on something missing, but not on rejected quotes only.
   Otherwise the finding becomes ``evaluation_failed``. Rejected quotes stay visible.
 * contradiction: a "no concern" whose own text says otherwise becomes ``evaluation_failed``.
+* applicability: a "not applicable" that does not fit the source, the copy or its own reasoning
+  keeps its status but needs a person, so it blocks a reassuring result.
 * overall: ``regcheck.assess`` combines scope, findings and checks into one outcome.
 
 Problems running the check (``execution_issues``) are kept apart from problems matching a
@@ -22,6 +24,7 @@ import logging
 import re
 from typing import Optional
 
+from regcheck.applicability import unresolved_applicability
 from regcheck.assess import assess_overall
 from regcheck.extract import SOURCE_SCOPE, sha256_text
 from regcheck.llm import LLMClient, LLMError
@@ -84,15 +87,29 @@ _HEDGE = re.compile(
 )
 
 
+# Ways of saying that nothing is missing. The whole text has to match, so "None of the fees are
+# given" still counts as missing information.
+_NOTHING_MISSING = re.compile(
+    r"(?:none|null|nil|nothing|n/?a|not applicable|not (?:needed|required)"
+    r"|(?:none|nothing|no)(?: (?:further|additional|more|other|extra|missing|else))*(?: information)?"
+    r"(?: (?:is|was))?(?: (?:needed|required|missing|necessary))?)?"
+)
+
+
 def _contradiction(raw: LLMFinding) -> Optional[str]:
-    """Why a "no concern" contradicts itself, or None. A concern is never downgraded here."""
-    if raw.status != "no_concern_identified":
+    """Why a "no concern" or "not applicable" does not fit its own text, or None.
+
+    A concern is never downgraded here.
+    """
+    if raw.status not in ("no_concern_identified", "not_applicable"):
         return None
-    if (raw.missing_information or "").strip(" .").lower() not in ("", "none", "null", "n/a"):
-        return "answered no concern but listed information it still needed"
+    label = "no concern" if raw.status == "no_concern_identified" else "not applicable"
+    missing = " ".join((raw.missing_information or "").lower().split()).strip(" .-")
+    if not _NOTHING_MISSING.fullmatch(missing):
+        return f"answered {label} but listed information it still needed"
     for sentence in re.split(r"[.;!?]\s", raw.reasoning.lower()):
         if _ADVERSE.search(sentence) and not _HEDGE.search(_ADVERSE.sub("", sentence)):
-            return "answered no concern but its reasoning describes a problem"
+            return f"answered {label} but its reasoning describes a problem"
     return None
 
 
@@ -118,7 +135,7 @@ def _checked_finding(raw: LLMFinding, ad_text: str) -> tuple[Finding, list[str],
         grounding.append(f"{rule_id}: {problem}")
     elif positive and grounding:
         problem = f"{label} relies partly on a rejected quote"
-    contradiction = _contradiction(raw)
+    contradiction = _contradiction(raw) if positive else None
     execution = [f"{rule_id}: the model {contradiction}"] if contradiction else []
 
     finding = Finding(
@@ -128,6 +145,8 @@ def _checked_finding(raw: LLMFinding, ad_text: str) -> tuple[Finding, list[str],
         reasoning=raw.reasoning,
         missing_information=raw.missing_information,
     )
+    if raw.status == "not_applicable" and (doubt := _contradiction(raw)):
+        finding.applicability_issue = f"the model {doubt}"
     if problem or contradiction:
         why = " and ".join(filter(None, (contradiction and f"the model {contradiction}", problem)))
         finding.status = "evaluation_failed"
@@ -229,6 +248,14 @@ def evaluate_ad(
         findings.append(finding)
         execution_issues += execution
         grounding_issues += grounding
+
+    if scope.source_covers_product == "no":  # then "not applicable" is the expected answer
+        for finding in findings:
+            finding.applicability_issue = None
+    else:
+        doubts = unresolved_applicability(findings, rule_set.included_rules, ad_text)
+        for finding in findings:
+            finding.applicability_issue = finding.applicability_issue or doubts.get(finding.rule_id)
 
     ungrounded = [r.rule_id for r in rule_set.included_rules if not r.grounded]
     if ungrounded:

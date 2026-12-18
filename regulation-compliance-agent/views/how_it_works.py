@@ -27,6 +27,7 @@ st.markdown(
 - Every rule must get exactly one finding. A missing or contradictory one becomes `evaluation_failed`, never a pass.
 - Unknown rule IDs are dropped and listed.
 - Every evidence quote must be meaningful and appear in the copy. "No concern" without one becomes `evaluation_failed`. A concern about something missing may have no quote, and is flagged.
+- "Not applicable" is compared with the source and the copy. One that looks doubtful needs a person to decide, and blocks a reassuring result.
 - The overall assessment is set by code. Copy judged out of scope never gets a reassuring result.
 - Results are withheld if the selected rules change.
 - Output that doesn't match the schema is rejected loudly.

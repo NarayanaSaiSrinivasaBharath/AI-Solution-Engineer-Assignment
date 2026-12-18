@@ -149,7 +149,7 @@ def test_how_it_works_shows_prompts(monkeypatch):
     at = _app(monkeypatch)
     at.switch_page("views/how_it_works.py").run()
     assert not at.exception
-    assert any("extraction_v3" in e.label for e in at.expander)
+    assert any("extraction_v4" in e.label for e in at.expander)
 
 
 def test_missing_key_shows_config_error(monkeypatch):
@@ -227,3 +227,32 @@ def test_tick_tables_are_not_rebuilt_after_each_tick(monkeypatch):
     at.session_state["rule_set"].gaps[0].reviewed = True
     at.run()
     assert [t.proto.id for t in at.get("arrow_data_frame")] == before
+
+
+def test_choices_on_the_rules_page_survive_leaving_and_returning(monkeypatch):
+    at = _app(monkeypatch)
+    at.button[0].click().run()
+    at.session_state["rule_set"].rules[0].included = False
+    at.session_state["rule_set"].gaps[0].reviewed = True
+    at.switch_page("views/check.py").run()
+    assert "**2** active" in _texts(at.markdown)
+    at.switch_page("views/rules.py").run()
+    assert not at.exception
+    rules_table, gaps_table = at.dataframe
+    assert list(rules_table.value["Use"]) == [False, True, True]
+    assert list(gaps_table.value["Reviewed"])[:2] == [True, False]
+    rule_set = at.session_state["rule_set"]
+    assert [r.included for r in rule_set.rules] == [False, True, True]
+    assert rule_set.gaps[0].reviewed and not rule_set.gaps[1].reviewed
+
+
+def test_doubtful_not_applicable_is_explained_and_not_hidden(monkeypatch):
+    at = _checked_app(monkeypatch)
+    report = at.session_state["report"].model_copy(deep=True)
+    report.findings[2].status = "not_applicable"
+    report.findings[2].applicability_issue = "it applies to all copy"
+    at.session_state["report"] = report
+    at.switch_page("views/results.py").run()
+    assert not at.exception
+    group = next(e for e in at.expander if "Not applicable" in e.label)
+    assert group.proto.expanded and "Decide whether this rule applies" in _texts(group.markdown)

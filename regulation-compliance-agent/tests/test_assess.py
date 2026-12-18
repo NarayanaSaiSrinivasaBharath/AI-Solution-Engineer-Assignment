@@ -103,3 +103,15 @@ def test_partly_covered_copy_is_inconclusive_even_without_concerns():
     # Previously a wallet plus a crypto fund could be scoped "yes" and end as "no concerns".
     result = _assess("partly", "no_concern_identified")
     assert result.outcome == "scope_unclear" and "only part" in result.reasons[0]
+
+
+PROBLEMS = ("execution", "grounding", "excluded", "unreviewed")
+
+
+@pytest.mark.parametrize("covers", ["yes", "partly", "no", "unclear", None])
+@pytest.mark.parametrize("statuses", product(STATUSES, repeat=2))
+def test_only_a_reassuring_result_comes_without_reasons(covers, statuses):
+    for flags in product([False, True], repeat=len(PROBLEMS)):
+        problems = {name: ["x"] for name, on in zip(PROBLEMS, flags) if on}
+        result = _assess(covers, *statuses, **problems)
+        assert bool(result.reasons) == (result.outcome != "no_concerns_identified")

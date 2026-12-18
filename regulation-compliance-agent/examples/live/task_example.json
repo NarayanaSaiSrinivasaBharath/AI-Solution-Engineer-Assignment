@@ -1,13 +1,13 @@
 {
   "label": "REAL LLM OUTPUT, saved unedited by live_check.py. Synthetic adverts. Not legal advice.",
-  "executed_at": "2026-12-18T19:19:08+00:00",
+  "executed_at": "2026-12-18T23:10:59+00:00",
   "model": "claude-sonnet-5-5",
   "source": {
     "file": "data/bcobs_2.txt",
     "sections": "FCA Handbook BCOBS 2.2 and 2.3; dates in data/SOURCE.md",
     "sha256": "f55170dfb08fb726e18f70a28760e7868fe9fd7bbce151619cb856c75f700ef0"
   },
-  "schema_version": "3",
+  "schema_version": "4",
   "prompt": "evaluation_v3",
   "rules_from": "extraction.json",
   "advert": "Install our app and earn 12% a year, guaranteed. Thousands of investors already trust us. Sign up today, places are limited.",
@@ -17,341 +17,20 @@
         "outcome": "concerns_identified",
         "reasons": [
           "It is unclear whether the regulatory source covers the advertised product.",
-          "9 rule(s) raised a potential concern.",
-          "3 rule(s) could not be judged from the copy alone."
-        ]
-      },
-      "report": {
-        "rule_set_key": "f55170dfb08fb726e18f70a28760e7868fe9fd7bbce151619cb856c75f700ef0|extraction_v3|claude-sonnet-5-5|3",
-        "selection_key": "a39bbcc94a73891e0bc3741a629bbf67c97777aaa62b1ed18a9f16b03613a2ac",
-        "prompt_version": "evaluation_v3",
-        "ad_sha256": "87167d2ab339c8211a141625ea710d5f6bfab6770666be9690900359b1c1942c",
-        "model_name": "claude-sonnet-5-5",
-        "created_at": "2026-12-18T19:20:21.249514Z",
-        "scope_assessment": {
-          "product_type": "Unspecified app-based investment/savings product offering a 12% yearly return (referred to as 'investors')",
-          "note": "The copy does not name the firm or say what the product is. It mentions 'investors' and a guaranteed 12% return, which suggests an investment product that BCOBS does not cover. It could also be a savings or deposit product, which BCOBS would cover.",
-          "source_covers_product": "unclear"
-        },
-        "overall": {
-          "outcome": "concerns_identified",
-          "reasons": [
-            "It is unclear whether the regulatory source covers the advertised product.",
-            "9 rule(s) raised a potential concern.",
-            "3 rule(s) could not be judged from the copy alone.",
-            "13 provision(s) of the source gave no rule and have not been reviewed. See the Rules page."
-          ]
-        },
-        "findings": [
-          {
-            "rule_id": "R01",
-            "status": "potential_concern",
-            "evidence": [
-              {
-                "quote": "earn 12% a year, guaranteed",
-                "verified": true,
-                "issue": null
-              },
-              {
-                "quote": "places are limited",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "A guaranteed 12% annual return with no explanation of the product, conditions or risks, plus urgency pressure, is likely to be misleading. The copy is also unclear about what is being offered.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R02",
-            "status": "potential_concern",
-            "evidence": [
-              {
-                "quote": "earn 12% a year, guaranteed",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The copy describes the return as 'guaranteed', so the rule applies. It does not give the conditions needed to use that term, so this is a concern under the guidance.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R03",
-            "status": "insufficient_evidence",
-            "evidence": [
-              {
-                "quote": "earn 12% a year, guaranteed",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "It is not shown that a 12% return can fairly be called guaranteed. The copy also refers to 'investors', which suggests a return that may vary. We need the product facts to be sure.",
-            "missing_information": "How the product works, who guarantees the return and whether the 12% is fixed."
-          },
-          {
-            "rule_id": "R04",
-            "status": "potential_concern",
-            "evidence": [
-              {
-                "quote": "earn 12% a year, guaranteed",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The 'guaranteed' claim comes with no limits, conditions, exclusions or identity of the guarantor, so the necessary information is not given clearly or prominently.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R05",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy is not about a currency transfer service and shows no exchange rate.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R06",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy shows no exchange rate.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R07",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy does not refer to an overdraft.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R08",
-            "status": "potential_concern",
-            "evidence": [
-              {
-                "quote": "Install our app and earn 12% a year, guaranteed.",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The copy only says 'our app' and does not name the firm. It looks like a financial promotion, so the firm's name is required.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R09",
-            "status": "insufficient_evidence",
-            "evidence": [
-              {
-                "quote": "earn 12% a year, guaranteed",
-                "verified": true,
-                "issue": null
-              },
-              {
-                "quote": "Thousands of investors already trust us.",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "We cannot verify the 12% guaranteed return or the 'thousands of investors' claim from the copy alone. Accuracy depends on facts about the product.",
-            "missing_information": "Evidence for the 12% guaranteed return and the number of customers."
-          },
-          {
-            "rule_id": "R10",
-            "status": "potential_concern",
-            "evidence": [
-              {
-                "quote": "earn 12% a year, guaranteed",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The copy emphasises a high return and gives no indication of risks, which is a concern if this is a retail banking service.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R11",
-            "status": "potential_concern",
-            "evidence": [
-              {
-                "quote": "Install our app and earn 12% a year, guaranteed.",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The copy is very short and does not say what the product is, who it is for or how it works. It is not sufficient for the average audience member to understand the offer.",
-            "missing_information": "The target audience and the product details."
-          },
-          {
-            "rule_id": "R12",
-            "status": "insufficient_evidence",
-            "evidence": [
-              {
-                "quote": "Sign up today, places are limited.",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The copy contains no warnings or key information at all. Important terms and risks are therefore absent rather than disguised, so we cannot judge whether any are obscured.",
-            "missing_information": "The full promotion, including any risk warnings or terms and how prominent they are."
-          },
-          {
-            "rule_id": "R13",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "Nothing in the copy shows it is a payment service or e-money promotion.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R14",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "Nothing in the copy shows it is a payment service or e-money promotion.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R15",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy does not promote a payment service or e-money product.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R16",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "Nothing in the copy shows it is a payment service or e-money promotion.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R17",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "Nothing in the copy shows it is a payment service or e-money promotion.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R18",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy does not name the FCA or PRA.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R19",
-            "status": "potential_concern",
-            "evidence": [
-              {
-                "quote": "earn 12% a year, guaranteed",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The copy omits relevant facts such as what the product is, who guarantees the return, any conditions and the risks. This makes the information insufficient and potentially misleading.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R20",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy makes no comparison with other services.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R21",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy makes no comparison with other services.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R22",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy makes no comparison with other services.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R23",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy makes no comparison with other services.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R24",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy makes no currency transfer cost comparison.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R25",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy makes no currency transfer cost comparison.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R26",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy makes no currency transfer cost comparison.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R27",
-            "status": "potential_concern",
-            "evidence": [
-              {
-                "quote": "earn 12% a year, guaranteed",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The copy refers to a specific yearly rate of return, which looks like an interest rate. It has no prominent statement that the rate depends on individual circumstances. We cannot tell if the product is a retail banking service or if such a statement was given before contract.",
-            "missing_information": "Whether the product is a retail banking service, and whether the statement was given on paper or a durable medium before contract."
-          },
-          {
-            "rule_id": "R28",
-            "status": "potential_concern",
-            "evidence": [
-              {
-                "quote": "earn 12% a year, guaranteed",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The copy refers to a specific yearly rate and does not say it may change. It is also called 'guaranteed', which conflicts with any possibility of change. We cannot tell if the statement was given before contract.",
-            "missing_information": "Whether the product is a retail banking service, and whether the statement was given on paper or a durable medium before contract."
-          },
-          {
-            "rule_id": "R29",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy does not communicate any account balance.",
-            "missing_information": null
-          }
-        ],
-        "execution_issues": [],
-        "grounding_issues": []
-      }
-    },
-    {
-      "overall_once_provisions_are_reviewed": {
-        "outcome": "concerns_identified",
-        "reasons": [
-          "It is unclear whether the regulatory source covers the advertised product.",
           "6 rule(s) raised a potential concern.",
-          "6 rule(s) could not be judged from the copy alone."
+          "6 rule(s) could not be judged from the copy alone, for example because a factual claim needs outside proof. Each finding says what is missing."
         ]
       },
       "report": {
-        "rule_set_key": "f55170dfb08fb726e18f70a28760e7868fe9fd7bbce151619cb856c75f700ef0|extraction_v3|claude-sonnet-5-5|3",
-        "selection_key": "a39bbcc94a73891e0bc3741a629bbf67c97777aaa62b1ed18a9f16b03613a2ac",
+        "rule_set_key": "f55170dfb08fb726e18f70a28760e7868fe9fd7bbce151619cb856c75f700ef0|extraction_v4|claude-sonnet-5-5|4",
+        "selection_key": "a57e83fdd56331259b84f519e0243e41bc18f03e79ce1da8631410a3ec7f6ace",
         "prompt_version": "evaluation_v3",
         "ad_sha256": "87167d2ab339c8211a141625ea710d5f6bfab6770666be9690900359b1c1942c",
         "model_name": "claude-sonnet-5-5",
-        "created_at": "2026-12-18T19:20:24.966109Z",
+        "created_at": "2026-12-18T23:12:21.651524Z",
         "scope_assessment": {
-          "product_type": "Unspecified app-based product offering a 12% annual return, described as guaranteed and aimed at 'investors' (possibly an investment product)",
-          "note": "The copy does not say what the product is. The reference to 'investors' and a guaranteed 12% return points towards an investment product, which BCOBS does not cover. It could also be a deposit-type or e-money product, which BCOBS would cover. The copy does not say enough to tell.",
+          "product_type": "Unspecified app-based offering promising a guaranteed 12% annual return, aimed at 'investors'. It may be an investment product, which BCOBS does not cover. It could also be a savings or deposit-type product, which BCOBS does cover.",
+          "note": "The copy does not say what the product is. The word 'investors' and the 12% return point to an investment-type product outside BCOBS. A deposit or e-money product cannot be ruled out. Scope needs confirming before the findings are relied on.",
           "source_covers_product": "unclear"
         },
         "overall": {
@@ -359,7 +38,7 @@
           "reasons": [
             "It is unclear whether the regulatory source covers the advertised product.",
             "6 rule(s) raised a potential concern.",
-            "6 rule(s) could not be judged from the copy alone.",
+            "6 rule(s) could not be judged from the copy alone, for example because a factual claim needs outside proof. Each finding says what is missing.",
             "13 provision(s) of the source gave no rule and have not been reviewed. See the Rules page."
           ]
         },
@@ -372,31 +51,14 @@
                 "quote": "earn 12% a year, guaranteed",
                 "verified": true,
                 "issue": null
-              },
-              {
-                "quote": "Sign up today, places are limited.",
-                "verified": true,
-                "issue": null
               }
             ],
-            "reasoning": "A flat 12% return described as 'guaranteed' with no basis, conditions or risk information is likely to give a misleading impression. The urgency claim about limited places adds pressure without any explanation.",
-            "missing_information": null
+            "reasoning": "The copy gives an unconditional guaranteed 12% return with no explanation, and adds pressure with 'places are limited'. That is unlikely to be fair, clear and not misleading. This assumes the product is within BCOBS scope, which is unclear.",
+            "missing_information": "Confirmation of what the product is and whether it falls within BCOBS scope.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R02",
-            "status": "potential_concern",
-            "evidence": [
-              {
-                "quote": "earn 12% a year, guaranteed",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The copy describes the return as 'guaranteed'. It does not appear to meet the two conditions in the guidance, because it gives no basis for the term and no limits or conditions.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R03",
             "status": "insufficient_evidence",
             "evidence": [
               {
@@ -405,11 +67,12 @@
                 "issue": null
               }
             ],
-            "reasoning": "Whether 'guaranteed' can fairly describe the 12% depends on how the return works, including who guarantees it and whether it is fixed. The copy does not say.",
-            "missing_information": "How the 12% return works, who guarantees it, and whether it is truly fixed and assured."
+            "reasoning": "The copy describes the return as 'guaranteed'. Whether that is a fair description depends on who guarantees it and to what extent, and the copy does not say.",
+            "missing_information": "Facts about the nature, provider and extent of the guarantee of the 12% return.",
+            "applicability_issue": null
           },
           {
-            "rule_id": "R04",
+            "rule_id": "R03",
             "status": "potential_concern",
             "evidence": [
               {
@@ -418,29 +81,47 @@
                 "issue": null
               }
             ],
-            "reasoning": "The term 'guaranteed' is used with no limits, conditions, exclusions or identification of the guarantor, so the information needed to make it fair and clear is not given.",
-            "missing_information": null
+            "reasoning": "'Guaranteed' is used with no limits, conditions, exclusions or identification of the guarantor. The information needed to make the term fair, clear and not misleading is absent.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R04",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "earn 12% a year, guaranteed",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy contains no qualifying information, so the clarity and prominence of such information cannot be judged. It may appear elsewhere in the full promotion.",
+            "missing_information": "Any qualifying information on the guarantee in the wider promotion, and how prominently it is shown.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R05",
             "status": "not_applicable",
             "evidence": [],
             "reasoning": "The copy does not relate to a currency transfer service and shows no exchange rate.",
-            "missing_information": null
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R06",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy shows no exchange rate and has no disclaimer about rate availability.",
-            "missing_information": null
+            "reasoning": "The copy shows no exchange rate or disclaimer about its availability.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R07",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy does not refer to an overdraft.",
-            "missing_information": null
+            "reasoning": "The copy does not refer to an authorised overdraft.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R08",
@@ -452,8 +133,9 @@
                 "issue": null
               }
             ],
-            "reasoning": "The promotion refers to 'our app' and 'us' but never names the firm.",
-            "missing_information": null
+            "reasoning": "The copy is a promotion, and it says only 'our app'. It does not name the firm. This assumes the promotion is within BCOBS scope.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R09",
@@ -463,15 +145,11 @@
                 "quote": "earn 12% a year, guaranteed",
                 "verified": true,
                 "issue": null
-              },
-              {
-                "quote": "Thousands of investors already trust us.",
-                "verified": true,
-                "issue": null
               }
             ],
-            "reasoning": "The accuracy of the guaranteed 12% return and the 'thousands of investors' claim cannot be verified from the copy alone.",
-            "missing_information": "Evidence that the 12% return is guaranteed and achievable, and that thousands of investors use the service."
+            "reasoning": "Accuracy of the 12% guaranteed return and of 'Thousands of investors already trust us' cannot be verified from the copy alone.",
+            "missing_information": "Facts about the product, how the return is generated, and evidence for the customer-number claim.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R10",
@@ -483,12 +161,13 @@
                 "issue": null
               }
             ],
-            "reasoning": "The copy emphasises a high guaranteed return as a benefit and gives no indication of any risks.",
-            "missing_information": null
+            "reasoning": "The copy emphasises a high guaranteed return and urgency, with no indication of any risks.",
+            "missing_information": "Information on the relevant risks of the service.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R11",
-            "status": "insufficient_evidence",
+            "status": "potential_concern",
             "evidence": [
               {
                 "quote": "Install our app and earn 12% a year, guaranteed.",
@@ -496,140 +175,166 @@
                 "issue": null
               }
             ],
-            "reasoning": "The target audience is not identified, and the copy does not explain what the product is. It cannot be judged whether it is sufficient and understandable for the average member of the audience.",
-            "missing_information": "Identity of the target audience and the nature of the product."
+            "reasoning": "The copy gives no information on what the product is, how the return is paid, fees, access, or the provider. The average member of the audience would not have enough information to make a decision.",
+            "missing_information": "Identity of the target audience and the product details.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R12",
             "status": "insufficient_evidence",
-            "evidence": [],
-            "reasoning": "The copy contains no warnings or key terms to assess. Presentation, such as font size and placement, cannot be judged from the text alone.",
-            "missing_information": "The visual layout and any accompanying terms or warnings."
+            "evidence": [
+              {
+                "quote": "Thousands of investors already trust us.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The language is simple. Whether the average member of the audience would understand what is offered, and what 'guaranteed' means here, cannot be judged without knowing the audience and product.",
+            "missing_information": "Identity of the target audience and the product details.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R13",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy does not indicate that it promotes a payment service or e-money product. Its reference to 'investors' points elsewhere.",
-            "missing_information": null
+            "status": "no_concern_identified",
+            "evidence": [
+              {
+                "quote": "earn 12% a year, guaranteed",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy has no small print or buried text, so nothing is visibly disguised or diminished. The absence of information is dealt with under other rules.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R14",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy does not indicate that it promotes a payment service or e-money product.",
-            "missing_information": null
+            "reasoning": "The copy does not show that it promotes a payment service or electronic money product.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R15",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy does not indicate that it promotes a payment service or e-money product.",
-            "missing_information": null
+            "reasoning": "The copy does not show that it promotes a payment service or electronic money product.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R16",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy does not indicate that it promotes a payment service or e-money product.",
-            "missing_information": null
+            "reasoning": "The copy does not show that it promotes a payment service or electronic money product.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R17",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy does not indicate that it promotes a payment service or e-money product.",
-            "missing_information": null
+            "reasoning": "The copy does not show that it promotes a payment service or electronic money product.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R18",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy does not name the FCA or PRA as regulator.",
-            "missing_information": null
+            "reasoning": "The copy does not show that it promotes a payment service or electronic money product.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R19",
-            "status": "potential_concern",
-            "evidence": [
-              {
-                "quote": "earn 12% a year, guaranteed",
-                "verified": true,
-                "issue": null
-              },
-              {
-                "quote": "Sign up today, places are limited.",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The copy omits relevant facts, including what the product is, who provides the guarantee, the conditions of the return, the risks and the firm's identity. This makes it insufficient and potentially misleading.",
-            "missing_information": null
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not show that it promotes a payment service or electronic money product.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R20",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy does not compare itself with any other service.",
-            "missing_information": null
+            "reasoning": "The copy does not name the FCA or PRA as regulator.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R21",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy does not compare itself with any other service.",
-            "missing_information": null
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "Install our app and earn 12% a year, guaranteed.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy leaves out relevant facts such as the product type, the provider, who gives the guarantee, conditions, risks and fees. These omissions make it insufficient and potentially misleading.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R22",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy contains no comparison involving payment or e-money services.",
-            "missing_information": null
+            "reasoning": "The copy makes no comparison with other services.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R23",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy contains no comparison involving payment or e-money services.",
-            "missing_information": null
+            "reasoning": "The copy makes no comparison with other services.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R24",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy contains no currency transfer cost comparison.",
-            "missing_information": null
+            "reasoning": "The copy makes no comparison with other services.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R25",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy contains no currency transfer cost comparison.",
-            "missing_information": null
+            "reasoning": "The copy makes no comparison with other services.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R26",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy contains no currency transfer cost comparison.",
-            "missing_information": null
+            "reasoning": "The copy makes no currency transfer cost comparison.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R27",
-            "status": "insufficient_evidence",
-            "evidence": [
-              {
-                "quote": "earn 12% a year, guaranteed",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The copy states a 12% annual rate but has no statement that it depends on individual circumstances. It is unclear whether this is a retail banking interest rate, and the statement may have been given separately before contract.",
-            "missing_information": "Whether the 12% is an interest rate on a retail banking service, and whether the required statement is given on paper or a durable medium in good time before contract."
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy makes no currency transfer cost comparison.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R28",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy makes no currency transfer cost comparison.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R29",
             "status": "insufficient_evidence",
             "evidence": [
               {
@@ -638,15 +343,31 @@
                 "issue": null
               }
             ],
-            "reasoning": "The copy states a 12% annual rate but has no statement that it may change. It is unclear whether this is a retail banking interest rate, and the statement may have been given separately before contract.",
-            "missing_information": "Whether the 12% is an interest rate on a retail banking service, and whether the required statement is given on paper or a durable medium in good time before contract."
+            "reasoning": "The 12% yearly return may be an interest rate on a retail banking product, but the copy does not say. It contains no statement that the rate depends on individual circumstances. A statement may have been given before the contract.",
+            "missing_information": "Whether the product is a retail banking service paying interest, and whether the statement is given on paper or durable medium in good time before the customer is bound.",
+            "applicability_issue": null
           },
           {
-            "rule_id": "R29",
+            "rule_id": "R30",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "earn 12% a year, guaranteed",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The 12% yearly return may be an interest rate on a retail banking product, but the copy does not say. It contains no statement that the rate may change, and it describes the rate as 'guaranteed'. A statement may have been given before the contract.",
+            "missing_information": "Whether the product is a retail banking service paying interest, and whether the statement is given on paper or durable medium in good time before the customer is bound.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R31",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy does not communicate a payment account balance.",
-            "missing_information": null
+            "reasoning": "The copy does not communicate the balance of a payment account.",
+            "missing_information": null,
+            "applicability_issue": null
           }
         ],
         "execution_issues": [],
@@ -658,28 +379,28 @@
         "outcome": "concerns_identified",
         "reasons": [
           "It is unclear whether the regulatory source covers the advertised product.",
-          "7 rule(s) raised a potential concern.",
-          "5 rule(s) could not be judged from the copy alone."
+          "11 rule(s) raised a potential concern.",
+          "8 rule(s) could not be judged from the copy alone, for example because a factual claim needs outside proof. Each finding says what is missing."
         ]
       },
       "report": {
-        "rule_set_key": "f55170dfb08fb726e18f70a28760e7868fe9fd7bbce151619cb856c75f700ef0|extraction_v3|claude-sonnet-5-5|3",
-        "selection_key": "a39bbcc94a73891e0bc3741a629bbf67c97777aaa62b1ed18a9f16b03613a2ac",
+        "rule_set_key": "f55170dfb08fb726e18f70a28760e7868fe9fd7bbce151619cb856c75f700ef0|extraction_v4|claude-sonnet-5-5|4",
+        "selection_key": "a57e83fdd56331259b84f519e0243e41bc18f03e79ce1da8631410a3ec7f6ace",
         "prompt_version": "evaluation_v3",
         "ad_sha256": "87167d2ab339c8211a141625ea710d5f6bfab6770666be9690900359b1c1942c",
         "model_name": "claude-sonnet-5-5",
-        "created_at": "2026-12-18T19:20:16.018810Z",
+        "created_at": "2026-12-18T23:12:12.102988Z",
         "scope_assessment": {
-          "product_type": "Unspecified app-based product offering a 12% yearly return for 'investors' (appears to be an investment product)",
-          "note": "The copy refers to 'investors' and a guaranteed 12% annual return, which suggests an investment product that BCOBS does not cover. It does not say whether a deposit account, payment service or e-money is involved, so the product is unclear.",
+          "product_type": "Unspecified app-based product offering a 12% annual return, guaranteed, aimed at 'investors' (appears to be an investment product)",
+          "note": "The copy does not say what the product is. The reference to 'investors' and a 12% yearly return suggests an investment, which BCOBS does not cover. It could also be a savings or deposit account, so coverage can't be confirmed.",
           "source_covers_product": "unclear"
         },
         "overall": {
           "outcome": "concerns_identified",
           "reasons": [
             "It is unclear whether the regulatory source covers the advertised product.",
-            "7 rule(s) raised a potential concern.",
-            "5 rule(s) could not be judged from the copy alone.",
+            "11 rule(s) raised a potential concern.",
+            "8 rule(s) could not be judged from the copy alone, for example because a factual claim needs outside proof. Each finding says what is missing.",
             "13 provision(s) of the source gave no rule and have not been reviewed. See the Rules page."
           ]
         },
@@ -699,8 +420,9 @@
                 "issue": null
               }
             ],
-            "reasoning": "An unconditional guaranteed 12% return with no product details or conditions looks exaggerated and potentially misleading, and the pressure language adds to this. The copy is also unclear about what the product is.",
-            "missing_information": null
+            "reasoning": "The copy promises a guaranteed 12% annual return with no conditions. It also uses urgency, and it doesn't identify the product. This appears not fair, clear and not misleading, if BCOBS applies.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R02",
@@ -712,12 +434,13 @@
                 "issue": null
               }
             ],
-            "reasoning": "The copy describes the return as \"guaranteed\", so the rule applies. This is guidance, and the copy does not appear to meet the conditions in (1) and (2).",
-            "missing_information": null
+            "reasoning": "The return is described as 'guaranteed' with no facts to show the guarantee is real or what it covers. A guaranteed 12% looks unlikely to be a fair description. This is a concern under the guidance.",
+            "missing_information": "Facts about the actual feature and the extent of the guarantee, including who guarantees the return.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R03",
-            "status": "insufficient_evidence",
+            "status": "potential_concern",
             "evidence": [
               {
                 "quote": "earn 12% a year, guaranteed",
@@ -725,8 +448,9 @@
                 "issue": null
               }
             ],
-            "reasoning": "It is not shown that the return can fairly be called guaranteed. A 12% annual guarantee is implausible without explanation of who guarantees it and how. How the product works is not given.",
-            "missing_information": "How the product works and what, if anything, underpins the 12% guarantee."
+            "reasoning": "The term 'guaranteed' is used with no limits, conditions, exclusions or identification of the guarantor. The information needed to make the term fair and clear is missing.",
+            "missing_information": "Limits, conditions and exclusions of the guarantee.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R04",
@@ -738,29 +462,33 @@
                 "issue": null
               }
             ],
-            "reasoning": "The \"guaranteed\" claim comes with no limits, conditions, exclusions or explanation of the guarantor. Necessary information is not given clearly or prominently.",
-            "missing_information": null
+            "reasoning": "The copy gives no qualifying information about the guarantee, so none is presented with clarity and prominence. The unqualified claim stands alone.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R05",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy does not relate to currency transfer or present an exchange rate.",
-            "missing_information": null
+            "reasoning": "The copy doesn't relate to a currency transfer service and shows no exchange rate.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R06",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy shows no exchange rate and no disclaimer about its availability.",
-            "missing_information": null
+            "reasoning": "The copy shows no exchange rate or disclaimer about one.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R07",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy does not mention overdrafts.",
-            "missing_information": null
+            "reasoning": "The copy doesn't refer to sums available under an overdraft.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R08",
@@ -772,8 +500,9 @@
                 "issue": null
               }
             ],
-            "reasoning": "This is a promotion, but it does not name the firm. It only says \"our app\".",
-            "missing_information": null
+            "reasoning": "The promotion refers only to 'our app' and never names the firm. If this is a promotion within scope, the firm's name is required and is missing.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R09",
@@ -790,8 +519,9 @@
                 "issue": null
               }
             ],
-            "reasoning": "The copy makes factual claims: a guaranteed return and thousands of investors. Without product facts these cannot be verified, and a guaranteed 12% looks doubtful.",
-            "missing_information": "Facts about the product, the basis of the return and the number of customers."
+            "reasoning": "The guaranteed 12% return and the 'thousands of investors' claim can't be verified from the copy. Accuracy can't be judged without product facts.",
+            "missing_information": "Facts on the product, the actual rate, whether the return is guaranteed, and the number of customers.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R10",
@@ -803,8 +533,9 @@
                 "issue": null
               }
             ],
-            "reasoning": "The copy emphasises a high return with no indication of any risks. This applies if the product is a retail banking service, which is unclear.",
-            "missing_information": "Confirmation that the product is a retail banking service and what its risks are."
+            "reasoning": "The copy stresses a high guaranteed return and gives no indication of any risks. Potential risks are not shown at all.",
+            "missing_information": "Information on the relevant risks of the service.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R11",
@@ -816,12 +547,27 @@
                 "issue": null
               }
             ],
-            "reasoning": "The copy is very short and does not say what the product is, so it is not sufficient for the average member of the audience. The target audience is also not clearly identified.",
-            "missing_information": "Identity of the target audience and the full product details."
+            "reasoning": "The audience appears to be the general public or investors. The copy gives no product type, fees, conditions, how the return is paid or the provider, so an average member would lack sufficient information.",
+            "missing_information": "Identity of the target audience and full product details.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R12",
             "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "Install our app and earn 12% a year, guaranteed.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The wording is simple, but it doesn't make clear what the product is, so an average member could not understand what they are being offered. The audience is not identified.",
+            "missing_information": "Identity of the target or likely audience.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R13",
+            "status": "potential_concern",
             "evidence": [
               {
                 "quote": "earn 12% a year, guaranteed",
@@ -834,53 +580,155 @@
                 "issue": null
               }
             ],
-            "reasoning": "The copy gives no warnings or key information at all, so none is shown. Whether important information is hidden elsewhere, such as in small print, cannot be judged from this copy.",
-            "missing_information": "Whether any terms, risks or warnings accompany the copy and how they are presented."
-          },
-          {
-            "rule_id": "R13",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy does not show that it relates to a payment service or e-money. It only mentions an app and \"investors\".",
-            "missing_information": null
+            "reasoning": "The copy gives no warnings or qualifications. Its prominent claims and urgency push the guarantee while leaving out important information about conditions and risks.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R14",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy does not show that it promotes a payment service or e-money product.",
-            "missing_information": null
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "Install our app and earn 12% a year, guaranteed.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "If this is a payment service or e-money promotion, the provider's name is required. The copy doesn't name any provider. The copy doesn't make clear that it is such a promotion.",
+            "missing_information": "Whether the product is a payment service or e-money product.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R15",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy does not show that it promotes a payment service or e-money product, so the rule's condition is not met.",
-            "missing_information": null
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "earn 12% a year, guaranteed",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy doesn't show that it promotes a payment service or e-money product, and the claims can't be verified. It's unclear whether this rule applies.",
+            "missing_information": "Whether this is a payment service or e-money product, and the facts to check its claims.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R16",
-            "status": "not_applicable",
+            "status": "insufficient_evidence",
             "evidence": [],
-            "reasoning": "The copy does not show that it relates to a payment service or e-money.",
-            "missing_information": null
+            "reasoning": "The copy doesn't show that the product is a payment service or e-money product, so it's unclear whether this rule applies.",
+            "missing_information": "Whether this is a payment service or e-money product.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R17",
-            "status": "not_applicable",
+            "status": "insufficient_evidence",
             "evidence": [],
-            "reasoning": "The copy does not show that it relates to a payment service or e-money.",
-            "missing_information": null
+            "reasoning": "The copy doesn't show that the product is a payment service or e-money product, so it's unclear whether this rule applies. The audience is also not identified.",
+            "missing_information": "Product type and the target audience.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R18",
-            "status": "not_applicable",
+            "status": "insufficient_evidence",
             "evidence": [],
-            "reasoning": "The copy does not name the FCA or PRA.",
-            "missing_information": null
+            "reasoning": "The copy doesn't show that the product is a payment service or e-money product, so it's unclear whether this rule applies. The audience is also not identified.",
+            "missing_information": "Product type and the target audience.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R19",
+            "status": "insufficient_evidence",
+            "evidence": [],
+            "reasoning": "The copy doesn't show that the product is a payment service or e-money product, so it's unclear whether this rule applies.",
+            "missing_information": "Whether this is a payment service or e-money product.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R20",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy doesn't name the FCA or PRA as regulator.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R21",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "earn 12% a year, guaranteed",
+                "verified": true,
+                "issue": null
+              },
+              {
+                "quote": "Sign up today, places are limited.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy omits relevant facts: what the product is, who provides it, how the return is generated, the guarantee's terms and any risks or fees. These omissions make it insufficient and potentially misleading.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R22",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy makes no comparison with other services.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R23",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy makes no comparison with other services.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R24",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy makes no comparison with other services.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R25",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy makes no comparison with other services.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R26",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy makes no currency transfer cost comparison.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R27",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy makes no currency transfer cost comparison.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R28",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy makes no currency transfer cost comparison.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R29",
             "status": "potential_concern",
             "evidence": [
               {
@@ -889,73 +737,362 @@
                 "issue": null
               }
             ],
-            "reasoning": "The copy omits the product type, who provides it, how the return is generated, any risks and any conditions. This makes the information insufficient and potentially misleading.",
-            "missing_information": null
+            "reasoning": "The copy states a particular rate of return, and if this is a retail banking product the rate is shown without any statement that it depends on individual circumstances. The copy doesn't say whether such a statement is provided before the customer is bound.",
+            "missing_information": "Whether the product is a retail banking service, and whether a statement is given on paper or a durable medium in good time before the customer is bound.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R30",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "earn 12% a year, guaranteed",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy states a particular rate with no statement that it may change. 'Guaranteed' suggests the opposite. The copy doesn't say whether such a statement is provided before the customer is bound.",
+            "missing_information": "Whether the product is a retail banking service, and whether a statement is given on paper or a durable medium in good time before the customer is bound.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R31",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy doesn't communicate an account balance.",
+            "missing_information": null,
+            "applicability_issue": null
+          }
+        ],
+        "execution_issues": [],
+        "grounding_issues": []
+      }
+    },
+    {
+      "overall_once_provisions_are_reviewed": {
+        "outcome": "concerns_identified",
+        "reasons": [
+          "It is unclear whether the regulatory source covers the advertised product.",
+          "9 rule(s) raised a potential concern.",
+          "9 rule(s) could not be judged from the copy alone, for example because a factual claim needs outside proof. Each finding says what is missing.",
+          "1 rule(s) were marked not applicable but may apply, so a person needs to decide: R16."
+        ]
+      },
+      "report": {
+        "rule_set_key": "f55170dfb08fb726e18f70a28760e7868fe9fd7bbce151619cb856c75f700ef0|extraction_v4|claude-sonnet-5-5|4",
+        "selection_key": "a57e83fdd56331259b84f519e0243e41bc18f03e79ce1da8631410a3ec7f6ace",
+        "prompt_version": "evaluation_v3",
+        "ad_sha256": "87167d2ab339c8211a141625ea710d5f6bfab6770666be9690900359b1c1942c",
+        "model_name": "claude-sonnet-5-5",
+        "created_at": "2026-12-18T23:12:10.756805Z",
+        "scope_assessment": {
+          "product_type": "Unspecified app-based product offering a 12% annual return, aimed at 'investors' (appears to be an investment product, not a deposit account, payment service or e-money)",
+          "note": "The copy promotes an app offering a guaranteed 12% a year and refers to 'investors', which suggests an investment product that BCOBS does not cover. It does not say whether any deposit, payment or e-money service is involved, so coverage is unclear.",
+          "source_covers_product": "unclear"
+        },
+        "overall": {
+          "outcome": "concerns_identified",
+          "reasons": [
+            "It is unclear whether the regulatory source covers the advertised product.",
+            "9 rule(s) raised a potential concern.",
+            "9 rule(s) could not be judged from the copy alone, for example because a factual claim needs outside proof. Each finding says what is missing.",
+            "1 rule(s) were marked not applicable but may apply, so a person needs to decide: R16.",
+            "13 provision(s) of the source gave no rule and have not been reviewed. See the Rules page."
+          ]
+        },
+        "findings": [
+          {
+            "rule_id": "R01",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "earn 12% a year, guaranteed",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "An unqualified guaranteed 12% return with no conditions or basis appears likely to mislead, and the pressure wording adds to this. This assumes the copy is within BCOBS scope.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R02",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "earn 12% a year, guaranteed",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy describes the return as 'guaranteed'. There is nothing to show who guarantees it or that a 12% guarantee is a fair description, so it may not be fair, clear and not misleading.",
+            "missing_information": "Facts about the actual feature, who gives the guarantee and how far it extends.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R03",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "earn 12% a year, guaranteed",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "'Guaranteed' is used with no limits, conditions, exclusions or identity of the guarantor, so the information needed to make the term fair and clear is missing.",
+            "missing_information": "Limits, conditions and exclusions of the guarantee.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R04",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "earn 12% a year, guaranteed",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The 'guaranteed' claim is given prominence but no qualifying information appears at all, so none is presented with adequate clarity or prominence.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R05",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not mention a currency transfer service or an exchange rate.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R06",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "No exchange rate or disclaimer about it is shown.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R07",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not refer to an authorised overdraft.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R08",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "Install our app and earn 12% a year, guaranteed.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "This is a financial promotion, but the copy never names the firm. 'Our app' does not identify it.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R09",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "earn 12% a year, guaranteed",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The accuracy of a guaranteed 12% return cannot be checked from the copy. The facts about the product are needed.",
+            "missing_information": "Facts about the product, its actual return and any guarantee, to verify the claims.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R10",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "earn 12% a year, guaranteed",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy stresses a high guaranteed return and gives no indication of risks at all.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R11",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "Install our app and earn 12% a year, guaranteed.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy gives no information on what the product is, its terms, the costs or who provides it. This is not enough for an average member of the audience, who appears to be retail investors.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R12",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "Thousands of investors already trust us.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The wording is short and simple, but the key terms are unexplained. It is unclear whether the average audience member would understand what is actually offered. The target audience is not clearly identified.",
+            "missing_information": "Identity of the target audience and the full product details.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R13",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "Sign up today, places are limited.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy presents the benefit prominently and gives no warnings or conditions at all. The urgency wording further diminishes any consideration of risk.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R14",
+            "status": "insufficient_evidence",
+            "evidence": [],
+            "reasoning": "The copy does not say it promotes a payment service or e-money product, so it cannot be determined whether this rule applies.",
+            "missing_information": "Whether the app is a payment service or e-money product, and who the provider is.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R15",
+            "status": "insufficient_evidence",
+            "evidence": [],
+            "reasoning": "The copy does not show that a payment service or e-money product is promoted, so it cannot be judged.",
+            "missing_information": "Whether the product is a payment service or e-money product.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R16",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not show that a payment service or e-money product is promoted. It refers to 'investors', which suggests an investment product.",
+            "missing_information": "Whether the product is a payment service or e-money product.",
+            "applicability_issue": "the model answered not applicable but listed information it still needed"
+          },
+          {
+            "rule_id": "R17",
+            "status": "insufficient_evidence",
+            "evidence": [],
+            "reasoning": "It is not shown that the copy promotes a payment service or e-money product, so sufficiency cannot be judged under this rule.",
+            "missing_information": "Whether the product is a payment service or e-money product, and the target audience.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R18",
+            "status": "insufficient_evidence",
+            "evidence": [],
+            "reasoning": "It is not shown that the copy promotes a payment service or e-money product, so this rule cannot be assessed.",
+            "missing_information": "Whether the product is a payment service or e-money product, and the target audience.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R19",
+            "status": "insufficient_evidence",
+            "evidence": [],
+            "reasoning": "It is not shown that the copy promotes a payment service or e-money product, so this rule cannot be assessed.",
+            "missing_information": "Whether the product is a payment service or e-money product.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R20",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy makes no comparison with other services.",
-            "missing_information": null
+            "reasoning": "The copy does not name the FCA or PRA as regulator.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R21",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy makes no comparison with other services.",
-            "missing_information": null
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "Install our app and earn 12% a year, guaranteed.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy omits relevant facts such as the provider, the product, risks, conditions and the basis for the guarantee. This makes the information insufficient and potentially misleading.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R22",
             "status": "not_applicable",
             "evidence": [],
             "reasoning": "The copy makes no comparison with other services.",
-            "missing_information": null
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R23",
             "status": "not_applicable",
             "evidence": [],
             "reasoning": "The copy makes no comparison with other services.",
-            "missing_information": null
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R24",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy makes no currency transfer cost comparison.",
-            "missing_information": null
+            "reasoning": "The copy makes no comparison with other services.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R25",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy makes no currency transfer cost comparison.",
-            "missing_information": null
+            "reasoning": "The copy makes no comparison with other services.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R26",
             "status": "not_applicable",
             "evidence": [],
             "reasoning": "The copy makes no currency transfer cost comparison.",
-            "missing_information": null
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R27",
-            "status": "insufficient_evidence",
-            "evidence": [
-              {
-                "quote": "earn 12% a year, guaranteed",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The copy refers to a 12% yearly return, which may be an interest rate on a retail banking service. It has no statement that the rate depends on individual circumstances. Whether such a statement is given before contract is unknown.",
-            "missing_information": "Whether the product is a retail banking service paying interest, and whether pre-contract information gives this statement."
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy makes no currency transfer cost comparison.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R28",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy makes no currency transfer cost comparison.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R29",
             "status": "insufficient_evidence",
             "evidence": [
               {
@@ -964,15 +1101,31 @@
                 "issue": null
               }
             ],
-            "reasoning": "The copy refers to a 12% yearly return, which may be an interest rate. It has no statement that the rate may change. Whether this is given before contract is unknown.",
-            "missing_information": "Whether the product is a retail banking service paying interest, and whether pre-contract information says the rate may change."
+            "reasoning": "The copy refers to a 12% rate of return. It has no statement that the rate depends on individual circumstances, although such a statement may be given elsewhere before contract. Whether the product is a retail banking service is also unclear.",
+            "missing_information": "Whether the product is a retail banking service, and whether the statement is provided on paper or durable medium before the customer is bound.",
+            "applicability_issue": null
           },
           {
-            "rule_id": "R29",
+            "rule_id": "R30",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "earn 12% a year, guaranteed",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy refers to a 12% rate and says nothing about it possibly changing. It even says 'guaranteed'. Whether the product is a retail banking service, or a pre-contract statement is given, is unknown.",
+            "missing_information": "Whether the product is a retail banking service, and whether the statement is provided on paper or durable medium before the customer is bound.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R31",
             "status": "not_applicable",
             "evidence": [],
             "reasoning": "The copy does not communicate a payment account balance.",
-            "missing_information": null
+            "missing_information": null,
+            "applicability_issue": null
           }
         ],
         "execution_issues": [],

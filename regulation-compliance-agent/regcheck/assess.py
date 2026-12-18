@@ -31,6 +31,7 @@ def assess_overall(
     concerns = statuses.count("potential_concern")
     failed = [f.status for f in findings].count("evaluation_failed")  # whatever the rule: count them all
     missing = statuses.count("insufficient_evidence")
+    unresolved = [f.rule_id for f in findings if f.applicability_issue]
     covers = scope.source_covers_product if scope else "unclear"
 
     # Everything that stops a reassuring result. Shown whatever the outcome is.
@@ -54,11 +55,19 @@ def assess_overall(
             f"Concerns not counted, because the rule failed source verification: {', '.join(discounted)}."
         )
     if missing:
-        reasons.append(f"{missing} rule(s) could not be judged from the copy alone.")
+        reasons.append(
+            f"{missing} rule(s) could not be judged from the copy alone, for example because a factual "
+            "claim needs outside proof. Each finding says what is missing."
+        )
+    if unresolved:
+        reasons.append(
+            f"{len(unresolved)} rule(s) were marked not applicable but may apply, so a person needs to "
+            f"decide: {', '.join(unresolved)}."
+        )
     if not any(s in ("potential_concern", "no_concern_identified") for s in statuses):
         reasons.append("No rule could be applied and judged for this copy.")
     if grounding_issues:
-        reasons.append("Some rules or evidence quotes failed verification.")
+        reasons.append("Some rules or evidence quotes failed verification. They are listed with the results.")
     if excluded_rule_ids:
         reasons.append(f"Rules excluded by the reviewer: {', '.join(excluded_rule_ids)}.")
     if unreviewed_provisions:
@@ -72,6 +81,9 @@ def assess_overall(
             "supported by the copy."
         )
 
+    if execution_issues and not failed:  # with a failed rule, the line above already explains it
+        reasons.append("The model's reply had technical problems. They are listed with the results.")
+
     if covers == "no":
         outcome = "out_of_scope"
     elif concerns:
@@ -80,7 +92,7 @@ def assess_overall(
         outcome = "incomplete"
     elif covers in ("unclear", "partly"):
         outcome = "scope_unclear"
-    elif reasons or execution_issues:
+    elif reasons:
         outcome = "needs_review"
     else:
         outcome = "no_concerns_identified"

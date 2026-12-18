@@ -146,6 +146,21 @@ def _find_provision(
     return None, letter, []
 
 
+# A label the model sometimes adds to tell apart two rules from one paragraph: "2.3.1R(2)-accuracy".
+_CITATION_LABEL = re.compile(r"(?<=[RG)])\s*[-–—:]\s*[A-Za-z][A-Za-z /-]*$")
+
+
+def drop_citation_label(citation: str) -> str:
+    """The citation without such a label. What is left is still checked in full."""
+    return _CITATION_LABEL.sub("", citation.strip())
+
+
+def provision_number(citation: str) -> Optional[str]:
+    """ "BCOBS 2.3.1AR(2)" -> "2.3.1A". None if it does not look like a citation."""
+    match = _CITATION.match(" ".join(citation.split()))
+    return match.group(2) + match.group(3) if match else None
+
+
 def check_citation(
     quote: str, citation: str, claimed_type: str, source_text: str
 ) -> CitationCheck:

@@ -13,10 +13,10 @@ from regcheck.llm import LLMClient
 from regcheck.models import ExtractedRule, ExtractionOutput, ProvisionGap, Rule, RuleSet, SkippedProvision
 from regcheck.prompts import Prompt, load_prompt
 from regcheck.validation import MAX_SOURCE_CHARS, read_app_file, validate_text
-from regcheck.verify import check_citation, cites, uncovered_provisions
+from regcheck.verify import check_citation, cites, drop_citation_label, uncovered_provisions
 
 DEFAULT_SOURCE = Path(__file__).resolve().parent.parent / "data" / "bcobs_2.txt"
-DEFAULT_PROMPT = "extraction_v3"
+DEFAULT_PROMPT = "extraction_v4"
 
 # Told to the evaluation model so it can judge scope. Without it, the model sees only rules.
 # Hand-written summary of BCOBS 1.1.1R, 1.1.1AR, 2.1.3R and 2.1.3AR; update it with the source.
@@ -41,10 +41,10 @@ def load_source(path: Path = DEFAULT_SOURCE) -> str:
 
 def _verified_rule(extracted: ExtractedRule, rule_id: str, source_text: str) -> Rule:
     """Attach the code-assigned ID and check the model's citation against the source."""
-    check = check_citation(
-        extracted.source_quote, extracted.provision_id, extracted.provision_type, source_text
-    )
+    citation = drop_citation_label(extracted.provision_id)
+    check = check_citation(extracted.source_quote, citation, extracted.provision_type, source_text)
     fields = extracted.model_dump()
+    fields["provision_id"] = citation
     # The source's printed R/G label wins over the model's; the mismatch stays in the issues.
     fields["provision_type"] = check.source_type or extracted.provision_type
     return Rule(

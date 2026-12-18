@@ -24,7 +24,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 # Bump whenever a model below changes shape. Part of the rule-set cache key,
 # because a schema change can change what extraction produces.
-SCHEMA_VERSION = "3"
+SCHEMA_VERSION = "4"
 
 ProvisionType = Literal["R", "G"]  # R = binding rule, G = guidance
 
@@ -213,6 +213,8 @@ class Finding(BaseModel):
     evidence: list[EvidenceCheck] = Field(default_factory=list)
     reasoning: str
     missing_information: Optional[str] = None
+    # Set by code on a "not applicable" that a person has to confirm (regcheck.applicability).
+    applicability_issue: Optional[str] = None
 
 
 OverallOutcome = Literal[

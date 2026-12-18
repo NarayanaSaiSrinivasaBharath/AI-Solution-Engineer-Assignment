@@ -1,13 +1,13 @@
 {
   "label": "REAL LLM OUTPUT, saved unedited by live_check.py. Synthetic adverts. Not legal advice.",
-  "executed_at": "2026-12-18T19:19:08+00:00",
+  "executed_at": "2026-12-18T23:10:59+00:00",
   "model": "claude-sonnet-5-5",
   "source": {
     "file": "data/bcobs_2.txt",
     "sections": "FCA Handbook BCOBS 2.2 and 2.3; dates in data/SOURCE.md",
     "sha256": "f55170dfb08fb726e18f70a28760e7868fe9fd7bbce151619cb856c75f700ef0"
   },
-  "schema_version": "3",
+  "schema_version": "4",
   "prompt": "evaluation_v3",
   "rules_from": "extraction.json",
   "advert": "GlobeSend International Payments. Guaranteed best exchange rates, instant transfers to any country, zero fees and complete security for your money.",
@@ -16,735 +16,517 @@
       "overall_once_provisions_are_reviewed": {
         "outcome": "concerns_identified",
         "reasons": [
-          "6 rule(s) raised a potential concern.",
-          "3 rule(s) could not be judged from the copy alone."
+          "8 rule(s) raised a potential concern.",
+          "12 rule(s) could not be judged from the copy alone, for example because a factual claim needs outside proof. Each finding says what is missing.",
+          "2 rule(s) have no usable finding: it was missing, contradictory or not supported by the copy."
         ]
       },
       "report": {
-        "rule_set_key": "f55170dfb08fb726e18f70a28760e7868fe9fd7bbce151619cb856c75f700ef0|extraction_v3|claude-sonnet-5-5|3",
-        "selection_key": "a39bbcc94a73891e0bc3741a629bbf67c97777aaa62b1ed18a9f16b03613a2ac",
+        "rule_set_key": "f55170dfb08fb726e18f70a28760e7868fe9fd7bbce151619cb856c75f700ef0|extraction_v4|claude-sonnet-5-5|4",
+        "selection_key": "a57e83fdd56331259b84f519e0243e41bc18f03e79ce1da8631410a3ec7f6ace",
         "prompt_version": "evaluation_v3",
         "ad_sha256": "f6a0b083674ecf9e28423770d030042daadf0d2411adfd5e615e89896b1569c3",
         "model_name": "claude-sonnet-5-5",
-        "created_at": "2026-12-18T19:20:27.186313Z",
+        "created_at": "2026-12-18T23:12:16.227297Z",
         "scope_assessment": {
-          "product_type": "International money transfer / currency transfer (payment service) offered by GlobeSend",
-          "note": "The copy promotes a cross-border payment service, which falls within BCOBS (payment services). It does not promote any uncovered product.",
+          "product_type": "International currency transfer / payment service (GlobeSend International Payments)",
+          "note": "The copy promotes a cross-border payment/currency transfer service, which falls within BCOBS payment services scope. It does not promote deposit accounts, overdrafts or other products, though the copy does not identify the provider's regulatory status.",
+          "source_covers_product": "yes"
+        },
+        "overall": {
+          "outcome": "concerns_identified",
+          "reasons": [
+            "8 rule(s) raised a potential concern.",
+            "12 rule(s) could not be judged from the copy alone, for example because a factual claim needs outside proof. Each finding says what is missing.",
+            "13 provision(s) of the source gave no rule and have not been reviewed. See the Rules page.",
+            "2 rule(s) have no usable finding: it was missing, contradictory or not supported by the copy."
+          ]
+        },
+        "findings": [
+          {
+            "rule_id": "R01",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates, instant transfers to any country, zero fees and complete security for your money.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "Absolute claims (guaranteed best rates, any country, zero fees, complete security) are unqualified and appear likely to mislead overall.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R02",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates",
+                "verified": true,
+                "issue": null
+              },
+              {
+                "quote": "complete security for your money",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy uses \"guaranteed\" and \"complete security\" without any basis. A guarantee of the best rate is unlikely to be a fair, clear and not misleading description, and \"complete security\" overstates any protection. This is a departure from guidance.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R03",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates",
+                "verified": true,
+                "issue": null
+              },
+              {
+                "quote": "complete security for your money",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "No limits, conditions or exclusions are given for the guarantee or security claims, so the information needed to make them fair and clear is absent.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R04",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates",
+                "verified": true,
+                "issue": null
+              },
+              {
+                "quote": "complete security for your money",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The terms are used but no qualifying information appears with any prominence. The copy has none to present, so it falls short of the guidance on clarity and prominence.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R05",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy relates to a currency transfer service. It claims the best exchange rates for everyone but gives no actual rate, and there is no information on rates customers typically obtain, so the copy alone cannot show whether this misleads.",
+            "missing_information": "Rates typically obtained by target customers on typical transactions, and whether the best-rate claim holds.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R06",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy shows no specific exchange rate and has no disclaimer that a rate is unavailable to some customers.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R07",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not refer to overdrafts.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R08",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "GlobeSend International Payments.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy names \"GlobeSend\", which appears to be a brand or trading name. It is unclear whether this is the firm's name, so this cannot be confirmed from the copy.",
+            "missing_information": "The firm's legal or registered name and whether \"GlobeSend\" is that name.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R09",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "instant transfers to any country",
+                "verified": true,
+                "issue": null
+              },
+              {
+                "quote": "zero fees",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The claims of instant transfers to any country and zero fees are absolute. They cannot be verified from the copy, and transfers to some destinations are unlikely to be instant.",
+            "missing_information": "Actual transfer times, country coverage, fees and any exchange-rate margin.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R10",
+            "status": "not_applicable",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates, instant transfers to any country, zero fees and complete security for your money.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy emphasises benefits but gives no indication of risks, such as exchange rate margins, delays, limits or loss. This applies to a retail banking service only if the product is one. Here the product is a payment service, so R16 is the relevant rule.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R11",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "GlobeSend International Payments. Guaranteed best exchange rates, instant transfers to any country, zero fees and complete security for your money.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy is a single sentence with no information on fees, rates, eligibility, limits or the provider. The audience is not stated, but this is insufficient for an average consumer.",
+            "missing_information": "The target audience and the information provided elsewhere in the promotion.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R12",
+            "status": "evaluation_failed",
+            "evidence": [
+              {
+                "quote": "instant transfers to any country, zero fees",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "Not accepted: the model answered no concern but listed information it still needed. The model answered “no concern identified”, reasoning: The language is short and plain, so it is likely to be understood. Whether it is understood accurately depends on the audience and any other content.",
+            "missing_information": "The target audience.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R13",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates, instant transfers to any country, zero fees and complete security for your money.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy gives no warnings or qualifications. Nothing is hidden in small print, but important information appears to be absent rather than obscured. Absolute claims diminish the need for caveats.",
+            "missing_information": "Whether any limitations or warnings appear elsewhere in the full promotion.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R14",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "GlobeSend International Payments.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy names \"GlobeSend\" but does not show whether this is the provider's actual name. It gives no legal entity name.",
+            "missing_information": "The provider's legal name and whether \"GlobeSend\" is that name.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R15",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "instant transfers to any country",
+                "verified": true,
+                "issue": null
+              },
+              {
+                "quote": "zero fees",
+                "verified": true,
+                "issue": null
+              },
+              {
+                "quote": "Guaranteed best exchange rates",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The claims of best rates, instant transfers everywhere and zero fees cannot be verified from the copy and look overstated. Facts about the service are needed.",
+            "missing_information": "Actual rates, transfer speeds, country coverage, fees and any margin charged.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R16",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates, instant transfers to any country, zero fees and complete security for your money.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy emphasises benefits of a payment service and gives no indication of any risk, such as safeguarding limits, delays or rate variation.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R17",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "GlobeSend International Payments.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy gives very little information for a customer to decide. It does not cover how fees or rates work, limits, or the provider's details. The target audience is not stated.",
+            "missing_information": "The target audience and any further information provided in the promotion.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R18",
+            "status": "evaluation_failed",
+            "evidence": [
+              {
+                "quote": "instant transfers to any country",
+                "verified": true,
+                "issue": null
+              },
+              {
+                "quote": "zero fees",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "Not accepted: the model answered no concern but listed information it still needed. The model answered “no concern identified”, reasoning: The wording is plain and short, so an average customer is likely to understand it. It also appears to be a headline-style claim.",
+            "missing_information": "The target audience.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R19",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates, instant transfers to any country, zero fees and complete security for your money.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "No warnings or conditions are shown. Absolute claims could diminish important information, but it cannot be determined whether warnings exist elsewhere.",
+            "missing_information": "Whether qualifications or warnings appear elsewhere in the full promotion.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R20",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not name the FCA or PRA as regulator.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R21",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "zero fees",
+                "verified": true,
+                "issue": null
+              },
+              {
+                "quote": "instant transfers to any country",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy omits relevant facts such as exchange rate margins, limits, delivery times and destination restrictions. This leaves the claims insufficient and potentially misleading.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R22",
+            "status": "not_applicable",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "\"Best\" is an implied comparison, but no other retail banking service is identified. It relates to a payment service, so the payment service rules are more relevant.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R23",
+            "status": "not_applicable",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "\"Best\" is an implied comparison, but no other retail banking service is identified. It relates to a payment service, so the payment service rules are more relevant.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R24",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The claim of \"best exchange rates\" is an implied comparison with other services but gives no basis or detail. It is not meaningful on its face, although the comparators are unknown.",
+            "missing_information": "Which services are compared and the basis for the \"best\" claim.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R25",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The superlative claim is not balanced or supported by any information about other services, so it is not presented fairly. The comparators are unknown.",
+            "missing_information": "Which services are compared and the basis for the \"best\" claim.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R26",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates",
+                "verified": true,
+                "issue": null
+              },
+              {
+                "quote": "zero fees",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy implies superiority over other providers on rates and fees but gives no comparison data, so meaningfulness cannot be judged. It is also unclear whether it is a cost comparison.",
+            "missing_information": "Cost details of the compared services and the basis for the claim.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R27",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates",
+                "verified": true,
+                "issue": null
+              },
+              {
+                "quote": "zero fees",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy implies superiority over other providers on rates and fees but gives no comparison data, so fairness and balance cannot be judged.",
+            "missing_information": "Cost details of the compared services and the basis for the claim.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R28",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy makes an implied cost comparison claim, and nothing shows the firm holds evidence to substantiate it.",
+            "missing_information": "Substantiation held by the firm for the best-rate and zero-fee claims.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R29",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not refer to a tax treatment or interest rate.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R30",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not refer to a tax treatment or interest rate.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R31",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not communicate a payment account balance.",
+            "missing_information": null,
+            "applicability_issue": null
+          }
+        ],
+        "execution_issues": [
+          "R12: the model answered no concern but listed information it still needed",
+          "R18: the model answered no concern but listed information it still needed"
+        ],
+        "grounding_issues": []
+      }
+    },
+    {
+      "overall_once_provisions_are_reviewed": {
+        "outcome": "concerns_identified",
+        "reasons": [
+          "6 rule(s) raised a potential concern.",
+          "15 rule(s) could not be judged from the copy alone, for example because a factual claim needs outside proof. Each finding says what is missing.",
+          "Some rules or evidence quotes failed verification. They are listed with the results.",
+          "1 rule(s) have no usable finding: it was missing, contradictory or not supported by the copy."
+        ]
+      },
+      "report": {
+        "rule_set_key": "f55170dfb08fb726e18f70a28760e7868fe9fd7bbce151619cb856c75f700ef0|extraction_v4|claude-sonnet-5-5|4",
+        "selection_key": "a57e83fdd56331259b84f519e0243e41bc18f03e79ce1da8631410a3ec7f6ace",
+        "prompt_version": "evaluation_v3",
+        "ad_sha256": "f6a0b083674ecf9e28423770d030042daadf0d2411adfd5e615e89896b1569c3",
+        "model_name": "claude-sonnet-5-5",
+        "created_at": "2026-12-18T23:12:33.332700Z",
+        "scope_assessment": {
+          "product_type": "International payments / currency transfer service (payment service)",
+          "note": "The copy promotes an international money transfer service, which is a payment service and within BCOBS scope. It does not say who the provider is or whether it is regulated, but the product type is covered.",
           "source_covers_product": "yes"
         },
         "overall": {
           "outcome": "concerns_identified",
           "reasons": [
             "6 rule(s) raised a potential concern.",
-            "3 rule(s) could not be judged from the copy alone.",
-            "13 provision(s) of the source gave no rule and have not been reviewed. See the Rules page."
-          ]
-        },
-        "findings": [
-          {
-            "rule_id": "R01",
-            "status": "potential_concern",
-            "evidence": [
-              {
-                "quote": "Guaranteed best exchange rates",
-                "verified": true,
-                "issue": null
-              },
-              {
-                "quote": "complete security for your money",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "Absolute claims such as guaranteed best rates, zero fees and complete security are exaggerated and unqualified, and may give a misleading impression. The copy gives no conditions or limits.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R02",
-            "status": "potential_concern",
-            "evidence": [
-              {
-                "quote": "Guaranteed best exchange rates",
-                "verified": true,
-                "issue": null
-              },
-              {
-                "quote": "complete security for your money",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The copy describes features as \"guaranteed\" and as offering \"complete security\" without conditions (1) and (2) appearing to be met. It states no limits and gives no basis for the terms, so the guidance may not be followed.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R03",
-            "status": "potential_concern",
-            "evidence": [
-              {
-                "quote": "Guaranteed best exchange rates",
-                "verified": true,
-                "issue": null
-              },
-              {
-                "quote": "complete security for your money",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "Exchange rates vary and no provider can normally guarantee the best rate for every transaction. \"Complete security\" is also an absolute claim unlikely to be a fair description, so the terms may not be capable of being fair, clear and not misleading.",
-            "missing_information": "Facts about how the rate and security features actually work."
-          },
-          {
-            "rule_id": "R04",
-            "status": "potential_concern",
-            "evidence": [
-              {
-                "quote": "Guaranteed best exchange rates",
-                "verified": true,
-                "issue": null
-              },
-              {
-                "quote": "complete security for your money",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The copy does not give any limits, conditions or exclusions behind \"guaranteed\" or \"complete security\". Necessary information is therefore not given with clarity and prominence.",
-            "missing_information": "Limits, conditions and exclusions of the guarantee and security."
-          },
-          {
-            "rule_id": "R05",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy relates to currency transfer but does not present any specific exchange rate. Only a general claim about \"best exchange rates\" is made, which is addressed under R01.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R06",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "No specific exchange rate is shown and there is no disclaimer about its availability to particular customers.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R07",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy does not refer to overdrafts.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R08",
-            "status": "no_concern_identified",
-            "evidence": [
-              {
-                "quote": "GlobeSend International Payments",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The copy names the firm or brand as GlobeSend. It is unclear whether this is the full legal or authorised name.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R09",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy promotes a payment service rather than a retail banking (deposit) service, so the payment service provision (R14) is the relevant one.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R10",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The benefits emphasised relate to a payment service, not a retail banking service. The equivalent payment service rule is R15.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R11",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy promotes a payment service, so the payment service provision (R16) is the relevant one rather than the retail banking provision.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R12",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy promotes a payment service, so the payment service provision (R17) is the relevant one rather than the retail banking provision.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R13",
-            "status": "no_concern_identified",
-            "evidence": [
-              {
-                "quote": "GlobeSend International Payments",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The promotion names the provider as GlobeSend. It is unclear whether this is the full legal or authorised name.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R14",
-            "status": "insufficient_evidence",
-            "evidence": [
-              {
-                "quote": "Guaranteed best exchange rates",
-                "verified": true,
-                "issue": null
-              },
-              {
-                "quote": "zero fees",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "Claims of guaranteed best rates, instant transfers to any country, zero fees and complete security cannot be verified from the copy. Their accuracy depends on how the service works.",
-            "missing_information": "Facts on actual rates, fees, transfer speed, destination coverage and security of the service."
-          },
-          {
-            "rule_id": "R15",
-            "status": "potential_concern",
-            "evidence": [
-              {
-                "quote": "instant transfers to any country, zero fees and complete security for your money",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The copy emphasises several benefits but gives no indication of any risks, limits or conditions.",
-            "missing_information": "Relevant risks of the service, for example rate variation, delays, restrictions and safeguarding limits."
-          },
-          {
-            "rule_id": "R16",
-            "status": "insufficient_evidence",
-            "evidence": [],
-            "reasoning": "The target audience is not identified, and the copy is too brief to judge whether it is sufficient for the average member of that audience.",
-            "missing_information": "Identity of the target audience and the full promotion context."
-          },
-          {
-            "rule_id": "R17",
-            "status": "insufficient_evidence",
-            "evidence": [],
-            "reasoning": "Nothing in the copy visibly disguises or obscures information, but it is not clear whether the important terms appear elsewhere. Missing information is addressed under other rules.",
-            "missing_information": "Whether any warnings, terms or conditions appear in the full promotion, and how prominently."
-          },
-          {
-            "rule_id": "R18",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy does not name the FCA or PRA as regulator.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R19",
-            "status": "potential_concern",
-            "evidence": [
-              {
-                "quote": "zero fees",
-                "verified": true,
-                "issue": null
-              },
-              {
-                "quote": "instant transfers to any country",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The copy omits relevant facts such as conditions on the guarantee, possible exchange rate margins, country restrictions and transfer limits. This makes the information insufficient and potentially misleading.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R20",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy does not explicitly compare the service with other identified retail banking services. The \"best\" claim is addressed under R01.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R21",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy does not explicitly compare the service with other identified retail banking services.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R22",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy does not explicitly compare the payment service with other identified services.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R23",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy does not explicitly compare the payment service with other identified services.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R24",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy does not compare costs with another named provider. The superlative \"best\" claim is dealt with under R01.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R25",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy does not compare costs with another named provider.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R26",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy does not make an explicit cost comparison with another provider's service.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R27",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy does not refer to a tax treatment or rate of interest payable.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R28",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy does not refer to a tax treatment or rate of interest payable.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R29",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy does not communicate a payment account balance.",
-            "missing_information": null
-          }
-        ],
-        "execution_issues": [],
-        "grounding_issues": []
-      }
-    },
-    {
-      "overall_once_provisions_are_reviewed": {
-        "outcome": "concerns_identified",
-        "reasons": [
-          "11 rule(s) raised a potential concern.",
-          "6 rule(s) could not be judged from the copy alone."
-        ]
-      },
-      "report": {
-        "rule_set_key": "f55170dfb08fb726e18f70a28760e7868fe9fd7bbce151619cb856c75f700ef0|extraction_v3|claude-sonnet-5-5|3",
-        "selection_key": "a39bbcc94a73891e0bc3741a629bbf67c97777aaa62b1ed18a9f16b03613a2ac",
-        "prompt_version": "evaluation_v3",
-        "ad_sha256": "f6a0b083674ecf9e28423770d030042daadf0d2411adfd5e615e89896b1569c3",
-        "model_name": "claude-sonnet-5-5",
-        "created_at": "2026-12-18T19:20:38.796482Z",
-        "scope_assessment": {
-          "product_type": "International currency transfer / payment service (GlobeSend International Payments)",
-          "note": "The copy promotes an international payments/transfer service, which is a payment service covered by BCOBS 2.2 and 2.3. It does not promote any uncovered product.",
-          "source_covers_product": "yes"
-        },
-        "overall": {
-          "outcome": "concerns_identified",
-          "reasons": [
-            "11 rule(s) raised a potential concern.",
-            "6 rule(s) could not be judged from the copy alone.",
-            "13 provision(s) of the source gave no rule and have not been reviewed. See the Rules page."
-          ]
-        },
-        "findings": [
-          {
-            "rule_id": "R01",
-            "status": "potential_concern",
-            "evidence": [
-              {
-                "quote": "Guaranteed best exchange rates, instant transfers to any country, zero fees and complete security for your money.",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The copy makes absolute, unqualified claims (guaranteed best rates, instant transfers to any country, zero fees, complete security) that appear exaggerated and likely to mislead without qualification or substantiation.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R02",
-            "status": "potential_concern",
-            "evidence": [
-              {
-                "quote": "Guaranteed best exchange rates",
-                "verified": true,
-                "issue": null
-              },
-              {
-                "quote": "complete security for your money",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The copy uses \"guaranteed\" and \"complete security\" to describe features. Conditions (1) and (2) are not met, as assessed under R03 and R04. This is guidance, so it is a departure from guidance rather than a breach of a binding rule.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R03",
-            "status": "potential_concern",
-            "evidence": [
-              {
-                "quote": "Guaranteed best exchange rates",
-                "verified": true,
-                "issue": null
-              },
-              {
-                "quote": "complete security for your money",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "\"Guaranteed best\" rates are unlikely to be a fair, clear and not misleading description, since exchange rates fluctuate and no provider can guarantee the best rate. \"Complete security\" is an absolute claim that is unlikely to reflect how safeguarding works. Facts on how the features work are not provided, but the absolute wording appears problematic.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R04",
-            "status": "potential_concern",
-            "evidence": [
-              {
-                "quote": "Guaranteed best exchange rates",
-                "verified": true,
-                "issue": null
-              },
-              {
-                "quote": "complete security for your money",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "No limits, conditions or exclusions are given alongside \"guaranteed\" or \"complete security\", such as what the rate is compared against or how funds are safeguarded.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R05",
-            "status": "insufficient_evidence",
-            "evidence": [
-              {
-                "quote": "Guaranteed best exchange rates",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The copy relates to a currency transfer service and refers to exchange rates, but it presents no specific rate. Whether the implied \"best\" rate is actually obtained by the audience in typical transactions cannot be judged from the copy alone.",
-            "missing_information": "Rates actually obtained by the target audience in typical transactions."
-          },
-          {
-            "rule_id": "R06",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy shows no specific exchange rate and includes no disclaimer that a rate is unavailable to some customers.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R07",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy does not refer to overdrafts.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R08",
-            "status": "insufficient_evidence",
-            "evidence": [
-              {
-                "quote": "GlobeSend International Payments.",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "This is a payment service promotion, so the banking rule is arguably not the operative one. If it is treated as applying, a trading name \"GlobeSend\" is shown, though it is unclear whether it is the firm's name. The payment service equivalent is R13.",
-            "missing_information": "Whether \"GlobeSend\" is the firm's legal or registered name, and whether the copy is directed at banking customers."
-          },
-          {
-            "rule_id": "R09",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy promotes a payment service, not a retail banking service, so the banking-specific accuracy rule is not the operative one. The payment service equivalent is R14.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R10",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy promotes a payment service rather than a retail banking service. The payment service equivalent is R15.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R11",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy promotes a payment service rather than a retail banking service. The payment service equivalent is R16.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R12",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy promotes a payment service rather than a retail banking service. The payment service equivalent is R17.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R13",
-            "status": "insufficient_evidence",
-            "evidence": [
-              {
-                "quote": "GlobeSend International Payments.",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The copy names \"GlobeSend\" as the brand. It is unclear whether this is the provider's full name, as no legal entity name is given.",
-            "missing_information": "Whether \"GlobeSend\" is the name of the authorised provider."
-          },
-          {
-            "rule_id": "R14",
-            "status": "potential_concern",
-            "evidence": [
-              {
-                "quote": "instant transfers to any country",
-                "verified": true,
-                "issue": null
-              },
-              {
-                "quote": "zero fees",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "Claims of instant transfers to any country and zero fees are absolute and probably not accurate for every route, since sanctions, cut-offs and currency conversion margins can apply. Accuracy cannot be fully verified from the copy, but the absolute wording is a concern.",
-            "missing_information": "Facts about the actual transfer speeds, country coverage and fees."
-          },
-          {
-            "rule_id": "R15",
-            "status": "potential_concern",
-            "evidence": [
-              {
-                "quote": "Guaranteed best exchange rates, instant transfers to any country, zero fees and complete security for your money.",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The copy emphasises benefits (best rates, speed, no fees, security) with no indication of risks such as exchange rate movement, delays or limits on safeguarding.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R16",
-            "status": "potential_concern",
-            "evidence": [
-              {
-                "quote": "Guaranteed best exchange rates, instant transfers to any country, zero fees and complete security for your money.",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The copy is very brief and gives no information on how the service works, its conditions or limits. It is not sufficient for the average member of the audience to understand the service, and the audience is not identified.",
-            "missing_information": "Identity of the target audience."
-          },
-          {
-            "rule_id": "R17",
-            "status": "potential_concern",
-            "evidence": [
-              {
-                "quote": "Guaranteed best exchange rates, instant transfers to any country, zero fees and complete security for your money.",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "No warnings or conditions appear, so important information such as the limits to the claims is effectively omitted. The absolute claims diminish the significance of any relevant limitations.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R18",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy does not name the FCA or PRA as regulator.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R19",
-            "status": "potential_concern",
-            "evidence": [
-              {
-                "quote": "zero fees",
-                "verified": true,
-                "issue": null
-              },
-              {
-                "quote": "instant transfers to any country",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The copy omits relevant facts such as the basis for the \"best\" rate, whether margins apply to exchange rates, transfer times, restrictions on countries, and how money is protected. This makes the information insufficient and potentially misleading.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R20",
-            "status": "not_applicable",
-            "evidence": [
-              {
-                "quote": "Guaranteed best exchange rates",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "\"Best\" implies a comparison with other providers, but no specific comparison is made, and the services are not retail banking services. The rule is not clearly engaged.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R21",
-            "status": "not_applicable",
-            "evidence": [
-              {
-                "quote": "Guaranteed best exchange rates",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "No explicit comparison with identified retail banking services is made. The superlative implies a comparison, but the copy does not compare retail banking services.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R22",
-            "status": "insufficient_evidence",
-            "evidence": [
-              {
-                "quote": "Guaranteed best exchange rates",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The superlative \"best\" implies a comparison with other providers' payment services, but nothing is stated about what is compared or on what basis. Whether the implied comparison is meaningful cannot be judged.",
-            "missing_information": "Details of the competitor services and rates the \"best\" claim is based on."
-          },
-          {
-            "rule_id": "R23",
-            "status": "potential_concern",
-            "evidence": [
-              {
-                "quote": "Guaranteed best exchange rates",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The implied comparison, \"best\", is one-sided and unqualified, with no balancing information. It does not appear to be fair and balanced.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R24",
-            "status": "insufficient_evidence",
-            "evidence": [
-              {
-                "quote": "Guaranteed best exchange rates",
-                "verified": true,
-                "issue": null
-              },
-              {
-                "quote": "zero fees",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The copy implies the service is cheaper than others, but no specific provider is named and no costs are given. Whether it is a comparison with another provider's service, and whether it is meaningful, cannot be determined.",
-            "missing_information": "Cost details of the services compared and the basis of the \"best\" claim."
-          },
-          {
-            "rule_id": "R25",
-            "status": "potential_concern",
-            "evidence": [
-              {
-                "quote": "Guaranteed best exchange rates",
-                "verified": true,
-                "issue": null
-              },
-              {
-                "quote": "zero fees",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The implied cost superiority is stated in absolute terms, with no balancing context. It is not presented in a fair and balanced way.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R26",
-            "status": "insufficient_evidence",
-            "evidence": [
-              {
-                "quote": "Guaranteed best exchange rates",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "No substantiation is shown for the claim that the rates are the best. The copy alone does not show whether the provider holds evidence.",
-            "missing_information": "Substantiation held by the provider for the \"best\" rate claim."
-          },
-          {
-            "rule_id": "R27",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy refers to exchange rates and fees, not a tax treatment or interest rate payable on a retail banking service.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R28",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy does not refer to a tax treatment or an interest rate payable.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R29",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy does not communicate the balance of a payment account.",
-            "missing_information": null
-          }
-        ],
-        "execution_issues": [],
-        "grounding_issues": []
-      }
-    },
-    {
-      "overall_once_provisions_are_reviewed": {
-        "outcome": "concerns_identified",
-        "reasons": [
-          "7 rule(s) raised a potential concern.",
-          "8 rule(s) could not be judged from the copy alone.",
-          "1 rule(s) have no usable finding: it was missing, contradictory or not supported by the copy."
-        ]
-      },
-      "report": {
-        "rule_set_key": "f55170dfb08fb726e18f70a28760e7868fe9fd7bbce151619cb856c75f700ef0|extraction_v3|claude-sonnet-5-5|3",
-        "selection_key": "a39bbcc94a73891e0bc3741a629bbf67c97777aaa62b1ed18a9f16b03613a2ac",
-        "prompt_version": "evaluation_v3",
-        "ad_sha256": "f6a0b083674ecf9e28423770d030042daadf0d2411adfd5e615e89896b1569c3",
-        "model_name": "claude-sonnet-5-5",
-        "created_at": "2026-12-18T19:20:43.299156Z",
-        "scope_assessment": {
-          "product_type": "International currency transfer / payment service (GlobeSend International Payments)",
-          "note": "The copy promotes an international money transfer (payment service), which BCOBS covers. It does not appear to promote anything else.",
-          "source_covers_product": "yes"
-        },
-        "overall": {
-          "outcome": "concerns_identified",
-          "reasons": [
-            "7 rule(s) raised a potential concern.",
-            "8 rule(s) could not be judged from the copy alone.",
+            "15 rule(s) could not be judged from the copy alone, for example because a factual claim needs outside proof. Each finding says what is missing.",
+            "Some rules or evidence quotes failed verification. They are listed with the results.",
             "13 provision(s) of the source gave no rule and have not been reviewed. See the Rules page.",
             "1 rule(s) have no usable finding: it was missing, contradictory or not supported by the copy."
           ]
@@ -760,8 +542,9 @@
                 "issue": null
               }
             ],
-            "reasoning": "The copy makes absolute, unqualified claims (guaranteed best rates, instant transfers to any country, zero fees, complete security). These are exaggerated and likely to mislead without substantiation or qualifications.",
-            "missing_information": null
+            "reasoning": "Absolute claims such as \"guaranteed best\", \"zero fees\", \"any country\" and \"complete security\" are unqualified and likely to mislead overall.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R02",
@@ -778,8 +561,9 @@
                 "issue": null
               }
             ],
-            "reasoning": "The copy uses \"guaranteed\" and \"complete security\" to describe features. The guidance conditions are not shown to be met, so this departs from the guidance.",
-            "missing_information": null
+            "reasoning": "The copy describes the rates as \"guaranteed\" and the money as having \"complete security\". Nothing shows these can be fairly described this way, and an absolute guarantee of the best rate looks unsupportable.",
+            "missing_information": "Facts on what, if anything, is guaranteed and what safeguarding of customer money applies.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R03",
@@ -796,8 +580,9 @@
                 "issue": null
               }
             ],
-            "reasoning": "A \"guaranteed best\" rate is unlikely to be a fair, clear and not misleading description, as rates vary and the best rate cannot be guaranteed. \"Complete security\" is an absolute claim that is unlikely to be accurate.",
-            "missing_information": "Facts on how rates are set and how customer money is safeguarded."
+            "reasoning": "The terms \"guaranteed\" and \"complete security\" are used without any limits, conditions or exclusions, such as how the rate is compared or how funds are safeguarded.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R04",
@@ -814,8 +599,9 @@
                 "issue": null
               }
             ],
-            "reasoning": "The copy gives no limits, conditions or exclusions alongside \"guaranteed\" or \"complete security\". Necessary information is absent.",
-            "missing_information": null
+            "reasoning": "The copy gives no qualifying information at all, so it cannot be presented with sufficient clarity and prominence.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R05",
@@ -827,61 +613,29 @@
                 "issue": null
               }
             ],
-            "reasoning": "The copy refers to exchange rates generally but presents no specific rate. It is not possible to tell whether a rate is presented as available to people unlikely to obtain it.",
-            "missing_information": "Any specific exchange rate shown and the rates typical customers actually obtain."
+            "reasoning": "This is a currency transfer service, and the copy implies the best rates are available to all customers. It gives no rate and no information on what customers typically obtain, so this cannot be judged.",
+            "missing_information": "Information on the rates typically obtained by target customers on typical transactions.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R06",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy shows no specific exchange rate and has no disclaimer about rate availability.",
-            "missing_information": null
+            "reasoning": "The copy shows no specific exchange rate and has no disclaimer about its availability.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R07",
             "status": "not_applicable",
             "evidence": [],
             "reasoning": "The copy does not mention overdrafts.",
-            "missing_information": null
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R08",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "This is a payment service promotion, which is covered by the payment services rules (R13). It is not a retail banking service promotion, so the banking-specific rule does not apply.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R09",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy promotes a payment service rather than a retail banking (deposit) service. The BCOBS 2.3.1R banking rule is not the relevant one; R14 covers accuracy for payment services.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R10",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy promotes a payment service, not a retail banking service. R15 is the relevant rule.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R11",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy promotes a payment service, not a retail banking service. R16 is the relevant rule.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R12",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy promotes a payment service, not a retail banking service. R17 is the relevant rule.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R13",
-            "status": "evaluation_failed",
+            "status": "insufficient_evidence",
             "evidence": [
               {
                 "quote": "GlobeSend International Payments.",
@@ -889,15 +643,16 @@
                 "issue": null
               }
             ],
-            "reasoning": "Not accepted: the model answered no concern but listed information it still needed. The model answered “no concern identified”, reasoning: The copy names \"GlobeSend\" as the brand. It is not clear whether this is the provider's full or legal name, but a firm name does appear.",
-            "missing_information": "Confirmation that GlobeSend is the provider's name as authorised or registered."
+            "reasoning": "This is a payment service promotion, so the payment service rule (R14) is the relevant one. The copy names GlobeSend, but it is unclear whether that is the firm's legal name or only a trading name.",
+            "missing_information": "Whether this is a banking-customer communication or promotion, and the firm's full name.",
+            "applicability_issue": null
           },
           {
-            "rule_id": "R14",
-            "status": "potential_concern",
+            "rule_id": "R09",
+            "status": "insufficient_evidence",
             "evidence": [
               {
-                "quote": "instant transfers to any country",
+                "quote": "Guaranteed best exchange rates",
                 "verified": true,
                 "issue": null
               },
@@ -907,24 +662,40 @@
                 "issue": null
               }
             ],
-            "reasoning": "Claims of instant transfers to any country and zero fees are likely inaccurate, as sanctions, corridor limits and processing times usually apply. Exchange-rate margins may also be a cost. No substantiation is shown.",
-            "missing_information": "Facts on transfer speeds, country coverage and the fee structure."
+            "reasoning": "The claims of \"guaranteed best exchange rates\" and \"zero fees\" are absolute and cannot be verified from the copy. This is a payment service, so the payment service rule (R15) is the more direct one, but retail banking accuracy cannot be confirmed either.",
+            "missing_information": "Facts on actual rates, fees and transfer speeds.",
+            "applicability_issue": null
           },
           {
-            "rule_id": "R15",
-            "status": "potential_concern",
+            "rule_id": "R10",
+            "status": "insufficient_evidence",
             "evidence": [
               {
-                "quote": "Guaranteed best exchange rates, instant transfers to any country, zero fees and complete security for your money.",
+                "quote": "instant transfers to any country, zero fees and complete security for your money",
                 "verified": true,
                 "issue": null
               }
             ],
-            "reasoning": "The copy emphasises benefits with no indication of risks or limitations, such as rate variability, delays or safeguarding limits.",
-            "missing_information": null
+            "reasoning": "The copy is promotional and emphasises benefits with no risks or limitations. However, this is a payment service, so R16 is the more direct rule and the retail banking rule may not apply.",
+            "missing_information": "Whether the service is a retail banking service and what risks apply.",
+            "applicability_issue": null
           },
           {
-            "rule_id": "R16",
+            "rule_id": "R11",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "GlobeSend International Payments.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy is a payment service promotion, so the payment service rule (R17) is the more direct one. The audience is not identified.",
+            "missing_information": "Identity of the target or likely audience.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R12",
             "status": "insufficient_evidence",
             "evidence": [
               {
@@ -933,92 +704,139 @@
                 "issue": null
               }
             ],
-            "reasoning": "The copy is very brief and gives no information on terms, limits or conditions. An average customer would not have enough to make an informed decision. The target audience is not identified.",
-            "missing_information": "Target audience and the rest of the promotion's content."
+            "reasoning": "The wording is plain, but the target audience is unknown. This is a payment service, so R18 is the more direct rule.",
+            "missing_information": "Identity of the target or likely audience.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R13",
+            "status": "evaluation_failed",
+            "evidence": [],
+            "reasoning": "Not accepted: no concern identified has no verified quote from the copy. The model answered “no concern identified”, reasoning: The copy has no small print or buried text. However, important information such as conditions, limits and fees is absent altogether rather than disguised. This is a payment service, so R19 is the more direct rule.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R14",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "GlobeSend International Payments.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy names \"GlobeSend\", but it is unclear whether this is the provider's actual name or only a brand or product name.",
+            "missing_information": "The provider's full legal or registered name.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R15",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates, instant transfers to any country, zero fees",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "These absolute claims about rates, speed, destinations and fees cannot be verified from the copy. They look like overstatements, but the facts are needed to confirm that.",
+            "missing_information": "Facts on actual exchange rates, fees, transfer speeds and available destinations.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R16",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "instant transfers to any country, zero fees and complete security for your money",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy emphasises benefits of a payment service and gives no indication of risks, limitations or conditions, such as sanctions, delays or exchange rate margins.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R17",
             "status": "insufficient_evidence",
             "evidence": [
               {
-                "quote": "Guaranteed best exchange rates, instant transfers to any country, zero fees and complete security for your money.",
+                "quote": "GlobeSend International Payments.",
                 "verified": true,
                 "issue": null
               }
             ],
-            "reasoning": "The copy gives no qualifications or warnings at all. Limits and conditions that would matter to customers are omitted, though it is not clear whether they exist elsewhere in the promotion.",
-            "missing_information": "Whether any terms, warnings or conditions appear elsewhere in the full promotion."
+            "reasoning": "The copy gives only headline claims. It does not say how the service works, what the rates and charges are or what the conditions are, and the audience is not identified, so sufficiency cannot be judged properly.",
+            "missing_information": "Identity of the target audience and the full terms of the service.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R18",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy does not name the FCA or PRA.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R19",
-            "status": "potential_concern",
+            "status": "insufficient_evidence",
             "evidence": [
-              {
-                "quote": "zero fees",
-                "verified": true,
-                "issue": null
-              },
               {
                 "quote": "instant transfers to any country",
                 "verified": true,
                 "issue": null
               }
             ],
-            "reasoning": "The copy omits relevant facts such as exchange-rate margins, transfer times, destination limits and how money is safeguarded. This makes the claims insufficient and potentially misleading.",
-            "missing_information": null
+            "reasoning": "The language is simple and probably understandable, but the target audience is not identified.",
+            "missing_information": "Identity of the target or likely audience.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R19",
+            "status": "no_concern_identified",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates, instant transfers to any country, zero fees and complete security for your money.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy has no small print or warnings that are hidden. Important qualifications are simply not given, which is better assessed under the fair, clear and not misleading and risk rules than as disguising or obscuring information.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R20",
             "status": "not_applicable",
-            "evidence": [
-              {
-                "quote": "Guaranteed best exchange rates",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "\"Best\" implies a comparison with other providers, but no specific comparison of services is made. This rule applies to retail banking services, and none is compared.",
-            "missing_information": null
+            "evidence": [],
+            "reasoning": "The copy does not name the FCA or PRA.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R21",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy does not compare a retail banking service with others.",
-            "missing_information": null
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates, instant transfers to any country, zero fees and complete security for your money.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy omits relevant facts such as how the rates are compared, any exchange rate margin, countries or limits that are excluded, how safeguarding works and the actual transfer times. The omissions make the information unclear and potentially misleading.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R22",
-            "status": "insufficient_evidence",
-            "evidence": [
-              {
-                "quote": "Guaranteed best exchange rates",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "\"Best exchange rates\" implies superiority over other providers, but no explicit comparison is made. It is unclear what is being compared, so meaningfulness cannot be judged.",
-            "missing_information": "Whether the \"best\" claim is meant as a comparison, and what services and rates it covers."
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy makes no explicit comparison with other services, although \"best exchange rates\" implies a superlative claim.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R23",
-            "status": "insufficient_evidence",
-            "evidence": [
-              {
-                "quote": "Guaranteed best exchange rates",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "\"Best\" implies a comparison with other providers, but no basis or balance is given. Fairness cannot be judged without knowing what is compared.",
-            "missing_information": "The basis and scope of the implied comparison."
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not compare with other services.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R24",
@@ -1030,8 +848,9 @@
                 "issue": null
               }
             ],
-            "reasoning": "The claim implies a cost comparison with other providers' rates, but it does not name other providers or give details. It is unclear whether this is a currency transfer cost comparison and whether it is meaningful.",
-            "missing_information": "Details of any comparison with other providers and the costs compared."
+            "reasoning": "\"Best exchange rates\" implies a superiority comparison with other providers. It gives no basis, so it is not clear if the comparison is meaningful.",
+            "missing_information": "The basis of the implied comparison and the services compared.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R25",
@@ -1043,8 +862,9 @@
                 "issue": null
               }
             ],
-            "reasoning": "The implied superlative comparison is not presented with any balancing information. Fairness cannot be assessed without knowing the basis.",
-            "missing_information": "The basis of the \"best\" claim and the comparison data."
+            "reasoning": "The implied comparison with other providers is a bare superlative with no basis or balance, so fairness cannot be confirmed.",
+            "missing_information": "The basis of the implied comparison and the services compared.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R26",
@@ -1056,34 +876,527 @@
                 "issue": null
               }
             ],
-            "reasoning": "The copy gives no evidence for the \"best\" claim, and substantiation cannot be judged from the copy alone.",
-            "missing_information": "The provider's substantiation for the \"best exchange rates\" and \"zero fees\" claims."
+            "reasoning": "The claim of best rates implies superiority over other providers on cost, but no comparison data is shown, so its meaningfulness cannot be judged.",
+            "missing_information": "Cost details of the compared services and the basis of the comparison.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R27",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy relates to a payment service and mentions no interest rate or tax treatment. It also does not relate to a retail banking service.",
-            "missing_information": null
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The implied cost comparison is a bare superlative with no comparators, so a fair and balanced presentation cannot be confirmed.",
+            "missing_information": "Cost details of the compared services and the basis of the comparison.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R28",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy mentions no tax treatment or interest rate, and it promotes a payment service.",
-            "missing_information": null
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy implies a comparative cost claim, and nothing shows the provider holds substantiation for it.",
+            "missing_information": "Substantiation held for the best rate claim.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R29",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy does not communicate a payment account balance.",
-            "missing_information": null
+            "reasoning": "The copy refers to no tax treatment or interest rate. An exchange rate is not an interest rate.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R30",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy refers to no tax treatment or interest rate.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R31",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not communicate the balance of a payment account.",
+            "missing_information": null,
+            "applicability_issue": null
           }
         ],
-        "execution_issues": [
-          "R13: the model answered no concern but listed information it still needed"
+        "execution_issues": [],
+        "grounding_issues": [
+          "R13: no concern identified has no verified quote from the copy"
+        ]
+      }
+    },
+    {
+      "overall_once_provisions_are_reviewed": {
+        "outcome": "concerns_identified",
+        "reasons": [
+          "13 rule(s) raised a potential concern.",
+          "8 rule(s) could not be judged from the copy alone, for example because a factual claim needs outside proof. Each finding says what is missing."
+        ]
+      },
+      "report": {
+        "rule_set_key": "f55170dfb08fb726e18f70a28760e7868fe9fd7bbce151619cb856c75f700ef0|extraction_v4|claude-sonnet-5-5|4",
+        "selection_key": "a57e83fdd56331259b84f519e0243e41bc18f03e79ce1da8631410a3ec7f6ace",
+        "prompt_version": "evaluation_v3",
+        "ad_sha256": "f6a0b083674ecf9e28423770d030042daadf0d2411adfd5e615e89896b1569c3",
+        "model_name": "claude-sonnet-5-5",
+        "created_at": "2026-12-18T23:12:43.592443Z",
+        "scope_assessment": {
+          "product_type": "International payment / currency transfer service (payment service)",
+          "note": "The copy promotes an international money transfer service, which is a payment service and so falls within BCOBS scope. It does not say whether GlobeSend is a regulated provider or what its authorisation is.",
+          "source_covers_product": "yes"
+        },
+        "overall": {
+          "outcome": "concerns_identified",
+          "reasons": [
+            "13 rule(s) raised a potential concern.",
+            "8 rule(s) could not be judged from the copy alone, for example because a factual claim needs outside proof. Each finding says what is missing.",
+            "13 provision(s) of the source gave no rule and have not been reviewed. See the Rules page."
+          ]
+        },
+        "findings": [
+          {
+            "rule_id": "R01",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates, instant transfers to any country, zero fees and complete security for your money.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy makes absolute claims (guaranteed best rates, instant transfers to any country, zero fees, complete security) with no qualification, so it is likely to mislead overall.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R02",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates",
+                "verified": true,
+                "issue": null
+              },
+              {
+                "quote": "complete security for your money",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "\"Guaranteed\" and \"complete security\" are used without any basis. It is unlikely that best rates can be guaranteed or that security is complete, so the terms may not be a fair, clear and not misleading description.",
+            "missing_information": "Facts about the actual rate guarantee and the safeguarding or security measures in place.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R03",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates",
+                "verified": true,
+                "issue": null
+              },
+              {
+                "quote": "complete security for your money",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy gives no limits, conditions or exclusions to qualify \"guaranteed\" or \"complete security\", so the information needed to make these terms fair and clear is missing.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R04",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates",
+                "verified": true,
+                "issue": null
+              },
+              {
+                "quote": "complete security for your money",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy gives no qualifying information at all next to \"guaranteed\" and \"complete security\", so it cannot present such information with clarity and prominence.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R05",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "This is a currency transfer service and the copy refers to exchange rates, claiming they are the best and guaranteed. No specific rate is shown, and we cannot tell whether customers typically obtain such rates.",
+            "missing_information": "Rates typically obtained by target customers on typical transactions, and whether the best-rate claim holds for them.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R06",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy shows no specific exchange rate and includes no disclaimer about rate availability.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R07",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not refer to overdrafts.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R08",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "GlobeSend International Payments.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy names GlobeSend as the brand. Whether this is the firm's full legal name cannot be told, and the promotion is a payment service one, which R14 covers.",
+            "missing_information": "Whether GlobeSend is the firm's name and whether the copy is a retail banking communication or promotion.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R09",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates, instant transfers to any country, zero fees",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy is a retail banking rule item, but the service promoted is a payment service, so R15 is the relevant accuracy rule. Under this rule, retail banking accuracy cannot be established from the copy.",
+            "missing_information": "Whether the promoted service is a retail banking service rather than a payment service.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R10",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy promotes a payment service rather than a retail banking service in the deposit-account sense, so this rule does not apply. R16 deals with the payment service benefits.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R11",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "GlobeSend International Payments.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy is a payment service promotion, which R17 covers rather than this retail banking rule. The audience is not identified, so sufficiency cannot be judged here.",
+            "missing_information": "Identity of the target or likely audience, and whether the copy is a retail banking communication.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R12",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "instant transfers to any country",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy is a payment service promotion, which R18 covers rather than this retail banking rule. The wording is plain, but the audience is not identified.",
+            "missing_information": "Identity of the target or likely audience, and whether the copy is a retail banking communication.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R13",
+            "status": "not_applicable",
+            "evidence": [
+              {
+                "quote": "zero fees and complete security for your money",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy promotes a payment service, so R19 is the relevant rule and this retail banking rule does not apply.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R14",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "GlobeSend International Payments.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy names \"GlobeSend\" as the brand. This may be a trading name rather than the provider's full name, but the provider is identified by name.",
+            "missing_information": "Whether \"GlobeSend\" is the provider's legal or registered name.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R15",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "instant transfers to any country",
+                "verified": true,
+                "issue": null
+              },
+              {
+                "quote": "zero fees",
+                "verified": true,
+                "issue": null
+              },
+              {
+                "quote": "Guaranteed best exchange rates",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "Claims of transfers to any country, instant transfers, zero fees and guaranteed best rates appear absolute and are unlikely to be accurate for every transfer. Examples include sanctioned destinations, delays from checks, and exchange rate margins, so there is a potential concern.",
+            "missing_information": "Facts about the service, such as the countries covered, the transfer times, the fees and the rate margins.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R16",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates, instant transfers to any country, zero fees and complete security for your money.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy emphasises benefits (best rates, speed, no fees, security) and gives no indication of risks or limitations, such as delays, rate variation or loss of funds.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R17",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates, instant transfers to any country, zero fees and complete security for your money.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy is very short and gives no information on how rates are set, which countries or currencies are covered, any limits, or any conditions. This is not enough for an average customer to decide.",
+            "missing_information": "Identity of the target audience.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R18",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "instant transfers to any country",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The wording is plain and short, so it is likely to be understood, but the audience is not identified. The unqualified claims also could be misunderstood, so whether it is understood cannot be fully judged.",
+            "missing_information": "Identity of the target or likely audience.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R19",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "zero fees and complete security for your money",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy gives no warnings or qualifications, and absolute claims like \"complete security\" and \"zero fees\" diminish or hide any important information such as limits, fees and conditions that should be shown.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R20",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not name the FCA or PRA.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R21",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates, instant transfers to any country, zero fees and complete security for your money.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy omits relevant facts such as how rates are set, transfer times, countries covered and how funds are protected. This makes the claims insufficient and potentially misleading.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R22",
+            "status": "not_applicable",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "\"Best\" is an implied comparison with other providers, but the copy names no specific services to compare. This rule covers retail banking services, and this is a payment service.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R23",
+            "status": "not_applicable",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The implied comparison relates to a payment service, which R25 covers rather than this retail banking comparison rule.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R24",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "\"Best\" implies a comparison with other providers, but the copy does not say what it is compared with, on what basis, or against which services. The comparison therefore is not shown to be meaningful.",
+            "missing_information": "Details of the compared services and the basis for \"best\".",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R25",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The superlative \"best\" is unqualified and has no stated basis for comparison. This presents an implied comparison in a way that is not fair and balanced.",
+            "missing_information": "Details of the compared services and the basis for \"best\".",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R26",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates",
+                "verified": true,
+                "issue": null
+              },
+              {
+                "quote": "zero fees",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy implies better costs than other providers (best rates, zero fees) but gives no basis, so the comparison is not shown to be meaningful.",
+            "missing_information": "Cost details of the compared services and the basis for the claim.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R27",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates",
+                "verified": true,
+                "issue": null
+              },
+              {
+                "quote": "zero fees",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The implied cost superiority is unqualified and has no stated comparator or basis, so it is not presented in a fair and balanced way.",
+            "missing_information": "Cost details of the compared services and the basis for the claim.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R28",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "Guaranteed best exchange rates",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy makes an implied cost comparison, but we cannot tell whether the provider holds evidence to substantiate \"best\" rates.",
+            "missing_information": "Substantiation held by the provider for the best-rate and zero-fee claims.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R29",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not refer to a tax treatment or a rate of interest.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R30",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not refer to a tax treatment or a rate of interest.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R31",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not communicate a payment account balance.",
+            "missing_information": null,
+            "applicability_issue": null
+          }
         ],
+        "execution_issues": [],
         "grounding_issues": []
       }
     }

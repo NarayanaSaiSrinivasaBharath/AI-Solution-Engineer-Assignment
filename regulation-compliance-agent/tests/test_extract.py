@@ -73,12 +73,12 @@ def test_empty_source_is_rejected_before_any_llm_call():
 def test_rule_set_is_tagged_for_cache_key():
     rule_set = extract_rules(FakeLLM.from_dir(), SOURCE)
     assert rule_set.source_sha256 == sha256_text(SOURCE)
-    assert rule_set.prompt_version == "extraction_v3"
+    assert rule_set.prompt_version == "extraction_v4"
     assert rule_set.model_name == "fake-fixtures"
 
 
 def test_prompt_renders_source_and_strips_comment():
-    text = load_prompt("extraction_v3").render(source_text="SRC {braces}")
+    text = load_prompt("extraction_v4").render(source_text="SRC {braces}")
     assert "SRC {braces}" in text
     assert "<!--" not in text and "Prompt design notes" not in text
 
@@ -126,3 +126,30 @@ def test_claiming_to_skip_a_provision_that_has_a_rule_changes_nothing():
         [{"provision_id": "BCOBS 2.2.1R", "reason": "x"}],
     )
     assert "BCOBS 2.2.1R" not in gaps
+
+
+RISKS = "does not emphasise any potential benefits of a payment service"
+
+
+@pytest.mark.parametrize("label", ["-accuracy", " - risks", ": fair and balanced", " – risks"])
+def test_label_added_to_a_citation_is_dropped(label):
+    # Live runs returned "BCOBS 2.3.1AR(2)-risks". The quote was real, but the rule did not count.
+    client = FakeLLM({"ExtractionOutput": {"rules": [_rule(RISKS, f"BCOBS 2.3.1AR(2){label}")]}})
+    rule_set = extract_rules(client, SOURCE)
+    assert rule_set.rules[0].provision_id == "BCOBS 2.3.1AR(2)" and rule_set.rules[0].grounded
+    assert "BCOBS 2.3.1AR(2)" not in {g.reference for g in rule_set.gaps}
+
+
+@pytest.mark.parametrize(
+    "citation, quote",
+    [
+        ("BCOBS 2.3.1AR(3)-risks", RISKS),  # wrong paragraph
+        ("BCOBS 2.3.1AR(9)-risks", RISKS),  # no such paragraph
+        ("BCOBS 9.9.9R-risks", RISKS),  # no such provision
+        ("BCOBS 2.3.1AR(2)-accuracy", "is accurate"),  # quote still too short
+        ("BCOBS 2.3.1AR(2)-BCOBS 2.2.1R", RISKS),  # two citations, not a label
+    ],
+)
+def test_dropping_a_label_does_not_relax_the_other_checks(citation, quote):
+    client = FakeLLM({"ExtractionOutput": {"rules": [_rule(quote, citation)]}})
+    assert not extract_rules(client, SOURCE).rules[0].grounded

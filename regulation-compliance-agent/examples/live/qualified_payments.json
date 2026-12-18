@@ -1,13 +1,13 @@
 {
   "label": "REAL LLM OUTPUT, saved unedited by live_check.py. Synthetic adverts. Not legal advice.",
-  "executed_at": "2026-12-18T19:19:08+00:00",
+  "executed_at": "2026-12-18T23:10:59+00:00",
   "model": "claude-sonnet-5-5",
   "source": {
     "file": "data/bcobs_2.txt",
     "sections": "FCA Handbook BCOBS 2.2 and 2.3; dates in data/SOURCE.md",
     "sha256": "f55170dfb08fb726e18f70a28760e7868fe9fd7bbce151619cb856c75f700ef0"
   },
-  "schema_version": "3",
+  "schema_version": "4",
   "prompt": "evaluation_v3",
   "rules_from": "extraction.json",
   "advert": "Tern Transfers Ltd sends money from UK bank accounts to 25 countries. Transfers to the eurozone usually arrive the same working day, but can take up to two working days if checks are needed. We charge a fee of 0.5%, minimum £1. The exchange rate we offer includes a margin over the interbank rate, and rates change during the day. We show your exact rate, fee and the amount your recipient will get before you pay. Transfers sent to the wrong account details may not be recoverable. Tern Transfers Ltd is authorised by the Financial Conduct Authority as a payment institution.",
@@ -16,25 +16,25 @@
       "overall_once_provisions_are_reviewed": {
         "outcome": "needs_review",
         "reasons": [
-          "2 rule(s) could not be judged from the copy alone."
+          "3 rule(s) could not be judged from the copy alone, for example because a factual claim needs outside proof. Each finding says what is missing."
         ]
       },
       "report": {
-        "rule_set_key": "f55170dfb08fb726e18f70a28760e7868fe9fd7bbce151619cb856c75f700ef0|extraction_v3|claude-sonnet-5-5|3",
-        "selection_key": "a39bbcc94a73891e0bc3741a629bbf67c97777aaa62b1ed18a9f16b03613a2ac",
+        "rule_set_key": "f55170dfb08fb726e18f70a28760e7868fe9fd7bbce151619cb856c75f700ef0|extraction_v4|claude-sonnet-5-5|4",
+        "selection_key": "a57e83fdd56331259b84f519e0243e41bc18f03e79ce1da8631410a3ec7f6ace",
         "prompt_version": "evaluation_v3",
         "ad_sha256": "a41b7307e7c289b1586b9054114764439fb8a9f940824cb63469262724b5db41",
         "model_name": "claude-sonnet-5-5",
-        "created_at": "2026-12-18T19:20:41.046312Z",
+        "created_at": "2026-12-18T23:12:39.375351Z",
         "scope_assessment": {
-          "product_type": "Currency transfer (money remittance) payment service",
-          "note": "The copy promotes only a payment service (currency transfers), which BCOBS covers as payment services.",
+          "product_type": "Currency transfer (money remittance) payment service by an authorised payment institution",
+          "note": "The copy promotes only a payment service (currency transfer), which BCOBS covers as payment services. No uncovered products are promoted.",
           "source_covers_product": "yes"
         },
         "overall": {
           "outcome": "needs_review",
           "reasons": [
-            "2 rule(s) could not be judged from the copy alone.",
+            "3 rule(s) could not be judged from the copy alone, for example because a factual claim needs outside proof. Each finding says what is missing.",
             "13 provision(s) of the source gave no rule and have not been reviewed. See the Rules page."
           ]
         },
@@ -44,99 +44,130 @@
             "status": "no_concern_identified",
             "evidence": [
               {
+                "quote": "The exchange rate we offer includes a margin over the interbank rate, and rates change during the day.",
+                "verified": true,
+                "issue": null
+              },
+              {
                 "quote": "We show your exact rate, fee and the amount your recipient will get before you pay.",
                 "verified": true,
                 "issue": null
               }
             ],
-            "reasoning": "The copy is plain, gives timing, fee, margin and risk information, and makes no apparent exaggerated claims. It appears fair, clear and not misleading.",
-            "missing_information": null
+            "reasoning": "The copy is plain and discloses fees, margin, timing variability and a risk. Nothing appears unfair or misleading on its face.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R02",
             "status": "not_applicable",
             "evidence": [],
             "reasoning": "The copy does not describe any feature as guaranteed, protected, secure or similar.",
-            "missing_information": null
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R03",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "No such term is used, so the condition is not met.",
-            "missing_information": null
+            "reasoning": "No guaranteed/protected/secure terms are used.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R04",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "No such term is used, so the condition is not met.",
-            "missing_information": null
+            "reasoning": "No guaranteed/protected/secure terms are used.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R05",
-            "status": "not_applicable",
+            "status": "no_concern_identified",
             "evidence": [
               {
-                "quote": "The exchange rate we offer includes a margin over the interbank rate, and rates change during the day.",
+                "quote": "The exchange rate we offer includes a margin over the interbank rate",
                 "verified": true,
                 "issue": null
               }
             ],
-            "reasoning": "The copy relates to currency transfers but does not present a specific exchange rate or suggest a rate is available to a class of people. It only describes how the rate is set.",
-            "missing_information": null
+            "reasoning": "The copy relates to currency transfer and mentions an exchange rate, but it presents no specific rate and says the rate includes a margin. Nothing suggests an unobtainable rate.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R06",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "No exchange rate is shown and no disclaimer about rate availability to particular customers appears.",
-            "missing_information": null
+            "reasoning": "The copy shows no exchange rate with a disclaimer that it is unavailable to some customers.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R07",
             "status": "not_applicable",
             "evidence": [],
             "reasoning": "The copy does not refer to overdrafts.",
-            "missing_information": null
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R08",
             "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy promotes a payment service, not a retail banking (deposit) service, so the banking-specific rule does not apply; R13 covers the provider name.",
-            "missing_information": null
+            "evidence": [
+              {
+                "quote": "Tern Transfers Ltd sends money from UK bank accounts to 25 countries.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "This is a promotion of a payment service, so the payment service rules apply, not the banking rules. The firm is named in any case.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R09",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy promotes a payment service rather than retail banking, so this banking-specific rule does not apply; R14 covers accuracy.",
-            "missing_information": null
+            "reasoning": "The copy is a payment service promotion, so the payment service rule R15 covers accuracy, not this banking rule.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R10",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy promotes a payment service, not a retail banking service; R15 covers this.",
-            "missing_information": null
+            "reasoning": "The copy promotes a payment service, not a retail banking service, so the payment service rule R16 applies instead.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R11",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy is a payment service promotion, not retail banking; R16 covers audience understanding.",
-            "missing_information": null
+            "reasoning": "The copy promotes a payment service, so R17 covers sufficiency instead of this banking rule.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R12",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy is a payment service promotion, not retail banking; R17 covers this.",
-            "missing_information": null
+            "reasoning": "The copy promotes a payment service, so R18 covers understanding instead of this banking rule.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R13",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy promotes a payment service, so R19 covers this instead of this banking rule.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R14",
             "status": "no_concern_identified",
             "evidence": [
               {
@@ -145,24 +176,26 @@
                 "issue": null
               }
             ],
-            "reasoning": "The copy names the provider, Tern Transfers Ltd, at the start and again at the end.",
-            "missing_information": null
+            "reasoning": "The provider's name, Tern Transfers Ltd, is stated in the copy.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
-            "rule_id": "R14",
+            "rule_id": "R15",
             "status": "insufficient_evidence",
             "evidence": [
               {
-                "quote": "Transfers to the eurozone usually arrive the same working day",
+                "quote": "Transfers to the eurozone usually arrive the same working day, but can take up to two working days if checks are needed.",
                 "verified": true,
                 "issue": null
               }
             ],
-            "reasoning": "Accuracy of claims such as 25 countries, timings and the 0.5% fee, minimum £1, and FCA authorisation cannot be verified from the copy alone.",
-            "missing_information": "Facts confirming the number of countries, transfer times, fee levels and the firm's authorisation status."
+            "reasoning": "The claims look qualified and plausible, but their accuracy (countries, fee, timings) cannot be verified from the copy alone.",
+            "missing_information": "Facts about the service: number of countries, fee level, transfer times and rate margin.",
+            "applicability_issue": null
           },
           {
-            "rule_id": "R15",
+            "rule_id": "R16",
             "status": "no_concern_identified",
             "evidence": [
               {
@@ -171,12 +204,27 @@
                 "issue": null
               }
             ],
-            "reasoning": "The copy emphasises speed and transparency but gives a clear risk indication about wrong details, delays, and exchange-rate margin and variability. Whether this covers all relevant risks cannot be fully confirmed, but it appears fair.",
-            "missing_information": null
+            "reasoning": "The copy makes modest benefit claims and gives a risk statement about wrong details and caveats on timing and rates. Whether this covers all relevant risks cannot be fully judged, but the balance appears fair.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
-            "rule_id": "R16",
+            "rule_id": "R17",
             "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "We charge a fee of 0.5%, minimum £1.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The audience is not identified, so sufficiency cannot be fully judged. The copy gives the fee, timing, rate margin and regulatory status.",
+            "missing_information": "Identity of the target or likely audience.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R18",
+            "status": "no_concern_identified",
             "evidence": [
               {
                 "quote": "We show your exact rate, fee and the amount your recipient will get before you pay.",
@@ -184,29 +232,26 @@
                 "issue": null
               }
             ],
-            "reasoning": "The copy uses plain language and gives key information. The target audience is not stated, so judgement is limited, but it appears understandable.",
-            "missing_information": "Identity of the target audience."
+            "reasoning": "The language is plain and short, so it is likely to be understood by a general retail audience. The audience is not stated, but the wording appears accessible.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
-            "rule_id": "R17",
+            "rule_id": "R19",
             "status": "no_concern_identified",
             "evidence": [
               {
                 "quote": "Transfers sent to the wrong account details may not be recoverable.",
                 "verified": true,
                 "issue": null
-              },
-              {
-                "quote": "can take up to two working days if checks are needed",
-                "verified": true,
-                "issue": null
               }
             ],
-            "reasoning": "Warnings and limits are stated in the main text with equal prominence, not obscured. Visual presentation is not visible, though.",
-            "missing_information": null
+            "reasoning": "Important information such as the margin, timing and recovery risk is stated in the main text with no small print or burying.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
-            "rule_id": "R18",
+            "rule_id": "R20",
             "status": "not_applicable",
             "evidence": [
               {
@@ -215,12 +260,13 @@
                 "issue": null
               }
             ],
-            "reasoning": "The FCA is named as authorising body, but the copy does not refer to any unregulated matters.",
-            "missing_information": null
+            "reasoning": "The copy names the FCA, but it refers to no unregulated matters.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
-            "rule_id": "R19",
-            "status": "no_concern_identified",
+            "rule_id": "R21",
+            "status": "insufficient_evidence",
             "evidence": [
               {
                 "quote": "The exchange rate we offer includes a margin over the interbank rate, and rates change during the day.",
@@ -228,78 +274,89 @@
                 "issue": null
               }
             ],
-            "reasoning": "The copy discloses fees, margin, timing, and irrecoverability risk. No material omission is apparent, though the size of the margin is not stated.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R20",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy makes no comparison with other services.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R21",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy makes no comparison with other services.",
-            "missing_information": null
+            "reasoning": "The copy gives key facts: fee, margin, timing and the rate display. Whether other relevant facts are omitted, such as the margin size or the countries covered, cannot be determined from the copy.",
+            "missing_information": "Whether there are other fees, such as receiving bank charges, or limits that are relevant to the service.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R22",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy makes no comparison with other services.",
-            "missing_information": null
+            "reasoning": "The copy makes no comparison with other services, though it mentions the interbank rate.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R23",
             "status": "not_applicable",
             "evidence": [],
             "reasoning": "The copy makes no comparison with other services.",
-            "missing_information": null
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R24",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy does not compare costs with another provider.",
-            "missing_information": null
+            "reasoning": "The copy makes no comparison with other services.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R25",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy does not compare costs with another provider.",
-            "missing_information": null
+            "reasoning": "The copy makes no comparison with other services.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R26",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy does not compare costs with another provider.",
-            "missing_information": null
+            "reasoning": "The copy does not compare costs with other providers.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R27",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy is not a retail banking service and refers to no tax treatment or interest rate payable; the exchange rate and fee are not interest.",
-            "missing_information": null
+            "reasoning": "The copy does not compare costs with other providers.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R28",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy is not a retail banking service and refers to no tax treatment or interest rate payable.",
-            "missing_information": null
+            "reasoning": "The copy does not compare costs with other providers.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R29",
             "status": "not_applicable",
             "evidence": [],
+            "reasoning": "The copy does not refer to a tax treatment or interest rate payable. It mentions only an exchange rate and fee, and it does not promote a deposit service.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R30",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not refer to a tax treatment or interest rate payable.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R31",
+            "status": "not_applicable",
+            "evidence": [],
             "reasoning": "The copy does not communicate a payment account balance.",
-            "missing_information": null
+            "missing_information": null,
+            "applicability_issue": null
           }
         ],
         "execution_issues": [],
@@ -310,25 +367,25 @@
       "overall_once_provisions_are_reviewed": {
         "outcome": "needs_review",
         "reasons": [
-          "1 rule(s) could not be judged from the copy alone."
+          "3 rule(s) could not be judged from the copy alone, for example because a factual claim needs outside proof. Each finding says what is missing."
         ]
       },
       "report": {
-        "rule_set_key": "f55170dfb08fb726e18f70a28760e7868fe9fd7bbce151619cb856c75f700ef0|extraction_v3|claude-sonnet-5-5|3",
-        "selection_key": "a39bbcc94a73891e0bc3741a629bbf67c97777aaa62b1ed18a9f16b03613a2ac",
+        "rule_set_key": "f55170dfb08fb726e18f70a28760e7868fe9fd7bbce151619cb856c75f700ef0|extraction_v4|claude-sonnet-5-5|4",
+        "selection_key": "a57e83fdd56331259b84f519e0243e41bc18f03e79ce1da8631410a3ec7f6ace",
         "prompt_version": "evaluation_v3",
         "ad_sha256": "a41b7307e7c289b1586b9054114764439fb8a9f940824cb63469262724b5db41",
         "model_name": "claude-sonnet-5-5",
-        "created_at": "2026-12-18T19:20:52.406204Z",
+        "created_at": "2026-12-18T23:12:39.470478Z",
         "scope_assessment": {
-          "product_type": "Currency transfer (money remittance) service from UK bank accounts to 25 countries, which is a payment service",
-          "note": "The copy promotes only a payment service (cross-border money transfer). BCOBS covers payment services, so the source covers the product. Retail banking deposit accounts, overdrafts and comparisons are not promoted.",
+          "product_type": "Currency transfer / money remittance service (payment service) provided by a payment institution",
+          "note": "The copy promotes only a cross-border money transfer payment service, which falls within BCOBS coverage of payment services. It does not promote retail deposit accounts, lending, investments or insurance.",
           "source_covers_product": "yes"
         },
         "overall": {
           "outcome": "needs_review",
           "reasons": [
-            "1 rule(s) could not be judged from the copy alone.",
+            "3 rule(s) could not be judged from the copy alone, for example because a factual claim needs outside proof. Each finding says what is missing.",
             "13 provision(s) of the source gave no rule and have not been reviewed. See the Rules page."
           ]
         },
@@ -341,272 +398,305 @@
                 "quote": "We show your exact rate, fee and the amount your recipient will get before you pay.",
                 "verified": true,
                 "issue": null
-              },
-              {
-                "quote": "can take up to two working days if checks are needed",
-                "verified": true,
-                "issue": null
               }
             ],
-            "reasoning": "The copy states fees, timing variability, the exchange rate margin and a recovery risk in plain terms. It contains no exaggerated or deceptive claims.",
-            "missing_information": null
+            "reasoning": "The copy is plain and discloses fee, margin, timing variability and a risk of unrecoverable transfers. Nothing appears unfair or misleading on its face.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R02",
             "status": "not_applicable",
             "evidence": [],
             "reasoning": "The copy does not describe any feature as guaranteed, protected, secure or similar.",
-            "missing_information": null
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R03",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "No guaranteed, protected or secure type term is used, so the condition is not met.",
-            "missing_information": null
+            "reasoning": "No guaranteed, protected or secure terms are used.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R04",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "No guaranteed, protected or secure type term is used, so the condition is not met.",
-            "missing_information": null
+            "reasoning": "No guaranteed, protected or secure terms are used, so no qualifying information is needed.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R05",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy relates to currency transfer, but it states no specific exchange rate. It only says the rate includes a margin over the interbank rate and changes during the day.",
-            "missing_information": null
+            "status": "no_concern_identified",
+            "evidence": [
+              {
+                "quote": "The exchange rate we offer includes a margin over the interbank rate, and rates change during the day.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy relates to a currency transfer and mentions an exchange rate, but it gives no specific rate and says it includes a margin and varies. It does not suggest an unattainable rate is available.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R06",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy shows no exchange rate and has no wording saying a rate is unavailable to particular customers.",
-            "missing_information": null
+            "reasoning": "The copy shows no specific exchange rate and has no disclaimer that a rate is unavailable to some customers.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R07",
             "status": "not_applicable",
             "evidence": [],
             "reasoning": "The copy does not refer to overdrafts.",
-            "missing_information": null
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R08",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy promotes a payment service, not a retail banking service. The provider-name requirement for it sits in the payment service rules (R13).",
-            "missing_information": null
+            "reasoning": "This rule concerns retail banking communications and promotions. The copy promotes a payment service, which the payment service rules (R14 onward) cover instead.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R09",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "This is the retail banking version of the accuracy rule. The copy promotes a payment service, which is dealt with under R14.",
-            "missing_information": null
+            "reasoning": "The copy promotes a payment service, not a retail banking service, so the retail banking accuracy rule does not apply. Accuracy is covered under R15.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R10",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy does not promote a retail banking service.",
-            "missing_information": null
+            "reasoning": "The copy promotes a payment service rather than a retail banking service. The equivalent payment service rule is R16.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R11",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "This is the retail banking version of the rule. The copy promotes a payment service, which is dealt with under R16.",
-            "missing_information": null
+            "reasoning": "The copy promotes a payment service, not a retail banking service. The equivalent payment service rule is R17.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R12",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "This is the retail banking version of the rule. The copy promotes a payment service, which is dealt with under R17.",
-            "missing_information": null
+            "reasoning": "The copy promotes a payment service, not a retail banking service. The equivalent payment service rule is R18.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R13",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy promotes a payment service, not a retail banking service. The equivalent payment service rule is R19.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R14",
             "status": "no_concern_identified",
             "evidence": [
               {
                 "quote": "Tern Transfers Ltd sends money from UK bank accounts to 25 countries.",
-                "verified": true,
-                "issue": null
-              },
-              {
-                "quote": "Tern Transfers Ltd is authorised by the Financial Conduct Authority as a payment institution.",
                 "verified": true,
                 "issue": null
               }
             ],
             "reasoning": "The copy names the provider, Tern Transfers Ltd, at the start and again in the regulatory statement.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R14",
-            "status": "insufficient_evidence",
-            "evidence": [
-              {
-                "quote": "Transfers to the eurozone usually arrive the same working day",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "Accuracy depends on facts about the service that the copy cannot confirm. Examples are the number of countries, typical arrival times, the 0.5% fee with a £1 minimum, and the authorisation status.",
-            "missing_information": "Evidence of the actual transfer times, fee structure, countries served and the firm's FCA authorisation status."
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R15",
-            "status": "no_concern_identified",
+            "status": "insufficient_evidence",
             "evidence": [
               {
                 "quote": "Transfers to the eurozone usually arrive the same working day, but can take up to two working days if checks are needed.",
                 "verified": true,
                 "issue": null
-              },
-              {
-                "quote": "Transfers sent to the wrong account details may not be recoverable.",
-                "verified": true,
-                "issue": null
               }
             ],
-            "reasoning": "The copy mentions speed only in a balanced way and gives relevant risks alongside it: possible delay and unrecoverable transfers. It does not unduly emphasise benefits.",
-            "missing_information": null
+            "reasoning": "The statements are qualified and nothing in the copy looks inaccurate. Accuracy of the claims, such as the 25 countries, the fee and the timings, cannot be verified from the copy alone.",
+            "missing_information": "Facts confirming the number of countries, fee, minimum fee, and transfer timings.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R16",
             "status": "no_concern_identified",
             "evidence": [
               {
+                "quote": "Transfers sent to the wrong account details may not be recoverable.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy does not emphasise benefits heavily. It states speed with a qualification and gives a plain risk warning about wrong account details, alongside the fee and margin disclosure.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R17",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
                 "quote": "We charge a fee of 0.5%, minimum £1.",
                 "verified": true,
                 "issue": null
-              },
+              }
+            ],
+            "reasoning": "The copy gives the fee, margin, timing, countries and a risk warning. The target audience is not stated, but it is plausibly consumers sending money, and the information looks sufficient for them. Whether it is sufficient depends on the audience.",
+            "missing_information": "Identity of the target audience and any further pages or disclosures.",
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R18",
+            "status": "no_concern_identified",
+            "evidence": [
               {
                 "quote": "We show your exact rate, fee and the amount your recipient will get before you pay.",
                 "verified": true,
                 "issue": null
               }
             ],
-            "reasoning": "The copy is in plain language and covers the fee, the rate margin and the timing. That is likely to be understood by the average UK sender, who is the apparent audience.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R17",
-            "status": "no_concern_identified",
-            "evidence": [
-              {
-                "quote": "Transfers sent to the wrong account details may not be recoverable.",
-                "verified": true,
-                "issue": null
-              },
-              {
-                "quote": "The exchange rate we offer includes a margin over the interbank rate, and rates change during the day.",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "Key information on the rate margin, timing and non-recovery is stated in the main text and is not hidden. Visual presentation cannot be assessed from the text.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R18",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy names the FCA as authorising body but does not refer to any unregulated matters.",
-            "missing_information": null
+            "reasoning": "The language is short, plain and clear, so it looks likely to be understood by an average consumer. The target audience is not stated.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R19",
             "status": "no_concern_identified",
             "evidence": [
               {
-                "quote": "We show your exact rate, fee and the amount your recipient will get before you pay.",
-                "verified": true,
-                "issue": null
-              },
-              {
-                "quote": "The exchange rate we offer includes a margin over the interbank rate",
+                "quote": "Transfers sent to the wrong account details may not be recoverable.",
                 "verified": true,
                 "issue": null
               }
             ],
-            "reasoning": "The copy discloses the fee, the rate margin, timing variability and the recovery risk, and it says the exact rate and amount are shown before payment. No material omission is apparent.",
-            "missing_information": null
+            "reasoning": "The warnings and cost information are stated in the main body in plain text. Nothing is disguised or in small print.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R20",
             "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy makes no comparison with other services.",
-            "missing_information": null
+            "evidence": [
+              {
+                "quote": "Tern Transfers Ltd is authorised by the Financial Conduct Authority as a payment institution.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy names the FCA but refers only to the regulated payment service. It does not refer to any unregulated matters.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R21",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy makes no comparison with other services.",
-            "missing_information": null
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "The exchange rate we offer includes a margin over the interbank rate, and rates change during the day.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy covers the main relevant facts: fee, margin, variable rates, timing and risk. Whether other relevant facts, such as the margin size, limits or excluded countries, are omitted cannot be judged from the copy alone.",
+            "missing_information": "Full product terms, e.g. size of the margin, transfer limits, and any other charges, to confirm no relevant fact is omitted.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R22",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy makes no comparison with other services.",
-            "missing_information": null
+            "reasoning": "The copy makes no comparison with other services, apart from referring to the interbank rate, which is not a comparison of services.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R23",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy makes no comparison with other services.",
-            "missing_information": null
+            "reasoning": "The copy contains no comparison with other retail banking services.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R24",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy makes no cost comparison with another provider.",
-            "missing_information": null
+            "reasoning": "The copy contains no comparison with other services.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R25",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy makes no cost comparison with another provider.",
-            "missing_information": null
+            "reasoning": "The copy contains no comparison with other services.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R26",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy makes no cost comparison with another provider.",
-            "missing_information": null
+            "reasoning": "The copy does not compare costs with other providers.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R27",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy does not promote a retail banking service. It refers to no tax treatment or interest rate payable. The only 'interbank rate' mention is part of the exchange rate margin.",
-            "missing_information": null
+            "reasoning": "The copy does not compare costs with other providers.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R28",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy does not promote a retail banking service. It refers to no tax treatment or interest rate payable.",
-            "missing_information": null
+            "reasoning": "The copy does not compare costs with other providers.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R29",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy does not communicate a payment account balance.",
-            "missing_information": null
+            "reasoning": "The copy does not relate to a retail banking service and does not refer to a tax treatment or interest rate payable. The exchange rate is not an interest rate.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R30",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not relate to a retail banking service and does not refer to a tax treatment or interest rate payable.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R31",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not communicate the balance of a payment account.",
+            "missing_information": null,
+            "applicability_issue": null
           }
         ],
         "execution_issues": [],
@@ -617,25 +707,25 @@
       "overall_once_provisions_are_reviewed": {
         "outcome": "needs_review",
         "reasons": [
-          "1 rule(s) could not be judged from the copy alone."
+          "4 rule(s) could not be judged from the copy alone, for example because a factual claim needs outside proof. Each finding says what is missing."
         ]
       },
       "report": {
-        "rule_set_key": "f55170dfb08fb726e18f70a28760e7868fe9fd7bbce151619cb856c75f700ef0|extraction_v3|claude-sonnet-5-5|3",
-        "selection_key": "a39bbcc94a73891e0bc3741a629bbf67c97777aaa62b1ed18a9f16b03613a2ac",
+        "rule_set_key": "f55170dfb08fb726e18f70a28760e7868fe9fd7bbce151619cb856c75f700ef0|extraction_v4|claude-sonnet-5-5|4",
+        "selection_key": "a57e83fdd56331259b84f519e0243e41bc18f03e79ce1da8631410a3ec7f6ace",
         "prompt_version": "evaluation_v3",
         "ad_sha256": "a41b7307e7c289b1586b9054114764439fb8a9f940824cb63469262724b5db41",
         "model_name": "claude-sonnet-5-5",
-        "created_at": "2026-12-18T19:21:02.533201Z",
+        "created_at": "2026-12-18T23:12:48.538534Z",
         "scope_assessment": {
-          "product_type": "Currency transfer (money remittance) service provided by a payment institution",
-          "note": "The copy promotes only a payment service (sending money from UK bank accounts abroad), which BCOBS covers as payment services. It promotes no investment, insurance, lending or cryptoasset product.",
+          "product_type": "Currency transfer (money remittance) payment service",
+          "note": "The copy promotes only a payment service (international money transfers) by an authorised payment institution, which BCOBS covers.",
           "source_covers_product": "yes"
         },
         "overall": {
           "outcome": "needs_review",
           "reasons": [
-            "1 rule(s) could not be judged from the copy alone.",
+            "4 rule(s) could not be judged from the copy alone, for example because a factual claim needs outside proof. Each finding says what is missing.",
             "13 provision(s) of the source gave no rule and have not been reviewed. See the Rules page."
           ]
         },
@@ -645,98 +735,119 @@
             "status": "no_concern_identified",
             "evidence": [
               {
-                "quote": "The exchange rate we offer includes a margin over the interbank rate, and rates change during the day.",
-                "verified": true,
-                "issue": null
-              },
-              {
                 "quote": "We show your exact rate, fee and the amount your recipient will get before you pay.",
                 "verified": true,
                 "issue": null
               }
             ],
-            "reasoning": "The copy discloses the fee, the rate margin, rate variability and timing caveats in plain terms. It contains no exaggerated or deceptive claims.",
-            "missing_information": null
+            "reasoning": "The copy is plain and discloses fees, margin, timing and a risk; no misleading element is apparent.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R02",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy does not describe any feature as guaranteed, protected, secure or with a similar term.",
-            "missing_information": null
+            "reasoning": "The copy does not describe any feature as guaranteed, protected, secure or similar.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R03",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "No term such as guaranteed, protected or secure is used, so the condition is not triggered.",
-            "missing_information": null
+            "reasoning": "No guaranteed/protected/secure term is used.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R04",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "No term such as guaranteed, protected or secure is used, so no qualifying information is needed.",
-            "missing_information": null
+            "reasoning": "No guaranteed/protected/secure term is used.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R05",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy relates to a currency transfer service but does not present any specific exchange rate. It only says the exact rate is shown before payment.",
-            "missing_information": null
+            "status": "no_concern_identified",
+            "evidence": [
+              {
+                "quote": "The exchange rate we offer includes a margin over the interbank rate, and rates change during the day.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy relates to a currency transfer service but does not present a specific rate or suggest one is available to a class of customers; it states that the rate includes a margin.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R06",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy shows no exchange rate and has no disclaimer that a rate is unavailable to some customers.",
-            "missing_information": null
+            "reasoning": "No exchange rate is displayed with a disclaimer about unavailability to some customers.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R07",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy does not mention overdrafts.",
-            "missing_information": null
+            "reasoning": "No overdraft is mentioned.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R08",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy promotes a payment service, not a retail banking service. The provider-name requirement for it sits in BCOBS 2.3.1AR (R13), so this banking-specific rule is not engaged.",
-            "missing_information": null
+            "reasoning": "The copy promotes a payment service, so the banking-specific rule is covered by the payment service rule (R14) rather than this one.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R09",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "This is a payment service promotion, not a retail banking one. Accuracy is assessed under the payment service rule (R14).",
-            "missing_information": null
+            "reasoning": "The copy is a payment service promotion, not a retail banking service; the payment service accuracy rule R15 applies instead.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R10",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy promotes a payment service, not a retail banking service. Benefit and risk balance is assessed under R15.",
-            "missing_information": null
+            "reasoning": "Not a retail banking service; the payment service equivalent is R16.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R11",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy promotes a payment service, not a retail banking service. Audience understanding is assessed under R16.",
-            "missing_information": null
+            "reasoning": "Not a retail banking service; the payment service equivalent is R17.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R12",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy promotes a payment service, not a retail banking service. Disguised or obscured information is assessed under R17.",
-            "missing_information": null
+            "reasoning": "Not a retail banking service; the payment service equivalent is R18.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R13",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "Not a retail banking service; the payment service equivalent is R19.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R14",
             "status": "no_concern_identified",
             "evidence": [
               {
@@ -745,43 +856,41 @@
                 "issue": null
               }
             ],
-            "reasoning": "The copy names the provider, Tern Transfers Ltd, at the start and again in the authorisation statement.",
-            "missing_information": null
+            "reasoning": "The copy names the provider, Tern Transfers Ltd, at the outset.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
-            "rule_id": "R14",
+            "rule_id": "R15",
             "status": "insufficient_evidence",
             "evidence": [
-              {
-                "quote": "Transfers to the eurozone usually arrive the same working day, but can take up to two working days if checks are needed.",
-                "verified": true,
-                "issue": null
-              },
               {
                 "quote": "We charge a fee of 0.5%, minimum £1.",
                 "verified": true,
                 "issue": null
               }
             ],
-            "reasoning": "The accuracy of the stated countries, timings, fee and authorisation status cannot be verified from the copy alone.",
-            "missing_information": "Confirmation of the actual number of countries served, transfer times, fee structure and the firm's FCA authorisation status."
-          },
-          {
-            "rule_id": "R15",
-            "status": "no_concern_identified",
-            "evidence": [
-              {
-                "quote": "Transfers sent to the wrong account details may not be recoverable.",
-                "verified": true,
-                "issue": null
-              }
-            ],
-            "reasoning": "The copy is largely factual and does not strongly emphasise benefits. It also states a relevant risk, that transfers to wrong details may not be recoverable.",
-            "missing_information": null
+            "reasoning": "The claims cannot be verified from the copy alone; the actual fees, timings and countries need checking.",
+            "missing_information": "Facts on actual fees, margin, transfer times and countries served to verify the claims.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R16",
             "status": "no_concern_identified",
+            "evidence": [
+              {
+                "quote": "Transfers to the eurozone usually arrive the same working day, but can take up to two working days if checks are needed.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "Benefits such as speed are not overly emphasised, and the copy gives qualifications and a risk warning about wrong account details.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R17",
+            "status": "insufficient_evidence",
             "evidence": [
               {
                 "quote": "We show your exact rate, fee and the amount your recipient will get before you pay.",
@@ -789,121 +898,145 @@
                 "issue": null
               }
             ],
-            "reasoning": "The copy is in plain language and covers the fee, rate, timing and risks, which suits a general retail audience. The target audience is not stated explicitly.",
-            "missing_information": null
+            "reasoning": "The copy covers fee, margin, timing and risk, which seems sufficient for a general consumer audience, but the target audience is not stated.",
+            "missing_information": "Identity of the target or likely audience.",
+            "applicability_issue": null
           },
           {
-            "rule_id": "R17",
-            "status": "no_concern_identified",
+            "rule_id": "R18",
+            "status": "insufficient_evidence",
             "evidence": [
               {
-                "quote": "The exchange rate we offer includes a margin over the interbank rate",
-                "verified": true,
-                "issue": null
-              },
-              {
-                "quote": "Transfers sent to the wrong account details may not be recoverable.",
+                "quote": "We charge a fee of 0.5%, minimum £1.",
                 "verified": true,
                 "issue": null
               }
             ],
-            "reasoning": "Key information such as the rate margin and the recovery risk is stated plainly in the body text. Nothing in the text suggests it is disguised or diminished, though visual layout cannot be seen.",
-            "missing_information": null
-          },
-          {
-            "rule_id": "R18",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy states the firm is FCA-authorised but refers to no unregulated matters.",
-            "missing_information": null
+            "reasoning": "The language is simple and clear, so a general audience would likely understand it; the audience is not identified, though.",
+            "missing_information": "Identity of the target or likely audience.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R19",
             "status": "no_concern_identified",
             "evidence": [
               {
-                "quote": "We charge a fee of 0.5%, minimum £1.",
-                "verified": true,
-                "issue": null
-              },
-              {
-                "quote": "can take up to two working days if checks are needed",
+                "quote": "Transfers sent to the wrong account details may not be recoverable.",
                 "verified": true,
                 "issue": null
               }
             ],
-            "reasoning": "The copy gives the fee, margin, timing variation and a key risk. It does not appear to omit a relevant fact that would make it unclear or misleading.",
-            "missing_information": null
+            "reasoning": "Important information such as the margin, possible delays and the risk of unrecoverable transfers is stated in the main text, not obscured.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R20",
             "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy makes no comparison with other services.",
-            "missing_information": null
+            "evidence": [
+              {
+                "quote": "Tern Transfers Ltd is authorised by the Financial Conduct Authority as a payment institution.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The FCA is named as authoriser, but the copy refers to no matters outside FCA regulation.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R21",
-            "status": "not_applicable",
-            "evidence": [],
-            "reasoning": "The copy makes no comparison with other services.",
-            "missing_information": null
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "The exchange rate we offer includes a margin over the interbank rate, and rates change during the day.",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy gives the main relevant facts (fees, margin, timing, risk). Whether anything else, like the margin size, is relevant cannot be told from the copy alone.",
+            "missing_information": "Facts on other relevant product features, such as the margin size or any other charges.",
+            "applicability_issue": null
           },
           {
             "rule_id": "R22",
             "status": "not_applicable",
             "evidence": [],
             "reasoning": "The copy makes no comparison with other services.",
-            "missing_information": null
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R23",
             "status": "not_applicable",
             "evidence": [],
             "reasoning": "The copy makes no comparison with other services.",
-            "missing_information": null
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R24",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy does not compare costs with another provider.",
-            "missing_information": null
+            "reasoning": "The copy makes no comparison with other services.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R25",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy does not compare costs with another provider.",
-            "missing_information": null
+            "reasoning": "The copy makes no comparison with other services.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R26",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy does not compare costs with another provider.",
-            "missing_information": null
+            "reasoning": "The copy makes no cost comparison with other providers.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R27",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy relates to a payment service. It refers to no tax treatment or interest rate payable, only a fee and an exchange rate margin.",
-            "missing_information": null
+            "reasoning": "The copy makes no cost comparison with other providers.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R28",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy relates to a payment service. It refers to no tax treatment or interest rate payable.",
-            "missing_information": null
+            "reasoning": "The copy makes no cost comparison with other providers.",
+            "missing_information": null,
+            "applicability_issue": null
           },
           {
             "rule_id": "R29",
             "status": "not_applicable",
             "evidence": [],
-            "reasoning": "The copy does not communicate the balance of a payment account.",
-            "missing_information": null
+            "reasoning": "The copy refers to no tax treatment or interest rate payable, and it is not a retail banking service.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R30",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy refers to no tax treatment or interest rate payable, and it is not a retail banking service.",
+            "missing_information": null,
+            "applicability_issue": null
+          },
+          {
+            "rule_id": "R31",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not communicate a payment account balance.",
+            "missing_information": null,
+            "applicability_issue": null
           }
         ],
         "execution_issues": [],

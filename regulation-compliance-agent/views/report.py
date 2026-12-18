@@ -37,6 +37,8 @@ def _finding(finding: Finding, rule: Optional[Rule]) -> str:
         quotes = [f"“{e.quote}”" + (f" {e.issue}" if e.issue else "") for e in finding.evidence if e.verified == verified]
         if quotes:
             parts.append(f"<p><strong>{label}:</strong></p>{_list(quotes)}")
+    if finding.applicability_issue:
+        parts.append(_line("Decide whether this rule applies", f"{finding.applicability_issue}."))
     if finding.missing_information:
         parts.append(_line("Missing information", finding.missing_information))
     if rule:

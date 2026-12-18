@@ -97,6 +97,8 @@ def show_finding(finding) -> None:
         quotes = [f"- “{plain(ev.quote)}”" + (f" {plain(ev.issue)}" if ev.issue else "") for ev in finding.evidence if ev.verified == verified]
         if quotes:
             st.markdown("\n".join([f"**{label}**", "", *quotes]))
+    if finding.applicability_issue:
+        st.markdown(f"⚠️ **Decide whether this rule applies:** {plain(finding.applicability_issue)}.")
     if finding.missing_information:
         st.markdown(f"**Missing information:** {plain(finding.missing_information)}")
     if rule:
@@ -120,7 +122,7 @@ for status in STATUS_SHORT:
         continue
     label = f"{STATUS_LABEL[status]} ({len(group)})"
     if status == "not_applicable":  # usually the longest group and the least useful: one row
-        with st.expander(label):
+        with st.expander(label, expanded=any(f.applicability_issue for f in group)):
             for finding in group:
                 st.markdown(f"##### {reference(finding)}")
                 show_finding(finding)

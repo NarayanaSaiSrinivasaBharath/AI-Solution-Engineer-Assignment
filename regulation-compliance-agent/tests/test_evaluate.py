@@ -358,3 +358,27 @@ def test_replies_that_disagree_on_scope_are_unclear(rule_set):
     assert report.scope_assessment.source_covers_product == "unclear"
     assert report.overall.outcome == "scope_unclear"
     assert any("disagreed on scope" in i for i in report.execution_issues)
+
+
+@pytest.mark.parametrize(
+    "text", [None, "", "None", "None needed.", "None required", "N/A", "Not applicable", "Nothing further is needed.",
+             "No further information needed", "Nothing missing."]
+)
+def test_saying_nothing_is_missing_is_not_a_contradiction(rule_set, text):
+    # "None needed." used to turn a sound "no concern" into an incomplete result.
+    report = _run(rule_set, [_finding("R01", missing_information=text), _finding("R02"), _finding("R03")])
+    assert _by_id(report)["R01"].status == "no_concern_identified"
+
+
+@pytest.mark.parametrize("text", ["None of the fees are shown.", "No fee information.", "Not clear who provides it."])
+def test_real_missing_information_still_contradicts_no_concern(rule_set, text):
+    report = _run(rule_set, [_finding("R01", missing_information=text), _finding("R02"), _finding("R03")])
+    assert _by_id(report)["R01"].status == "evaluation_failed"
+
+
+@pytest.mark.parametrize("extra", ["R01", "R99"])
+def test_duplicate_or_unknown_findings_explain_the_amber_result(rule_set, extra):
+    # Previously "human review needed" with an empty list of reasons.
+    report = _run(_reviewed(rule_set), [_finding("R01"), _finding("R02"), _finding("R03"), _finding(extra)])
+    assert report.overall.outcome == "needs_review"
+    assert any("technical problems" in r for r in report.overall.reasons)

@@ -102,14 +102,16 @@ DEFAULT_ANTHROPIC_MODEL = "claude-sonnet-5-5"
 
 
 class AnthropicLLM:
-    """Real provider. Structured output via a forced tool call.
+    """Real provider. Structured output via tool use.
 
-    The Pydantic schema becomes the tool's ``input_schema`` and the model is forced
-    to call that tool, so the answer arrives as JSON arguments rather than free text.
+    The Pydantic schema becomes the tool's ``input_schema`` and the model is
+    instructed to call that tool, so the answer arrives as JSON arguments rather
+    than free text.
     We still validate with Pydantic: the API constrains the model, it does not replace
     our own check (decision 5).
 
-    NOTE: written in checkpoint 1, not yet exercised against the live API (checkpoint 4).
+    The application selects this adapter with ``LLM_PROVIDER=anthropic``.
+    Fixture mode remains independently selectable for offline tests and demos.
     """
 
     def __init__(self, api_key: str, model: str = DEFAULT_ANTHROPIC_MODEL, max_tokens: int = 4096):
@@ -137,7 +139,7 @@ class AnthropicLLM:
                         "input_schema": schema.model_json_schema(),
                     }
                 ],
-                tool_choice={"type": "tool", "name": tool_name},
+                tool_choice={"type": "auto"},
             )
         except self._anthropic.APIError as exc:
             raise LLMCallError(f"Anthropic call failed: {exc}") from exc
@@ -153,7 +155,7 @@ class AnthropicLLM:
             raise LLMOutputError(f"Output does not match {schema.__name__}: {exc}") from exc
 
 
-# "anthropic" is implemented but only verified against a live call in checkpoint 4.
+# Anthropic is the live provider; fake replays fixtures for offline tests/demos.
 SUPPORTED_PROVIDERS = ("fake", "anthropic")
 
 

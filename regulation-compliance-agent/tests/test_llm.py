@@ -92,11 +92,11 @@ GOOD = {
 }
 
 
-def test_anthropic_forces_tool_and_validates():
+def test_anthropic_uses_structured_tool_and_validates():
     adapter, create = _adapter(_reply(GOOD))
     out = adapter.generate(system="s", user="u", schema=ExtractionOutput)
     assert out.rules[0].provision_id == "p"
-    assert create.kwargs["tool_choice"] == {"type": "tool", "name": "return_ExtractionOutput"}
+    assert create.kwargs["tool_choice"] == {"type": "auto"}
 
 
 def test_anthropic_bad_shape_is_output_error():

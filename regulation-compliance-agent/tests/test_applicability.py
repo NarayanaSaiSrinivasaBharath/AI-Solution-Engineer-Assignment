@@ -2,6 +2,7 @@
 
 import pytest
 
+from regcheck.applicability import unquoted_wording
 from regcheck.evaluate import evaluate_ad
 from regcheck.extract import load_source, sha256_text
 from regcheck.llm import FakeLLM
@@ -142,3 +143,43 @@ def test_not_applicable_without_a_reason_needs_a_person(reasoning):
 @pytest.mark.parametrize("reasoning", ["No overdraft is mentioned.", "Does not apply, because no overdraft is offered."])
 def test_a_short_reason_is_still_a_reason(reasoning):
     assert _flagged(_run(changes={"R04": {"reasoning": reasoning}})) == set()
+
+
+@pytest.mark.parametrize(
+    "rule_id, sentence, quote",
+    [
+        ("R02", "Your money is 100% secure.", "Your money is 100% secure"),
+        ("R04", "An overdraft of £500 is available.", "An overdraft of £500"),
+        ("R11", "Cheaper than your bank.", "Cheaper than your bank"),
+        ("R12", "Earn interest every month.", "Earn interest every month"),
+    ],
+)
+def test_no_concern_has_to_quote_the_wording_the_rule_is_about(rule_id, sentence, quote):
+    def status(evidence):
+        change = {rule_id: {"marketing_evidence": [evidence]}}
+        report = _run(NOT_APPLICABLE - {rule_id}, f"{AD} {sentence}", changes=change)
+        return next(f.status for f in report.findings if f.rule_id == rule_id)
+
+    assert status("sends money to 40 countries") == "evaluation_failed"
+    assert status(quote) == "no_concern_identified"
+
+
+def test_no_concern_based_on_absence_is_still_accepted():
+    # The copy has no such wording, so there is nothing more specific to quote.
+    change = {"R02": {"reasoning": "The copy does not describe anything as guaranteed or secure."}}
+    assert _run(NOT_APPLICABLE - {"R02"}, changes=change).overall.outcome == "no_concerns_identified"
+
+
+@pytest.mark.parametrize(
+    "provision, ad, quote",
+    [
+        ("BCOBS 2.2.5AG", "Our exchange rate is 1.17. We serve 40 countries.", "exchange rate is 1.17"),
+        ("BCOBS 2.3.4G", "Authorised by the FCA. We serve 40 countries.", "by the FCA"),
+        ("BCOBS 2.3.10R(2)", "Your balance is £50. We serve 40 countries.", "balance is £50"),
+    ],
+)
+def test_other_wording_a_no_concern_has_to_quote(provision, ad, quote):
+    rule = _rule_set().rules[0].model_copy(update={"provision_id": provision})
+    assert unquoted_wording(rule, ["We serve 40 countries"], ad)
+    assert unquoted_wording(rule, [quote], ad) is None
+    assert unquoted_wording(rule, ["We serve 40 countries"], "We serve 40 countries") is None

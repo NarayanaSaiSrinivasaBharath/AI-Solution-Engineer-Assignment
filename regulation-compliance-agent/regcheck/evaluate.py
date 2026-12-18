@@ -6,8 +6,9 @@ The code checks are the point of this module (decisions 4, 10, 16):
 * coverage: every included rule gets exactly one finding. Missing ones are requested once more.
   One still missing, or two that contradict each other, becomes ``evaluation_failed``.
 * evidence: every quoted passage must be meaningful and appear in the ad. "No concern" needs
-  such a quote, and a concern may rest on something missing, but not on rejected quotes only.
-  Otherwise the finding becomes ``evaluation_failed``. Rejected quotes stay visible.
+  such a quote, and it must include any wording in the ad that the rule is about. A concern may
+  rest on something missing, but not on rejected quotes only. Otherwise the finding becomes
+  ``evaluation_failed``. Rejected quotes stay visible.
 * contradiction: a "no concern" whose own text says otherwise becomes ``evaluation_failed``.
 * applicability: a "not applicable" that does not fit the source, the copy or its own reasoning
   keeps its status but needs a person, so it blocks a reassuring result.
@@ -24,7 +25,7 @@ import logging
 import re
 from typing import Optional
 
-from regcheck.applicability import unresolved_applicability
+from regcheck.applicability import unquoted_wording, unresolved_applicability
 from regcheck.assess import assess_overall
 from regcheck.extract import SOURCE_SCOPE, sha256_text
 from regcheck.llm import LLMClient, LLMError
@@ -76,15 +77,52 @@ def _ask(client: LLMClient, prompt: Prompt, rules: list[Rule], ad_text: str) -> 
     return client.generate(system=SYSTEM, user=user, schema=EvaluationOutput)
 
 
-# Plain statements that a rule is not met. Deliberately narrow: it catches an outright
-# contradiction, not a subtle one.
+# Plain statements that a rule is not met, such as "is misleading" or "breaches the rule".
+_BAD = r"(?:misleading|deceptive|untrue|false|inaccurate|unfair)"
 _ADVERSE = re.compile(
-    r"\b(?:breach(?:es)?|violates?|contravenes?|conflicts? with|fails? to (?:meet|comply)"
-    r"|does not (?:meet|comply)|(?:is|are|appears|seems)(?: \w+)? misleading)\b"
+    r"\b(?:breach(?:es|ed)?|violat(?:es?|ed|ion)|contraven(?:es?|ed|tion)|conflicts? with|misleads"
+    r"|fail(?:s|ed)? to (?:meet|comply|satisfy)|(?:does not|doesn't|do not|don't) (?:meet|comply|satisfy)"
+    r"|(?:is|are) not (?:\w+ )?(?:fair|accurate|true|compliant)|non-compliant"
+    r"|(?<!for this )(?<!for the )(?<!of this )(?<!of the )(?:rule|requirement|standard) is not (?:\w+ )?(?:met|satisfied)"
+    r"|(?:is|are|appears?|seems?|looks?)(?: to be)?(?: (?!not|never|neither|hardly)\w+){0,2} " + _BAD +
+    r"|(?:contains?|makes?|includes?|gives?) (?:an? )?" + _BAD +
+    r"|mak(?:es|ing) (?:it|them|(?:the|this) \w+) " + _BAD +
+    r"|(?:likely to|will|may|might|can|could) (?:mislead|be (?:\w+ )?(?:misled|" + _BAD + r")))\b"
 )
-_HEDGE = re.compile(
-    r"\b(?:not|no|nothing|never|without|none|nor|neither|avoids?|if|unless|whether|would|could|cannot)\b|n't"
+# A negation only counts if it comes before the statement in the same clause: "nothing here is
+# misleading", but not "the fee is not shown and the claim is misleading".
+_CLAUSE = re.compile(
+    r":|\s[-–—]\s|\b(?:but|although|though|because|so(?! that)|yet|whereas|while|since)\b"
+    r"|,\s(?=(?:and|which|making|therefore|however|the|this|that|it|its|these)\b)"
+    r"|\band\s(?=(?:the|this|that|it|its|these|is|are|may|could|will|appears|seems|makes|misleads|breaches|violates)\b)"
 )
+_NEGATED = re.compile(
+    r"\b(?:not|no|nothing|never|without|none|nor|neither|cannot|unlikely|hard|whether|if"
+    r"|avoids?|prevents?|prohibits?|forbids?|bans?)\b|n't"
+)
+# Negative words that do not negate what follows: "no doubt", "without any conditions, ...".
+_NOT_A_NEGATION = re.compile(r"\b(?:no doubt|no question|without doubt|not only|not just)\b|^\s*(?:without|with no)\b[^,]*,")
+# The same inside the subject: "a guarantee with no conditions is misleading".
+_SUBJECT_DETAIL = re.compile(
+    r"\b(?:without|with no|(?:that|which) (?:is|are|has|have|does|do) (?:not|no))(?: (?!that\b|which\b)\w+){1,2}\s*$"
+)
+_COUNTERFACTUAL = re.compile(r"\bif\b.*\b(?:were|was|had|did)\b")
+
+
+def _describes_a_problem(reasoning: str) -> bool:
+    """Whether the reasoning plainly says that a rule is not met.
+
+    When the wording is ambiguous this leans towards yes: the finding is then shown as unusable,
+    which is safer than a reassurance that contradicts itself.
+    """
+    for sentence in re.split(r"[.;!?]\s", reasoning.lower().replace("’", "'")):
+        if _COUNTERFACTUAL.search(sentence):  # "it could be misleading if the fee were hidden"
+            continue
+        for clause in _CLAUSE.split(_NOT_A_NEGATION.sub("", sentence)):
+            for adverse in _ADVERSE.finditer(clause):
+                if not _NEGATED.search(_SUBJECT_DETAIL.sub("", clause[: adverse.start()])):
+                    return True
+    return False
 
 
 # Ways of saying that nothing is missing. The whole text has to match, so "None of the fees are
@@ -107,9 +145,8 @@ def _contradiction(raw: LLMFinding) -> Optional[str]:
     missing = " ".join((raw.missing_information or "").lower().split()).strip(" .-")
     if not _NOTHING_MISSING.fullmatch(missing):
         return f"answered {label} but listed information it still needed"
-    for sentence in re.split(r"[.;!?]\s", raw.reasoning.lower()):
-        if _ADVERSE.search(sentence) and not _HEDGE.search(_ADVERSE.sub("", sentence)):
-            return f"answered {label} but its reasoning describes a problem"
+    if _describes_a_problem(raw.reasoning):
+        return f"answered {label} but its reasoning describes a problem"
     return None
 
 
@@ -121,7 +158,7 @@ _ONLY_REPEATS_NOT_APPLICABLE = re.compile(
 )
 
 
-def _checked_finding(raw: LLMFinding, ad_text: str) -> tuple[Finding, list[str], list[str]]:
+def _checked_finding(raw: LLMFinding, rule: Rule, ad_text: str) -> tuple[Finding, list[str], list[str]]:
     """Turn the model's finding into ours. Returns (finding, execution issues, grounding issues)."""
     rule_id, label = raw.rule_id, raw.status.replace("_", " ")
     positive = raw.status == "no_concern_identified"
@@ -143,6 +180,9 @@ def _checked_finding(raw: LLMFinding, ad_text: str) -> tuple[Finding, list[str],
         grounding.append(f"{rule_id}: {problem}")
     elif positive and grounding:
         problem = f"{label} relies partly on a rejected quote"
+    elif positive and (wording := unquoted_wording(rule, raw.marketing_evidence, ad_text)):
+        problem = f"{label} does not quote the wording this rule is about (“{wording}”)"
+        grounding.append(f"{rule_id}: {problem}")
     contradiction = _contradiction(raw) if positive else None
     execution = [f"{rule_id}: the model {contradiction}"] if contradiction else []
 
@@ -233,6 +273,7 @@ def evaluate_ad(
     if unknown:
         execution_issues.append(f"Findings for unknown rule IDs were ignored: {unknown}")
 
+    rules = {r.rule_id: r for r in rule_set.included_rules}
     findings: list[Finding] = []
     for rule_id in expected:
         raws = returned.get(rule_id, [])
@@ -255,7 +296,7 @@ def evaluate_ad(
         if len(raws) > 1:
             execution_issues.append(f"{rule_id}: duplicate findings returned (first one kept)")
 
-        finding, execution, grounding = _checked_finding(raws[0], ad_text)
+        finding, execution, grounding = _checked_finding(raws[0], rules[rule_id], ad_text)
         findings.append(finding)
         execution_issues += execution
         grounding_issues += grounding

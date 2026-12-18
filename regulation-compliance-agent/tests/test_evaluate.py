@@ -23,7 +23,9 @@ def rule_set():
     return extract_rules(FakeLLM.from_dir(), load_source())  # R01..R03
 
 
-def _finding(rid, status="no_concern_identified", evidence=("Send money instantly",), **extra):
+def _finding(rid, status="no_concern_identified", evidence=None, **extra):
+    if evidence is None:  # R02 is about words like "secure", so its quote has to include one
+        evidence = ["Your money is 100% secure"] if rid == "R02" else ["Send money instantly"]
     return {
         "rule_id": rid,
         "status": status,
@@ -382,3 +384,63 @@ def test_duplicate_or_unknown_findings_explain_the_amber_result(rule_set, extra)
     report = _run(_reviewed(rule_set), [_finding("R01"), _finding("R02"), _finding("R03"), _finding(extra)])
     assert report.overall.outcome == "needs_review"
     assert any("technical problems" in r for r in report.overall.reasons)
+
+
+def test_unrelated_quote_does_not_show_that_a_rule_is_met(rule_set):
+    # Confirmed defect: green, although nobody had looked at "guaranteed" or "100% secure".
+    findings = [_finding("R01"), _finding("R02", evidence=["Send money instantly"]), _finding("R03")]
+    report = _run(_reviewed(rule_set), findings)
+    finding = _by_id(report)["R02"]
+    assert finding.status == "evaluation_failed" and finding.evidence[0].verified  # real, but irrelevant
+    assert "does not quote the wording this rule is about" in finding.reasoning
+    assert any(i.startswith("R02") for i in report.grounding_issues)
+    assert report.overall.outcome == "incomplete"
+
+
+def test_relevance_does_not_affect_a_concern(rule_set):
+    report = _run(rule_set, [_finding("R01"), _finding("R02", "potential_concern", ["Send money instantly"]), _finding("R03")])
+    assert _by_id(report)["R02"].status == "potential_concern"
+
+
+CONTRADICTIONS = [
+    "This claim breaches the rule and is misleading, although the fee is not hidden.",
+    "The claim is misleading, but no concern is raised.",
+    "The copy is misleading because it does not explain the fee.",
+    "Without any conditions, the guarantee is misleading.",
+    "A guarantee with no stated conditions is misleading.",
+    "The fee is not shown and this makes the copy misleading.",
+    "Nothing explains the limits, and the guarantee is therefore misleading.",
+    "There is no doubt that the claim breaches the rule.",
+    "Customers will believe every transfer is instant, which is untrue.",
+    "The statement is not accurate.",
+    "The claim could mislead customers.",
+    "The rule is not met.",
+]
+LEGITIMATE = [
+    "The copy is not misleading.",
+    "The copy is fair, clear and not misleading.",
+    "Nothing in the copy, including the fee, is misleading.",
+    "No omission making it misleading is apparent.",
+    "The copy does not omit a fact that would make it misleading.",
+    "The wording is neither unfair nor misleading.",
+    "The claim isn’t misleading, and it doesn't breach the rule.",
+    "It could be misleading if the fee were hidden, but the fee is shown.",
+    "The rule prohibits copy that is misleading, and this copy states its fees.",
+    "There is nothing here that could mislead customers.",
+    "The copy contains no misleading claims.",
+    "The copy does not fail to meet this rule.",
+    "Customers are unlikely to be misled.",
+    "The condition for this rule is not met.",
+]
+
+
+@pytest.mark.parametrize("reasoning", CONTRADICTIONS)
+def test_no_concern_that_describes_a_problem_is_rejected(rule_set, reasoning):
+    report = _first(rule_set, reasoning=reasoning)
+    assert _by_id(report)["R01"].status == "evaluation_failed"
+    assert report.overall.outcome == "incomplete"
+
+
+@pytest.mark.parametrize("reasoning", LEGITIMATE)
+def test_negated_statement_is_not_a_contradiction(rule_set, reasoning):
+    assert _first(rule_set, reasoning=reasoning).overall.outcome == "no_concerns_identified"

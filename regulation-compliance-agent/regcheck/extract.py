@@ -1,6 +1,7 @@
 """Stage A: turn a regulatory source into a verified RuleSet.
 
-source text -> LLM (ExtractionOutput) -> code assigns IDs -> code verifies citations -> RuleSet
+source text -> LLM (ExtractionOutput) -> code assigns IDs -> code verifies citations
+-> code lists the provisions that gave no rule -> RuleSet
 """
 
 from __future__ import annotations
@@ -9,16 +10,16 @@ import hashlib
 from pathlib import Path
 
 from regcheck.llm import LLMClient
-from regcheck.models import ExtractedRule, ExtractionOutput, Rule, RuleSet
+from regcheck.models import ExtractedRule, ExtractionOutput, ProvisionGap, Rule, RuleSet, SkippedProvision
 from regcheck.prompts import Prompt, load_prompt
-from regcheck.validation import MAX_SOURCE_CHARS, validate_text
-from regcheck.verify import check_citation
+from regcheck.validation import MAX_SOURCE_CHARS, read_app_file, validate_text
+from regcheck.verify import check_citation, cites, uncovered_provisions
 
 DEFAULT_SOURCE = Path(__file__).resolve().parent.parent / "data" / "bcobs_2.txt"
-DEFAULT_PROMPT = "extraction_v2"
+DEFAULT_PROMPT = "extraction_v3"
 
 # Told to the evaluation model so it can judge scope. Without it, the model sees only rules.
-# Hand-written summary of BCOBS 1.1.1R, 1.1.1AR and 2.1.3R; update it with the source.
+# Hand-written summary of BCOBS 1.1.1R, 1.1.1AR, 2.1.3R and 2.1.3AR; update it with the source.
 SOURCE_SCOPE = (
     "FCA Handbook, BCOBS 2.2 (The fair, clear and not misleading rule) and BCOBS 2.3 (Other "
     "general requirements for communications and financial promotions). BCOBS is the Banking: "
@@ -35,7 +36,7 @@ def sha256_text(text: str) -> str:
 
 
 def load_source(path: Path = DEFAULT_SOURCE) -> str:
-    return path.read_text(encoding="utf-8")
+    return read_app_file(path, "regulatory source")
 
 
 def _verified_rule(extracted: ExtractedRule, rule_id: str, source_text: str) -> Rule:
@@ -55,6 +56,28 @@ def _verified_rule(extracted: ExtractedRule, rule_id: str, source_text: str) -> 
     )
 
 
+def _coverage_gaps(
+    rules: list[Rule], skipped: list[SkippedProvision], source_text: str
+) -> list[ProvisionGap]:
+    """What the source contains that no verified rule cites.
+
+    Not every provision needs a rule, so a gap is a question for the reviewer, not an error.
+    The model's reason is shown beside it but never settles it.
+    """
+    citations = [(r.provision_id, r.source_quote) for r in rules if r.provision_verified]
+    gaps = []
+    for provision, label in uncovered_provisions(citations, source_text):
+        reasons = [s.reason for s in skipped if cites(s.provision_id, provision, label)]
+        gaps.append(
+            ProvisionGap(
+                reference=f"{provision.provision_id}{provision.provision_type}" + (f"({label})" if label else ""),
+                text=provision.paragraphs[label] if label else provision.text,
+                model_reason=reasons[0] if reasons else None,
+            )
+        )
+    return gaps
+
+
 def extract_rules(
     client: LLMClient, source_text: str, prompt: Prompt | None = None
 ) -> RuleSet:
@@ -72,4 +95,5 @@ def extract_rules(
         prompt_version=prompt.version,
         model_name=client.model_name,
         rules=rules,
+        gaps=_coverage_gaps(rules, output.skipped_provisions, source_text),
     )

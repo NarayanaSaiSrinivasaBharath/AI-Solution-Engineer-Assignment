@@ -1,3 +1,7 @@
 [client]
 # Hides the Deploy button and developer menu, which are not part of this app.
 toolbarMode = "viewer"
+
+[server]
+# No login, and each check spends the API key, so do not listen on the network.
+address = "localhost"

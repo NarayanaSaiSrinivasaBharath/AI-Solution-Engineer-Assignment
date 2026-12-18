@@ -24,7 +24,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 # Bump whenever a model below changes shape. Part of the rule-set cache key,
 # because a schema change can change what extraction produces.
-SCHEMA_VERSION = "2"
+SCHEMA_VERSION = "3"
 
 ProvisionType = Literal["R", "G"]  # R = binding rule, G = guidance
 
@@ -34,7 +34,7 @@ LLMStatus = Literal[
     "insufficient_evidence",
     "not_applicable",
 ]
-# Code-only status: set when the model failed to return a finding for a rule.
+# Code-only status: no usable finding (missing, contradictory or without acceptable evidence).
 # Never offered to the model, so it cannot be "chosen" to dodge a rule.
 FindingStatus = Literal[
     "potential_concern",
@@ -75,8 +75,18 @@ class ExtractedRule(_LLMModel):
     )
 
 
+class SkippedProvision(_LLMModel):
+    """The model's stated reason for leaving a provision out. A claim for the reviewer to judge."""
+
+    provision_id: str = Field(min_length=1, description="e.g. 'BCOBS 2.2.2G'")
+    reason: str = Field(min_length=1)
+
+
 class ExtractionOutput(_LLMModel):
     rules: list[ExtractedRule] = Field(min_length=1)
+    skipped_provisions: list[SkippedProvision] = Field(
+        default_factory=list, description="Provisions that gave no rule, each with the reason"
+    )
 
 
 class Rule(ExtractedRule):
@@ -98,6 +108,15 @@ class Rule(ExtractedRule):
         return self.quote_verified and self.provision_verified and not self.verification_issues
 
 
+class ProvisionGap(BaseModel):
+    """A provision (or sub-paragraph) of the source that no verified rule cites. Found by code."""
+
+    reference: str  # "BCOBS 2.3.1AR(3)"
+    text: str
+    model_reason: Optional[str] = None  # None: the model skipped it without saying so
+    reviewed: bool = False  # a person has confirmed that no rule is needed
+
+
 class RuleSet(BaseModel):
     """Rules extracted from one source, tagged with everything that produced them."""
 
@@ -107,6 +126,7 @@ class RuleSet(BaseModel):
     schema_version: str = SCHEMA_VERSION
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     rules: list[Rule] = Field(min_length=1)
+    gaps: list[ProvisionGap] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _unique_rule_ids(self) -> "RuleSet":
@@ -125,6 +145,10 @@ class RuleSet(BaseModel):
     @property
     def included_rules(self) -> list[Rule]:
         return [r for r in self.rules if r.included]
+
+    @property
+    def unreviewed_gaps(self) -> list[str]:
+        return [g.reference for g in self.gaps if not g.reviewed]
 
     @property
     def selection_key(self) -> str:
@@ -153,18 +177,21 @@ class ScopeAssessment(_LLMModel):
     """Report-level check: does this source even cover what the ad promotes?"""
 
     product_type: str = Field(min_length=1)
-    source_covers_product: Literal["yes", "no", "unclear"]
     note: str = Field(min_length=1)
+    # "partly": the copy promotes several products and the source covers only some of them.
+    source_covers_product: Literal["yes", "partly", "no", "unclear"]
 
 
 class LLMFinding(_LLMModel):
+    """Field order matters: the model writes evidence and reasoning before it commits to a status."""
+
     rule_id: str
-    status: LLMStatus
     marketing_evidence: list[str] = Field(
         default_factory=list, description="Verbatim quotes from the marketing copy"
     )
     reasoning: str = Field(min_length=1)
     missing_information: Optional[str] = None
+    status: LLMStatus
 
 
 class EvaluationOutput(_LLMModel):
@@ -175,6 +202,7 @@ class EvaluationOutput(_LLMModel):
 class EvidenceCheck(BaseModel):
     quote: str
     verified: bool
+    issue: Optional[str] = None  # why the quote was not accepted, e.g. "was not found in the ad"
 
 
 class Finding(BaseModel):
@@ -210,6 +238,7 @@ class Report(BaseModel):
     prompt_version: str
     ad_sha256: str
     model_name: str
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     scope_assessment: Optional[ScopeAssessment]
     overall: OverallAssessment
     findings: list[Finding]

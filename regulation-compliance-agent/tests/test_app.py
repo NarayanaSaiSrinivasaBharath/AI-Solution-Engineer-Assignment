@@ -124,7 +124,7 @@ def test_results_are_withheld_when_selected_rules_change(monkeypatch):
 def test_out_of_scope_result_is_shown_as_an_error_not_a_success(monkeypatch):
     at = _checked_app(monkeypatch)
     report = at.session_state["report"].model_copy(deep=True)
-    report.overall.outcome = "out_of_scope"
+    report.scope_assessment.source_covers_product = "no"  # the page works out the outcome itself
     at.session_state["report"] = report
     at.switch_page("views/results.py").run()
     assert "Out of scope" in _texts(at.error)
@@ -149,7 +149,7 @@ def test_how_it_works_shows_prompts(monkeypatch):
     at = _app(monkeypatch)
     at.switch_page("views/how_it_works.py").run()
     assert not at.exception
-    assert any("extraction_v2" in e.label for e in at.expander)
+    assert any("extraction_v3" in e.label for e in at.expander)
 
 
 def test_missing_key_shows_config_error(monkeypatch):
@@ -171,5 +171,59 @@ def test_ad_quotes_are_labelled_without_a_pass_mark(monkeypatch):
     assert not at.exception
     blocks = [m.value for m in at.markdown]
     assert any(b.startswith("**Quoted from the ad:**") and "words in the ad" in b and "invented" not in b for b in blocks)
-    assert any("not found in the ad" in b and "invented words" in b for b in blocks)
+    assert any("not accepted" in b and "invented words" in b for b in blocks)
     assert "✅" not in " ".join(blocks)
+
+
+def test_results_offer_a_next_step_and_a_report(monkeypatch):
+    at = _checked_app(monkeypatch)
+    at.switch_page("views/results.py").run()
+    assert not at.exception
+    assert "Suggested next step" in _texts(at.markdown)
+    assert [b.proto.label for b in at.get("download_button")] == ["Download report"]
+
+
+def test_provisions_without_a_rule_block_a_reassuring_result_until_reviewed(monkeypatch):
+    at = _app(monkeypatch)
+    at.button[0].click().run()
+    assert any("Provisions without a rule" in s.value for s in at.subheader)
+    at.switch_page("views/check.py").run()
+    next(b for b in at.button if b.label == "Run check").click().run()
+    report = at.session_state["report"].model_copy(deep=True)
+    for finding in report.findings:
+        finding.status = "no_concern_identified"
+    at.session_state["report"] = report
+    at.switch_page("views/results.py").run()
+    assert not at.success and "gave no rule" in _texts(at.warning)
+
+    # Ticking them all changes the overall result without another paid check.
+    rule_set = at.session_state["rule_set"].model_copy(deep=True)
+    for gap in rule_set.gaps:
+        gap.reviewed = True
+    at.session_state["rule_set"] = rule_set
+    at.run()
+    assert not at.exception
+    assert "No concerns identified" in _texts(at.success)
+
+
+def test_second_ad_does_not_extract_again(monkeypatch):
+    at = _checked_app(monkeypatch)
+    at.switch_page("views/check.py").run()
+    at.text_area[0].set_value("A second advert").run()
+    next(b for b in at.button if b.label == "Run check").click().run()
+    from views.common import _client
+
+    assert _client().calls == ["ExtractionOutput", "EvaluationOutput", "EvaluationOutput"]
+
+
+def test_tick_tables_are_not_rebuilt_after_each_tick(monkeypatch):
+    # Found in the browser: saving a tick changed the table's input, so Streamlit reset the table
+    # and dropped the next click. A changed element ID is what triggers that reset.
+    at = _app(monkeypatch)
+    at.button[0].click().run()
+    before = [t.proto.id for t in at.get("arrow_data_frame")]
+    assert len(before) == 2 and all(before)
+    at.session_state["rule_set"].rules[0].included = False
+    at.session_state["rule_set"].gaps[0].reviewed = True
+    at.run()
+    assert [t.proto.id for t in at.get("arrow_data_frame")] == before

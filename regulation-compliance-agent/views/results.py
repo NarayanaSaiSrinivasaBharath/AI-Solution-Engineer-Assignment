@@ -4,6 +4,7 @@ from collections import Counter
 
 import streamlit as st
 
+from regcheck.assess import next_steps
 from views.common import (
     OUTCOME_DISPLAY,
     STATUS_LABEL,
@@ -12,12 +13,14 @@ from views.common import (
     current_rule_set,
     get_llm,
     highlight,
+    is_fixture,
     page_header,
     plain,
     report_is_stale,
     shorten,
     sidebar_status,
 )
+from views.report import build_report_html
 
 client = get_llm()
 page_header("3 · Results", client)
@@ -34,12 +37,24 @@ if report is None or rule_set is None:
     st.stop()
 
 ad_text: str = st.session_state.get("report_ad", "")
-if is_fixture := client.model_name == "fake-fixtures":
+if is_fixture(client):
     st.warning("FIXTURE OUTPUT: these findings are canned and unrelated to the copy.")
 
 # ---- summary ----------------------------------------------------------------
 show_box, headline = OUTCOME_DISPLAY[report.overall.outcome]
 show_box("\n".join([f"**Overall: {headline}**", "", *(f"- {r}" for r in report.overall.reasons)]))
+
+with st.container(border=True):
+    st.markdown("\n".join(["**Suggested next step**", "", *(f"- {step}" for step in next_steps(report))]))
+    st.download_button(
+        "Download report",
+        build_report_html(report, rule_set, ad_text, fixture=is_fixture(client)),
+        file_name=f"copy-check-{report.created_at:%Y%m%d-%H%M%S}.html",
+        mime="text/html",
+        on_click="ignore",  # keep the page as it is
+        help="A web page with the copy, findings and rules used. Open it in any browser, or print it to PDF.",
+    )
+    st.caption("Results are not saved. They are lost if you refresh the page.")
 
 counts = Counter(f.status for f in report.findings)
 cols = st.columns(len(STATUS_SHORT))
@@ -53,7 +68,7 @@ if scope:
 
 for title, issues in (
     ("Technical problems with this run", report.execution_issues),
-    ("Quotes or rules that failed verification", report.grounding_issues),
+    ("Quotes or rules that could not be verified", report.grounding_issues),
 ):
     if issues:
         with st.expander(f"{title} ({len(issues)})", expanded=True):
@@ -78,8 +93,8 @@ def show_finding(finding) -> None:
     rule = rules_by_id.get(finding.rule_id)
     st.markdown(f"**Reasoning:** {plain(finding.reasoning)}")
     # No tick on a verified quote: under a red heading it reads as "passed the rule".
-    for label, verified in (("Quoted from the ad:", True), ("⚠️ Quoted by the model, but not found in the ad:", False)):
-        quotes = [f"- “{plain(ev.quote)}”" for ev in finding.evidence if ev.verified == verified]
+    for label, verified in (("Quoted from the ad:", True), ("⚠️ Quoted by the model, but not accepted:", False)):
+        quotes = [f"- “{plain(ev.quote)}”" + (f" {plain(ev.issue)}" if ev.issue else "") for ev in finding.evidence if ev.verified == verified]
         if quotes:
             st.markdown("\n".join([f"**{label}**", "", *quotes]))
     if finding.missing_information:

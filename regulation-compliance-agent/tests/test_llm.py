@@ -164,3 +164,52 @@ def test_anthropic_api_failure_is_call_error(caplog):
     with caplog.at_level("INFO", logger="regcheck"), pytest.raises(LLMCallError):
         adapter.generate(system="s", user="u", schema=ExtractionOutput)
     assert "error=APIConnectionError" in caplog.text
+
+
+def _status_error(name, status, text="raw provider text"):
+    import anthropic
+    import httpx
+
+    response = httpx.Response(status, request=httpx.Request("POST", "https://example.test"))
+    return getattr(anthropic, name)(text, response=response, body=None)
+
+
+@pytest.mark.parametrize(
+    "name, status, text, expected",
+    [
+        ("AuthenticationError", 401, "raw provider text", "API key was rejected"),
+        ("PermissionDeniedError", 403, "raw provider text", "not allowed"),
+        ("NotFoundError", 404, "raw provider text", "ANTHROPIC_MODEL"),
+        ("RateLimitError", 429, "raw provider text", "usage limit"),
+        ("BadRequestError", 400, "Your credit balance is too low", "out of credit"),
+        ("BadRequestError", 400, "raw provider text", "error 400"),
+        ("InternalServerError", 529, "raw provider text", "busy"),
+    ],
+)
+def test_provider_errors_say_what_to_do_without_the_raw_text(name, status, text, expected):
+    adapter, _ = _adapter(error=_status_error(name, status, text))
+    with pytest.raises(LLMCallError, match=expected) as caught:
+        adapter.generate(system="s", user="u", schema=ExtractionOutput)
+    assert text not in str(caught.value)
+
+
+def test_timeout_is_not_reported_as_a_connection_problem():
+    import anthropic
+
+    adapter, _ = _adapter(error=anthropic.APITimeoutError(request=SimpleNamespace()))
+    with pytest.raises(LLMCallError, match="too long to reply"):
+        adapter.generate(system="s", user="u", schema=ExtractionOutput)
+
+
+def test_refusal_is_reported_as_such():
+    adapter, _ = _adapter(SimpleNamespace(stop_reason="refusal", content=[]))
+    with pytest.raises(LLMOutputError, match="declined"):
+        adapter.generate(system="s", user="u", schema=ExtractionOutput)
+
+
+def test_bad_shape_message_and_log_leave_out_the_reply(caplog):
+    adapter, _ = _adapter(_reply({"rules": [{"provision_id": ["REPLY-TEXT"]}]}))
+    with caplog.at_level("INFO", logger="regcheck"), pytest.raises(LLMOutputError, match="expected format") as caught:
+        adapter.generate(system="s", user="u", schema=ExtractionOutput)
+    assert "rules.0.provision_id" in caplog.text
+    assert "REPLY-TEXT" not in caplog.text + str(caught.value)

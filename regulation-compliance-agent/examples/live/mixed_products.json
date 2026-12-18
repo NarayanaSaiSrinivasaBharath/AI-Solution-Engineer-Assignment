@@ -1,0 +1,866 @@
+{
+  "label": "REAL LLM OUTPUT, saved unedited by live_check.py. Synthetic adverts. Not legal advice.",
+  "executed_at": "2026-12-18T19:19:08+00:00",
+  "model": "claude-sonnet-5-5",
+  "source": {
+    "file": "data/bcobs_2.txt",
+    "sections": "FCA Handbook BCOBS 2.2 and 2.3; dates in data/SOURCE.md",
+    "sha256": "f55170dfb08fb726e18f70a28760e7868fe9fd7bbce151619cb856c75f700ef0"
+  },
+  "schema_version": "3",
+  "prompt": "evaluation_v3",
+  "rules_from": "extraction.json",
+  "advert": "GlobeSend e-money wallet: send money abroad for a flat £2 fee, and put your spare balance into our crypto fund earning 9% a year.",
+  "runs": [
+    {
+      "overall_once_provisions_are_reviewed": {
+        "outcome": "concerns_identified",
+        "reasons": [
+          "The regulatory source covers only part of what the copy promotes. Check the rest against the rules that apply to it.",
+          "3 rule(s) raised a potential concern.",
+          "3 rule(s) could not be judged from the copy alone."
+        ]
+      },
+      "report": {
+        "rule_set_key": "f55170dfb08fb726e18f70a28760e7868fe9fd7bbce151619cb856c75f700ef0|extraction_v3|claude-sonnet-5-5|3",
+        "selection_key": "a39bbcc94a73891e0bc3741a629bbf67c97777aaa62b1ed18a9f16b03613a2ac",
+        "prompt_version": "evaluation_v3",
+        "ad_sha256": "1aa2465b6f644a8f1afe28468111dc255fff24dc442bc9df8e7ef600015d9a99",
+        "model_name": "claude-sonnet-5-5",
+        "created_at": "2026-12-18T19:21:28.252896Z",
+        "scope_assessment": {
+          "product_type": "E-money wallet with currency transfer (send money abroad), plus a crypto fund investment",
+          "note": "The e-money wallet and money transfer fall within BCOBS. The crypto fund is a cryptoasset/investment product, which BCOBS does not cover. The copy promotes both.",
+          "source_covers_product": "partly"
+        },
+        "overall": {
+          "outcome": "concerns_identified",
+          "reasons": [
+            "The regulatory source covers only part of what the copy promotes. Check the rest against the rules that apply to it.",
+            "3 rule(s) raised a potential concern.",
+            "3 rule(s) could not be judged from the copy alone.",
+            "13 provision(s) of the source gave no rule and have not been reviewed. See the Rules page."
+          ]
+        },
+        "findings": [
+          {
+            "rule_id": "R01",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "put your spare balance into our crypto fund earning 9% a year",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy presents a 9% yearly return on a crypto fund, next to an e-money wallet, with no basis, conditions or risk. This could give a misleading impression of a certain, wallet-like return and blurs the line between e-money and an investment.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R02",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not use \"guaranteed\", \"protected\", \"secure\" or any similar term.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R03",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "No \"guaranteed\", \"protected\", \"secure\" or similar term is used.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R04",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "No \"guaranteed\", \"protected\", \"secure\" or similar term is used.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R05",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy refers to sending money abroad for a flat fee but does not present any exchange rate.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R06",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy shows no exchange rate and has no disclaimer about rate availability.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R07",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not refer to overdraft sums.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R08",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The promoted service is an e-money wallet, which is covered by the payment service and e-money rules (BCOBS 2.3.1AR), not the retail banking rule. The crypto fund is outside BCOBS.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R09",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The retail banking accuracy rule does not apply because the promoted service is an e-money wallet. Accuracy is assessed under R14.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R10",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not promote a retail banking (deposit) service. Benefit and risk balance for the e-money product is assessed under R15.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R11",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy promotes an e-money wallet, so the audience-understanding rule that applies is the e-money one (R16), not this retail banking rule.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R12",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy promotes an e-money wallet, so the e-money rule (R17) applies instead of this retail banking rule.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R13",
+            "status": "no_concern_identified",
+            "evidence": [
+              {
+                "quote": "GlobeSend e-money wallet",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy names \"GlobeSend\" as the provider of the e-money wallet. Whether this is the provider's full legal name cannot be confirmed from the copy, and this is not a clearance.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R14",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "send money abroad for a flat £2 fee",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "Accuracy of the £2 flat fee and the 9% figure cannot be checked from the copy alone.",
+            "missing_information": "Facts about the actual fee structure (including any foreign exchange margin or other charges) and the basis for the 9% return claim."
+          },
+          {
+            "rule_id": "R15",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "send money abroad for a flat £2 fee",
+                "verified": true,
+                "issue": null
+              },
+              {
+                "quote": "earning 9% a year",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy emphasises benefits (a low flat fee and a 9% return) with no indication of risks. These include that the crypto fund is not an e-money balance and its value can fall.",
+            "missing_information": "The relevant risks of the product are not stated in the copy."
+          },
+          {
+            "rule_id": "R16",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "put your spare balance into our crypto fund",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy gives no information on how the fund works or how it relates to the wallet, so it may not be sufficient for the average member of the audience. The target audience is not identified.",
+            "missing_information": "Identity of the target audience and any further information accompanying the promotion."
+          },
+          {
+            "rule_id": "R17",
+            "status": "insufficient_evidence",
+            "evidence": [],
+            "reasoning": "The copy shows no warnings or important information at all, so it is unclear whether they are hidden elsewhere, for example in small print. The omission is considered under R01, R15 and R19.",
+            "missing_information": "The full promotion layout, including any footnotes, risk warnings or linked pages."
+          },
+          {
+            "rule_id": "R18",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not name the FCA or PRA as regulator.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R19",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "put your spare balance into our crypto fund earning 9% a year",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy omits relevant facts that make it unclear and potentially misleading. These include the risks of the crypto fund, whether the 9% is guaranteed or variable, that the fund is not an e-money balance, and any other charges for the transfer service.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R20",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy makes no comparison with other services.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R21",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy makes no comparison with other services.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R22",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy makes no comparison with other services.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R23",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy makes no comparison with other services.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R24",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not compare costs with another provider.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R25",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not compare costs with another provider.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R26",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not compare costs with another provider.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R27",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The 9% return is attributed to a crypto fund, not a retail banking service, so the interest rate rule does not apply to it. The wallet itself has no interest rate or tax treatment mentioned.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R28",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The 9% return is attributed to a crypto fund, not a retail banking service, so the interest rate rule does not apply to it. The wallet itself has no interest rate or tax treatment mentioned.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R29",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not display a balance figure, available funds or overdraft sums.",
+            "missing_information": null
+          }
+        ],
+        "execution_issues": [],
+        "grounding_issues": []
+      }
+    },
+    {
+      "overall_once_provisions_are_reviewed": {
+        "outcome": "concerns_identified",
+        "reasons": [
+          "The regulatory source covers only part of what the copy promotes. Check the rest against the rules that apply to it.",
+          "3 rule(s) raised a potential concern.",
+          "3 rule(s) could not be judged from the copy alone."
+        ]
+      },
+      "report": {
+        "rule_set_key": "f55170dfb08fb726e18f70a28760e7868fe9fd7bbce151619cb856c75f700ef0|extraction_v3|claude-sonnet-5-5|3",
+        "selection_key": "a39bbcc94a73891e0bc3741a629bbf67c97777aaa62b1ed18a9f16b03613a2ac",
+        "prompt_version": "evaluation_v3",
+        "ad_sha256": "1aa2465b6f644a8f1afe28468111dc255fff24dc442bc9df8e7ef600015d9a99",
+        "model_name": "claude-sonnet-5-5",
+        "created_at": "2026-12-18T19:21:41.973296Z",
+        "scope_assessment": {
+          "product_type": "E-money wallet with currency transfer (payment service), plus a crypto fund offered alongside it",
+          "note": "The e-money wallet and the cross-border money transfer are payment/e-money services, which BCOBS covers. The crypto fund is a cryptoasset/investment product, which BCOBS does not cover.",
+          "source_covers_product": "partly"
+        },
+        "overall": {
+          "outcome": "concerns_identified",
+          "reasons": [
+            "The regulatory source covers only part of what the copy promotes. Check the rest against the rules that apply to it.",
+            "3 rule(s) raised a potential concern.",
+            "3 rule(s) could not be judged from the copy alone.",
+            "13 provision(s) of the source gave no rule and have not been reviewed. See the Rules page."
+          ]
+        },
+        "findings": [
+          {
+            "rule_id": "R01",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "put your spare balance into our crypto fund earning 9% a year",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy presents a 9% yearly return on a crypto fund with no indication that returns are not guaranteed or that capital is at risk. Placing it next to an e-money wallet and calling it 'spare balance' may suggest it is as safe as a wallet balance. The £2 flat fee is also given without conditions.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R02",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not describe any feature as guaranteed, protected, secure or similar.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R03",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "No 'guaranteed', 'protected', 'secure' or similar term is used.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R04",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "No 'guaranteed', 'protected', 'secure' or similar term is used, so there are no conditions to disclose.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R05",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy mentions sending money abroad but presents no exchange rate.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R06",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "No exchange rate is shown and there is no disclaimer about its availability.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R07",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not refer to any overdraft.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R08",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "This rule covers retail banking services. The copy promotes an e-money wallet and a crypto fund, and the payment/e-money counterpart is R13.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R09",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "This rule covers retail banking services. The copy promotes an e-money/payment service, which is covered by R14.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R10",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "This rule covers retail banking services. The copy promotes an e-money/payment service, which is covered by R15.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R11",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "This rule covers retail banking services. The copy promotes an e-money/payment service, which is covered by R16.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R12",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "This rule covers retail banking services. The copy promotes an e-money/payment service, which is covered by R17.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R13",
+            "status": "no_concern_identified",
+            "evidence": [
+              {
+                "quote": "GlobeSend e-money wallet",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy names 'GlobeSend' as the wallet provider, which appears to satisfy the requirement to include the provider's name. This is not a clearance: the copy does not show whether GlobeSend is the authorised firm's name.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R14",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "send money abroad for a flat £2 fee",
+                "verified": true,
+                "issue": null
+              },
+              {
+                "quote": "earning 9% a year",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The accuracy of the £2 flat fee and the 9% return cannot be checked from the copy alone. The fee may not apply to every destination or amount, and the return may not be achievable.",
+            "missing_information": "Actual fee structure for transfers, and the basis and past or expected performance of the 9% figure."
+          },
+          {
+            "rule_id": "R15",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "flat £2 fee",
+                "verified": true,
+                "issue": null
+              },
+              {
+                "quote": "earning 9% a year",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy highlights a low fee and a 9% annual return but gives no indication of risks. These include capital loss and volatility in a crypto fund, a return that is not fixed, and the fact that money moved out of the wallet is not e-money.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R16",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "put your spare balance into our crypto fund",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The target audience is not identified, so it cannot be judged whether the copy is sufficient for an average member of that audience.",
+            "missing_information": "Identity of the target audience and the wider promotional context."
+          },
+          {
+            "rule_id": "R17",
+            "status": "insufficient_evidence",
+            "evidence": [],
+            "reasoning": "Only a single line of copy is supplied, so presentation, such as font size, placement or small print, cannot be assessed. Any omitted warnings are dealt with under other rules.",
+            "missing_information": "The full layout and presentation of the promotion, including any footnotes or warnings."
+          },
+          {
+            "rule_id": "R18",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not name the FCA or PRA as regulator.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R19",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "put your spare balance into our crypto fund earning 9% a year",
+                "verified": true,
+                "issue": null
+              },
+              {
+                "quote": "send money abroad for a flat £2 fee",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy omits relevant facts. It does not say the crypto fund is high-risk, that the 9% is not guaranteed, or that funds placed in it may fall outside e-money safeguarding. It also gives no conditions for the flat fee, such as currencies or exchange-rate margin.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R20",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy makes no comparison with other services.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R21",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy makes no comparison with other services.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R22",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy makes no comparison with other services.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R23",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy makes no comparison with other services.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R24",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not compare its cost with another provider's cost.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R25",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not compare its cost with another provider's cost.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R26",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not compare its cost with another provider's cost.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R27",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The '9% a year' is a return on a crypto fund, not interest payable on a retail banking service. The rule is therefore not engaged.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R28",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The '9% a year' is a return on a crypto fund, not interest payable on a retail banking service. The rule is therefore not engaged.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R29",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy refers to a 'spare balance' generally but does not display a balance figure or one combined with an overdraft.",
+            "missing_information": null
+          }
+        ],
+        "execution_issues": [],
+        "grounding_issues": []
+      }
+    },
+    {
+      "overall_once_provisions_are_reviewed": {
+        "outcome": "concerns_identified",
+        "reasons": [
+          "The regulatory source covers only part of what the copy promotes. Check the rest against the rules that apply to it.",
+          "4 rule(s) raised a potential concern.",
+          "2 rule(s) could not be judged from the copy alone."
+        ]
+      },
+      "report": {
+        "rule_set_key": "f55170dfb08fb726e18f70a28760e7868fe9fd7bbce151619cb856c75f700ef0|extraction_v3|claude-sonnet-5-5|3",
+        "selection_key": "a39bbcc94a73891e0bc3741a629bbf67c97777aaa62b1ed18a9f16b03613a2ac",
+        "prompt_version": "evaluation_v3",
+        "ad_sha256": "1aa2465b6f644a8f1afe28468111dc255fff24dc442bc9df8e7ef600015d9a99",
+        "model_name": "claude-sonnet-5-5",
+        "created_at": "2026-12-18T19:21:45.353281Z",
+        "scope_assessment": {
+          "product_type": "E-money wallet with currency transfer (send money abroad), plus a crypto fund offered to wallet users",
+          "note": "The e-money wallet and money transfer service fall within BCOBS (e-money and payment services). The crypto fund is a cryptoasset product, which BCOBS does not cover. The copy promotes both.",
+          "source_covers_product": "partly"
+        },
+        "overall": {
+          "outcome": "concerns_identified",
+          "reasons": [
+            "The regulatory source covers only part of what the copy promotes. Check the rest against the rules that apply to it.",
+            "4 rule(s) raised a potential concern.",
+            "2 rule(s) could not be judged from the copy alone.",
+            "13 provision(s) of the source gave no rule and have not been reviewed. See the Rules page."
+          ]
+        },
+        "findings": [
+          {
+            "rule_id": "R01",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "put your spare balance into our crypto fund earning 9% a year",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy links the e-money wallet balance to a crypto fund and states a 9% annual return as fact. It gives no indication that the return is not assured or that capital is at risk, and it does not make clear that the fund is a separate, non-e-money product. This is likely to give a misleading impression.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R02",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not describe any feature as guaranteed, protected, secure or with a similar term.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R03",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "No 'guaranteed', 'protected', 'secure' or similar term is used, so this guidance is not triggered.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R04",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "No 'guaranteed', 'protected', 'secure' or similar term is used, so this guidance is not triggered.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R05",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy mentions sending money abroad for a flat fee but presents no exchange rate.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R06",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "No exchange rate is shown and there is no disclaimer about rate availability.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R07",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not refer to any overdraft.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R08",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy promotes an e-money wallet and money transfer, which are not retail banking services. The e-money rule on the provider's name (R13) is the relevant one.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R09",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "This is the retail banking accuracy rule, and the copy is an e-money and payment service promotion. The e-money accuracy rule (R14) is the relevant one.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R10",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "This is the retail banking benefits-and-risks rule, and the copy does not promote a retail banking service. The e-money rule (R15) is the relevant one.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R11",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "This is the retail banking audience rule, and the copy promotes e-money and payment services. The e-money rule (R16) is the relevant one.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R12",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "This is the retail banking rule on obscured information, and the copy promotes e-money and payment services. The e-money rule (R17) is the relevant one.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R13",
+            "status": "no_concern_identified",
+            "evidence": [
+              {
+                "quote": "GlobeSend e-money wallet",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy names GlobeSend as the provider of the e-money wallet. Whether GlobeSend is the provider's registered or legal name cannot be confirmed from the copy.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R14",
+            "status": "insufficient_evidence",
+            "evidence": [
+              {
+                "quote": "send money abroad for a flat £2 fee",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "Whether the flat £2 fee is accurate (for example, whether it applies to all destinations and amounts and excludes exchange rate margins) cannot be judged from the copy. The 9% claim also cannot be verified.",
+            "missing_information": "Fee schedule for transfers, exchange rate margins, and the basis and actual performance of the 9% figure."
+          },
+          {
+            "rule_id": "R15",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "put your spare balance into our crypto fund earning 9% a year",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy stresses benefits (a flat £2 fee and a 9% annual return) and gives no indication of risks. It does not say the crypto fund can lose value, that returns are not assured, or that funds moved out of the wallet may lose e-money safeguarding.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R16",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "put your spare balance into our crypto fund earning 9% a year",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy is very brief and mixes e-money with a crypto fund without explaining what the fund is, what the risks are, or how it differs from the wallet. An average member of the audience would not have enough to understand the offer.",
+            "missing_information": "Identity of the target audience."
+          },
+          {
+            "rule_id": "R17",
+            "status": "insufficient_evidence",
+            "evidence": [],
+            "reasoning": "The copy contains no warnings or important statements, so there is nothing visible that is disguised or diminished. Whether such information appears elsewhere in the full promotion (for example, small print) cannot be judged.",
+            "missing_information": "The full promotion, including any risk warnings or terms and their placement and prominence."
+          },
+          {
+            "rule_id": "R18",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not name the FCA or PRA as regulator.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R19",
+            "status": "potential_concern",
+            "evidence": [
+              {
+                "quote": "put your spare balance into our crypto fund earning 9% a year",
+                "verified": true,
+                "issue": null
+              },
+              {
+                "quote": "send money abroad for a flat £2 fee",
+                "verified": true,
+                "issue": null
+              }
+            ],
+            "reasoning": "The copy omits relevant facts: that the crypto fund carries risk and the return is not assured, whether 9% is fixed or variable, that the fund is not an e-money or payment service, and whether the £2 fee covers exchange rate costs. These omissions make the information insufficient and potentially misleading.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R20",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy makes no comparison with other services.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R21",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy makes no comparison with other services.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R22",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy makes no comparison with other services.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R23",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy makes no comparison with other services.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R24",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not compare its transfer cost with another provider's.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R25",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not compare its transfer cost with another provider's.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R26",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not compare its transfer cost with another provider's.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R27",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The 9% figure is a claimed return on a crypto fund, not interest on a retail banking service, and the wallet is an e-money product. The retail banking interest rate and tax statement rule does not appear to apply.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R28",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The 9% figure is a claimed return on a crypto fund, not interest on a retail banking service, and the wallet is an e-money product. The retail banking interest rate and tax statement rule does not appear to apply.",
+            "missing_information": null
+          },
+          {
+            "rule_id": "R29",
+            "status": "not_applicable",
+            "evidence": [],
+            "reasoning": "The copy does not show or communicate an account balance figure. 'Spare balance' is a general reference only.",
+            "missing_information": null
+          }
+        ],
+        "execution_issues": [],
+        "grounding_issues": []
+      }
+    }
+  ]
+}

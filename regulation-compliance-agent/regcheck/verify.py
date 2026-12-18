@@ -37,14 +37,50 @@ def normalise(text: str) -> str:
     return re.sub(r"\s+", " ", text.translate(_TRANSLATE)).strip().casefold()
 
 
-def quote_in_text(quote: str, text: str) -> bool:
-    """True if the quote appears in the text as whole words."""
+def _matches(quote: str, text_n: str) -> list[re.Match]:
+    """Whole-word occurrences of the quote in text that is already normalised."""
     quote_n = normalise(quote)
     if not quote_n:
-        return False
+        return []
     start = r"(?<!\w)" if re.match(r"\w", quote_n) else ""
     end = r"(?!\w)" if re.search(r"\w$", quote_n) else ""
-    return re.search(start + re.escape(quote_n) + end, normalise(text)) is not None
+    return list(re.finditer(start + re.escape(quote_n) + end, text_n))
+
+
+def quote_in_text(quote: str, text: str) -> bool:
+    """True if the quote appears in the text as whole words."""
+    return bool(_matches(quote, normalise(text)))
+
+
+_WORD = re.compile(r"[^\W_]+(?:['.,-][^\W_]+)*")
+# On their own these show nothing about an ad.
+_FUNCTION_WORDS = frozenset(
+    "a an and are as at be by for from in is it its of on or our that the this to us we with you your".split()
+)
+# A negation directly before the quote, e.g. quoting "guaranteed" from "not guaranteed".
+_NEGATION_BEFORE = re.compile(
+    r"\b(not|no|never|without|cannot|\w+n't)\s+(?:(?:a|an|the|be|always|necessarily)\s+)?$"
+)
+
+
+def evidence_issue(quote: str, ad_text: str, *, min_words: int = 1) -> Optional[str]:
+    """Why a quote cannot serve as evidence from the ad, or None if it can.
+
+    Being in the ad is not enough: "." and "the" are in almost every ad.
+    """
+    words = _WORD.findall(normalise(quote))
+    if not any(w not in _FUNCTION_WORDS and (len(w) > 1 or w.isdigit()) for w in words):
+        return "has no meaningful words"
+    ad_n = normalise(ad_text)
+    found = _matches(quote, ad_n)
+    if not found:
+        return "was not found in the ad"
+    if len(words) < min_words:
+        return "is a single word, which is too little to support this status"
+    negations = [_NEGATION_BEFORE.search(ad_n[: m.start()]) for m in found]
+    if all(negations):
+        return f'leaves out the "{negations[0].group(1)}" before it'
+    return None
 
 
 def find_quote(quote: str, text: str) -> list[tuple[int, int]]:
@@ -163,3 +199,43 @@ def check_citation(
     elif check.quote_verified:
         check.provision_verified = True
     return check
+
+
+def uncovered_provisions(
+    citations: list[tuple[str, str]], source_text: str
+) -> list[tuple[Provision, Optional[str]]]:
+    """Provisions, by sub-paragraph where there are any, that no citation covers.
+
+    ``citations`` are (provision_id, quote) pairs that already passed ``check_citation``. One
+    without a sub-paragraph covers only the sub-paragraphs its quote overlaps, so a rule quoting
+    just the shared opening words cannot hide that the rest was skipped.
+    """
+    provisions = parse_provisions(source_text)
+    covered: set[tuple[str, Optional[str]]] = set()
+    for citation, quote in citations:
+        provision, _, labels = _find_provision(citation, provisions)
+        if provision is None:
+            continue
+        paragraphs = provision.paragraphs
+        if not paragraphs:
+            covered.add((provision.provision_id, None))
+        elif labels:
+            covered.add((provision.provision_id, labels[0]))
+        else:
+            covered |= {
+                (provision.provision_id, label)
+                for label, text in paragraphs.items()
+                if quote_in_text(quote, text) or quote_in_text(text, quote)
+            }
+    return [
+        (provision, label)
+        for provision in provisions.values()
+        for label in (provision.paragraphs or [None])
+        if (provision.provision_id, label) not in covered
+    ]
+
+
+def cites(citation: str, provision: Provision, label: Optional[str]) -> bool:
+    """True if the citation names this provision, and this sub-paragraph if it names one."""
+    found, _, labels = _find_provision(citation, {provision.provision_id: provision})
+    return found is not None and (not labels or labels[0] == label)

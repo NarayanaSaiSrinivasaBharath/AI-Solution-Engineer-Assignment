@@ -16,7 +16,7 @@ STATUSES = (
 )
 
 
-def _assess(covers, *statuses, execution=(), grounding=(), ungrounded=(), excluded=()):
+def _assess(covers, *statuses, execution=(), grounding=(), ungrounded=(), excluded=(), unreviewed=()):
     scope = covers and ScopeAssessment(product_type="p", source_covers_product=covers, note="n")
     findings = [
         Finding(rule_id=f"R{i:02d}", status=s, reasoning="x") for i, s in enumerate(statuses, 1)
@@ -28,6 +28,7 @@ def _assess(covers, *statuses, execution=(), grounding=(), ungrounded=(), exclud
         grounding_issues=list(grounding),
         ungrounded_rule_ids=list(ungrounded),
         excluded_rule_ids=list(excluded),
+        unreviewed_provisions=list(unreviewed),
     )
 
 
@@ -36,7 +37,7 @@ def test_out_of_scope_wins_over_every_combination_of_findings(statuses):
     assert _assess("no", *statuses).outcome == "out_of_scope"
 
 
-@pytest.mark.parametrize("covers", ["no", "unclear", None])
+@pytest.mark.parametrize("covers", ["no", "partly", "unclear", None])
 def test_reassuring_outcome_requires_confirmed_scope(covers):
     result = _assess(covers, "no_concern_identified", "not_applicable")
     assert result.outcome != "no_concerns_identified" and result.reasons
@@ -57,6 +58,7 @@ def test_reassuring_outcome_when_every_condition_holds():
         (["no_concern_identified"], {"grounding": ["x"]}, "needs_review"),
         (["no_concern_identified"], {"execution": ["x"]}, "needs_review"),
         (["no_concern_identified"], {"excluded": ["R02"]}, "needs_review"),
+        (["no_concern_identified"], {"unreviewed": ["BCOBS 2.2.6G"]}, "needs_review"),
     ],
 )
 def test_anything_short_of_a_clean_run_is_not_reassuring(statuses, problems, outcome):
@@ -67,7 +69,7 @@ def test_technical_failure_does_not_count_as_a_concern_or_hide_one():
     result = _assess("yes", "evaluation_failed", "potential_concern")
     assert result.outcome == "concerns_identified"
     assert "1 rule(s) raised a potential concern." in result.reasons
-    assert any("technical failure" in r for r in result.reasons)
+    assert any("no usable finding" in r for r in result.reasons)
 
 
 def test_concern_from_an_unverified_rule_does_not_decide_the_result():
@@ -95,3 +97,9 @@ def test_unverified_rule_alone_is_not_a_judgement():
 def test_failure_of_an_unverified_rule_is_still_a_technical_failure():
     result = _assess("yes", "evaluation_failed", grounding=["x"], ungrounded=["R01"])
     assert result.outcome == "incomplete"
+
+
+def test_partly_covered_copy_is_inconclusive_even_without_concerns():
+    # Previously a wallet plus a crypto fund could be scoped "yes" and end as "no concerns".
+    result = _assess("partly", "no_concern_identified")
+    assert result.outcome == "scope_unclear" and "only part" in result.reasons[0]

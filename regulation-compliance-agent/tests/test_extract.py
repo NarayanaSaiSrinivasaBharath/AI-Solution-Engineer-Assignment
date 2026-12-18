@@ -73,12 +73,12 @@ def test_empty_source_is_rejected_before_any_llm_call():
 def test_rule_set_is_tagged_for_cache_key():
     rule_set = extract_rules(FakeLLM.from_dir(), SOURCE)
     assert rule_set.source_sha256 == sha256_text(SOURCE)
-    assert rule_set.prompt_version == "extraction_v2"
+    assert rule_set.prompt_version == "extraction_v3"
     assert rule_set.model_name == "fake-fixtures"
 
 
 def test_prompt_renders_source_and_strips_comment():
-    text = load_prompt("extraction_v2").render(source_text="SRC {braces}")
+    text = load_prompt("extraction_v3").render(source_text="SRC {braces}")
     assert "SRC {braces}" in text
     assert "<!--" not in text and "Prompt design notes" not in text
 
@@ -88,3 +88,41 @@ def test_quote_matching_ignores_whitespace_and_curly_quotes():
     assert quote_in_text('"guaranteed"', "described as “guaranteed”")
     assert not quote_in_text("", "anything")
     assert normalise("A  B") == "a b"
+
+
+def _gaps(rules, skipped=()):
+    client = FakeLLM({"ExtractionOutput": {"rules": rules, "skipped_provisions": list(skipped)}})
+    return {g.reference: g for g in extract_rules(client, SOURCE).gaps}
+
+
+def test_truncated_extraction_is_reported_instead_of_passing_silently():
+    # Confirmed defect: one rule for the whole source raised no issue at all.
+    gaps = _gaps([_rule("must take reasonable steps to ensure that a communication")])
+    assert "BCOBS 2.2.1R" not in gaps
+    assert "BCOBS 2.3.1AR(2)" in gaps and gaps["BCOBS 2.3.1AR(2)"].text.startswith("(2) is accurate")
+    assert not any(g.reviewed for g in gaps.values())
+
+
+def test_the_models_reason_is_shown_but_does_not_settle_a_gap():
+    gaps = _gaps(
+        [_rule("must take reasonable steps to ensure that a communication")],
+        [{"provision_id": "BCOBS 2.2.2 G", "reason": "explains proportionality"},
+         {"provision_id": "BCOBS 2.3.7CG", "reason": "a definition"}],
+    )
+    assert gaps["BCOBS 2.2.2G"].model_reason == "explains proportionality"
+    assert gaps["BCOBS 2.3.7CG(3)"].model_reason == "a definition"
+    assert gaps["BCOBS 2.2.6G"].model_reason is None  # skipped without saying so
+    assert not gaps["BCOBS 2.2.2G"].reviewed
+
+
+def test_a_rule_with_a_false_citation_covers_nothing():
+    gaps = _gaps([_rule("an invented quote about overdraft wording", "BCOBS 2.2.6G")])
+    assert "BCOBS 2.2.6G" in gaps
+
+
+def test_claiming_to_skip_a_provision_that_has_a_rule_changes_nothing():
+    gaps = _gaps(
+        [_rule("must take reasonable steps to ensure that a communication")],
+        [{"provision_id": "BCOBS 2.2.1R", "reason": "x"}],
+    )
+    assert "BCOBS 2.2.1R" not in gaps

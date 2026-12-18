@@ -5,7 +5,7 @@ import streamlit as st
 from regcheck.evaluate import evaluate_ad
 from regcheck.llm import LLMError
 from regcheck.validation import InputError
-from views.common import EXAMPLE_ADS, current_rule_set, get_llm, page_header, sidebar_status
+from views.common import EXAMPLE_ADS, FIXTURE_AD, current_rule_set, get_llm, is_fixture, page_header, sidebar_status
 
 client = get_llm()
 page_header("2 · Check marketing copy", client)
@@ -20,7 +20,8 @@ if rule_set is None:
 active = rule_set.included_rules
 st.write(f"The copy will be checked against **{len(active)}** active rule(s).")
 
-st.session_state.setdefault("ad_text", next(iter(EXAMPLE_ADS.values())))
+first_example = FIXTURE_AD if is_fixture(client) else next(iter(EXAMPLE_ADS))
+st.session_state.setdefault("ad_text", EXAMPLE_ADS[first_example])
 example = st.selectbox("Start from an example", ["(write your own)", *EXAMPLE_ADS])
 if example != st.session_state.get("_example_used"):
     st.session_state["_example_used"] = example

@@ -11,6 +11,8 @@ import secrets
 from dataclasses import dataclass
 from pathlib import Path
 
+from regcheck.validation import read_app_file
+
 PROMPTS_DIR = Path(__file__).resolve().parent.parent / "prompts"
 _COMMENT = re.compile(r"<!--.*?-->\s*", re.DOTALL)
 _PLACEHOLDER = re.compile(r"\{([a-z_]+)\}")
@@ -44,5 +46,5 @@ class Prompt:
 
 def load_prompt(name: str, directory: Path = PROMPTS_DIR) -> Prompt:
     path = directory / f"{name}.md"
-    text = path.read_text(encoding="utf-8")
+    text = read_app_file(path, "prompt")
     return Prompt(version=name, template=_COMMENT.sub("", text).strip())

@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from regcheck.models import Finding, OverallAssessment, ScopeAssessment
+from regcheck.models import Finding, OverallAssessment, OverallOutcome, Report, ScopeAssessment
 
 
 def assess_overall(
@@ -19,6 +19,7 @@ def assess_overall(
     grounding_issues: list[str],
     ungrounded_rule_ids: list[str],
     excluded_rule_ids: list[str],
+    unreviewed_provisions: list[str],
 ) -> OverallAssessment:
     # A rule that could not be matched to the regulation must not decide the result either way.
     statuses = [f.status for f in findings if f.rule_id not in ungrounded_rule_ids]
@@ -28,7 +29,7 @@ def assess_overall(
         if f.rule_id in ungrounded_rule_ids and f.status == "potential_concern"
     ]
     concerns = statuses.count("potential_concern")
-    failed = [f.status for f in findings].count("evaluation_failed")  # technical: count them all
+    failed = [f.status for f in findings].count("evaluation_failed")  # whatever the rule: count them all
     missing = statuses.count("insufficient_evidence")
     covers = scope.source_covers_product if scope else "unclear"
 
@@ -41,6 +42,11 @@ def assess_overall(
         )
     elif covers == "unclear":
         reasons.append("It is unclear whether the regulatory source covers the advertised product.")
+    elif covers == "partly":
+        reasons.append(
+            "The regulatory source covers only part of what the copy promotes. Check the rest "
+            "against the rules that apply to it."
+        )
     if concerns:
         reasons.append(f"{concerns} rule(s) raised a potential concern.")
     if discounted:
@@ -55,8 +61,16 @@ def assess_overall(
         reasons.append("Some rules or evidence quotes failed verification.")
     if excluded_rule_ids:
         reasons.append(f"Rules excluded by the reviewer: {', '.join(excluded_rule_ids)}.")
+    if unreviewed_provisions:
+        reasons.append(
+            f"{len(unreviewed_provisions)} provision(s) of the source gave no rule and have not been "
+            "reviewed. See the Rules page."
+        )
     if failed:
-        reasons.append(f"{failed} rule(s) were not evaluated because of a technical failure.")
+        reasons.append(
+            f"{failed} rule(s) have no usable finding: it was missing, contradictory or not "
+            "supported by the copy."
+        )
 
     if covers == "no":
         outcome = "out_of_scope"
@@ -64,10 +78,40 @@ def assess_overall(
         outcome = "concerns_identified"
     elif failed:
         outcome = "incomplete"
-    elif covers == "unclear":
+    elif covers in ("unclear", "partly"):
         outcome = "scope_unclear"
     elif reasons or execution_issues:
         outcome = "needs_review"
     else:
         outcome = "no_concerns_identified"
     return OverallAssessment(outcome=outcome, reasons=reasons)
+
+
+# Fixed wording, so the advice is as predictable as the outcome. It suggests; the reviewer decides.
+NEXT_STEP: dict[OverallOutcome, str] = {
+    "out_of_scope": (
+        "Do not rely on this check. Find out which rules apply to this product, and have the copy "
+        "reviewed against those."
+    ),
+    "concerns_identified": (
+        "Hold this version of the copy. Review each concern below, change the copy or record why "
+        "it is acceptable, then run the check again."
+    ),
+    "incomplete": "Run the check again. Some rules have no usable finding, so this result is not complete.",
+    "scope_unclear": "Confirm what is advertised and which parts these FCA rules apply to, before using the findings.",
+    "needs_review": "Have a compliance reviewer settle the points listed above before the copy is used.",
+    "no_concerns_identified": "Continue to your normal compliance approval. This check does not replace it.",
+}
+
+
+def next_steps(report: Report) -> list[str]:
+    """What the reviewer could do next. The outcome shows one problem; a second may need action too."""
+    outcome = report.overall.outcome
+    steps = [NEXT_STEP[outcome]]
+    if outcome == "concerns_identified":
+        scope = report.scope_assessment
+        if scope is None or scope.source_covers_product in ("unclear", "partly"):
+            steps.append("Also confirm whether these FCA rules apply to everything the copy advertises.")
+        if report.failed_findings:
+            steps.append("Some rules have no usable finding, so there may be more concerns than shown.")
+    return steps

@@ -7,6 +7,7 @@ quotes are later matched against exactly what the user entered.
 from __future__ import annotations
 
 import re
+from pathlib import Path
 
 MAX_AD_CHARS = 10_000
 MAX_SOURCE_CHARS = 100_000
@@ -22,7 +23,15 @@ _HIDDEN = re.compile(
 
 
 class InputError(Exception):
-    """The user's input cannot be processed. Not an LLM failure and not a finding."""
+    """The user's input, or a file the app needs, cannot be processed. Not an LLM failure and not a finding."""
+
+
+def read_app_file(path: Path, label: str) -> str:
+    """Read a file that ships with the app, with a clear error if it is missing or damaged."""
+    try:
+        return path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        raise InputError(f"The {label} file ({path.name}) is missing or unreadable. Restore it from the repository.") from exc
 
 
 def validate_text(text: str, *, label: str, max_chars: int) -> None:

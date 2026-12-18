@@ -25,4 +25,8 @@ pages = [
     st.Page("views/results.py", title="3 · Results", icon="🔎"),
     st.Page("views/how_it_works.py", title="How it works", icon="🧭"),
 ]
-st.navigation(pages).run()
+page = st.navigation(pages)
+if st.session_state.get("current_page") != page.title:
+    st.session_state["current_page"] = page.title
+    st.session_state["table_ticks"] = {}  # see starting_ticks() in views/rules.py
+page.run()

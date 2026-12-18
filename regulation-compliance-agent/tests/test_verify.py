@@ -5,7 +5,14 @@ import re
 import pytest
 
 from regcheck.extract import load_source
-from regcheck.verify import check_citation, find_quote, parse_provisions, quote_in_text
+from regcheck.verify import (
+    check_citation,
+    evidence_issue,
+    find_quote,
+    parse_provisions,
+    quote_in_text,
+    uncovered_provisions,
+)
 
 SOURCE = load_source()
 FAIR = "must take reasonable steps to ensure that a communication"
@@ -99,3 +106,54 @@ def test_find_quote_returns_positions_in_the_original_text():
     assert [text[a:b] for a, b in find_quote('are "secure"', text)] == ["are  “secure”"]
     assert len(find_quote("SECURE", text)) == 2
     assert find_quote("cure", text) == [] and find_quote(" ", text) == []
+
+
+@pytest.mark.parametrize(
+    "quote, problem",
+    [
+        ("100% secure", None),
+        ("fees", None),  # one word can be the problem text of a concern
+        ("£2", None),
+        (".", "no meaningful words"),
+        ("to the", "no meaningful words"),
+        ("risk free", "not found"),
+        ("guaranteed", 'leaves out the "not"'),
+        ("not guaranteed", None),
+        ("hidden fees", 'leaves out the "no"'),
+    ],
+)
+def test_evidence_must_mean_something(quote, problem):
+    ad = "Send £2 to the EU. Rates are not guaranteed. No hidden fees. 100% secure."
+    found = evidence_issue(quote, ad)
+    assert found is None if problem is None else problem in found
+
+
+def test_quote_is_fine_if_the_same_words_also_appear_without_the_negation():
+    assert evidence_issue("guaranteed", "Guaranteed rates! Delivery is not guaranteed.") is None
+
+
+def test_one_word_is_too_little_where_a_phrase_is_required():
+    assert "single word" in evidence_issue("fees", "Low fees", min_words=2)
+    assert evidence_issue("Low fees", "Low fees", min_words=2) is None
+
+
+def _uncovered(*citations):
+    return [f"{p.provision_id}" + (f"({label})" if label else "") for p, label in uncovered_provisions(citations, SOURCE)]
+
+
+def test_every_provision_is_uncovered_without_rules():
+    found = _uncovered()
+    assert len(found) == 36  # 15 provisions without sub-paragraphs, and 21 sub-paragraphs in the other 8
+    assert "BCOBS 2.2.1" in found and "BCOBS 2.3.1A(4)" in found
+
+
+def test_a_rule_covers_only_the_sub_paragraph_it_cites():
+    found = _uncovered(("BCOBS 2.2.1R", FAIR), ("BCOBS 2.2.5G(1)", PARA_1))
+    assert "BCOBS 2.2.1" not in found and "BCOBS 2.2.5(1)" not in found
+    assert "BCOBS 2.2.5(2)" in found
+
+
+def test_a_citation_without_a_sub_paragraph_covers_only_what_it_quotes():
+    assert "BCOBS 2.2.5(1)" not in _uncovered(("BCOBS 2.2.5G", PARA_1))
+    # The shared opening words say nothing about which paragraph the rule tests.
+    assert {"BCOBS 2.2.5(1)", "BCOBS 2.2.5(2)"} <= set(_uncovered(("BCOBS 2.2.5G", STEM)))

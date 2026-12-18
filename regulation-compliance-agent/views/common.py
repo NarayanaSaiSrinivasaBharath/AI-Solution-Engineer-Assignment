@@ -8,10 +8,12 @@ import re
 import streamlit as st
 
 from regcheck.evaluate import DEFAULT_PROMPT as EVAL_PROMPT
+from regcheck.evaluate import overall_for
 from regcheck.extract import DEFAULT_PROMPT as EXTRACT_PROMPT
 from regcheck.extract import load_source, sha256_text
 from regcheck.llm import LLMClient, LLMError, get_client
 from regcheck.models import SCHEMA_VERSION, Report, RuleSet, make_cache_key
+from regcheck.validation import InputError
 from regcheck.verify import find_quote
 
 STATUS_LABEL = {
@@ -35,8 +37,8 @@ STATUS_SHORT = {
 OUTCOME_DISPLAY = {
     "out_of_scope": (st.error, "Out of scope: this source cannot assess the copy"),
     "concerns_identified": (st.error, "Potential concerns identified"),
-    "incomplete": (st.warning, "Incomplete: the check did not finish"),
-    "scope_unclear": (st.warning, "Inconclusive: it is unclear whether this source applies"),
+    "incomplete": (st.warning, "Incomplete: some rules have no usable finding"),
+    "scope_unclear": (st.warning, "Inconclusive: this source may not cover everything in the copy"),
     "needs_review": (st.warning, "Inconclusive: human review needed"),
     "no_concerns_identified": (st.success, "No concerns identified under this source (not a clearance)"),
 }
@@ -56,6 +58,9 @@ EXAMPLE_ADS = {
         "you confirm. SwiftPay Ltd is authorised by the FCA."
     ),
 }
+
+# The canned findings quote this ad. With any other text their quotes are, correctly, rejected.
+FIXTURE_AD = "Payments: absolute claims"
 
 
 def plain(text: str) -> str:
@@ -130,7 +135,12 @@ def sidebar_status(client: LLMClient) -> None:
 
 
 def source_text() -> str:
-    return load_source()
+    """The regulation text, or a clear error and a stopped page."""
+    try:
+        return load_source()
+    except InputError as exc:
+        st.error(str(exc))
+        st.stop()
 
 
 def current_rule_set(client: LLMClient) -> RuleSet | None:
@@ -153,7 +163,14 @@ def current_report(client: LLMClient) -> Report | None:
     if report is None or rule_set is None:
         return None
     current = (rule_set.selection_key, EVAL_PROMPT)
-    return report if (report.selection_key, report.prompt_version) == current else None
+    if (report.selection_key, report.prompt_version) != current:
+        return None
+    # Reviewing a provision without a rule changes the overall result but not the findings, so
+    # it is worked out again here rather than by paying for another check.
+    overall = overall_for(
+        rule_set, report.scope_assessment, report.findings, report.execution_issues, report.grounding_issues
+    )
+    return report.model_copy(update={"overall": overall})
 
 
 def report_is_stale(client: LLMClient) -> bool:

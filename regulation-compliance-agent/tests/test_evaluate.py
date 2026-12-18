@@ -23,13 +23,22 @@ def rule_set():
     return extract_rules(FakeLLM.from_dir(), load_source())  # R01..R03
 
 
-def _finding(rid, status="no_concern_identified", evidence=()):
+def _finding(rid, status="no_concern_identified", evidence=("Send money instantly",), **extra):
     return {
         "rule_id": rid,
         "status": status,
         "marketing_evidence": list(evidence),
         "reasoning": "because",
+        **extra,
     }
+
+
+def _reviewed(rule_set):
+    """The rule set after a person has ticked every provision without a rule."""
+    done = rule_set.model_copy(deep=True)
+    for gap in done.gaps:
+        gap.reviewed = True
+    return done
 
 
 def _run(rule_set, findings, scope=SCOPE):
@@ -199,11 +208,12 @@ def test_out_of_scope_ad_is_never_reassuring_end_to_end(rule_set):
 
 @pytest.mark.parametrize("evidence", [[], ["words that are not in the ad"]])
 def test_no_concern_without_verified_evidence_is_not_reassuring(rule_set, evidence):
-    quote = ["Send money instantly"]
-    good = [_finding(r, evidence=quote) for r in ("R01", "R02", "R03")]
+    rule_set = _reviewed(rule_set)
+    good = [_finding(r) for r in ("R01", "R02", "R03")]
     assert _run(rule_set, good).overall.outcome == "no_concerns_identified"
     report = _run(rule_set, [_finding("R01", evidence=evidence), *good[1:]])
-    assert report.overall.outcome == "needs_review"
+    assert report.overall.outcome == "incomplete"
+    assert _by_id(report)["R01"].status == "evaluation_failed"
     assert any("R01" in i and "no verified quote" in i for i in report.grounding_issues)
 
 
@@ -255,3 +265,96 @@ def test_failed_extra_request_keeps_the_findings_already_received(rule_set):
     assert _by_id(report)["R01"].status == "potential_concern"
     assert _by_id(report)["R02"].status == "evaluation_failed"
     assert any("Second request" in i for i in report.execution_issues)
+
+
+def _first(rule_set, **finding):
+    """Run a check where only R01 is unusual; the rest is clean and every provision is reviewed."""
+    return _run(_reviewed(rule_set), [_finding("R01", **finding), _finding("R02"), _finding("R03")])
+
+
+@pytest.mark.parametrize("quote", [".", "…", "!?", "the", "your", "Send"])
+def test_meaningless_quote_cannot_support_no_concern(rule_set, quote):
+    # Confirmed defect: "." counted as a verified quote and produced the reassuring result.
+    report = _first(rule_set, evidence=[quote])
+    assert _by_id(report)["R01"].status == "evaluation_failed"
+    assert report.overall.outcome == "incomplete"
+
+
+def test_no_concern_relying_partly_on_a_rejected_quote_is_incomplete(rule_set):
+    report = _first(rule_set, evidence=["Send money instantly", "words not in the ad"])
+    assert report.overall.outcome == "incomplete"
+
+
+def test_concern_resting_only_on_invented_quotes_is_incomplete_but_stays_visible(rule_set):
+    # Confirmed defect: a fabricated quote still set the headline to "concerns identified".
+    report = _first(rule_set, status="potential_concern", evidence=["we guarantee 12% a year"])
+    finding = _by_id(report)["R01"]
+    assert (finding.status, report.overall.outcome) == ("evaluation_failed", "incomplete")
+    assert "potential concern" in finding.reasoning and "because" in finding.reasoning
+
+
+def test_concern_with_one_good_and_one_bad_quote_still_counts(rule_set):
+    report = _first(rule_set, status="potential_concern", evidence=["100% secure", "invented words"])
+    assert report.overall.outcome == "concerns_identified"
+    assert any("not found" in i for i in report.grounding_issues)
+
+
+def test_concern_about_something_missing_needs_no_quote(rule_set):
+    # For example a missing firm name: there is nothing in the copy to quote.
+    report = _first(rule_set, status="potential_concern", evidence=[])
+    assert _by_id(report)["R01"].status == "potential_concern"
+    assert report.overall.outcome == "concerns_identified"
+    assert any("R01" in i and "no quote" in i for i in report.grounding_issues)
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        {"reasoning": "The copy clearly breaches this rule and is misleading."},
+        {"reasoning": "It names the firm. It does not meet the requirement."},
+        {"missing_information": "The actual fees."},
+    ],
+)
+def test_no_concern_that_contradicts_itself_is_incomplete(rule_set, extra):
+    # Confirmed defect: the status was trusted although the reasoning said the opposite.
+    report = _first(rule_set, **extra)
+    assert _by_id(report)["R01"].status == "evaluation_failed"
+    assert report.overall.outcome == "incomplete"
+    assert any("R01" in i for i in report.execution_issues)
+
+
+@pytest.mark.parametrize(
+    "reasoning",
+    [
+        "Nothing in the copy is misleading. This is not a clearance.",
+        "The copy does not breach the rule.",
+        "It would be misleading if a rate were shown, but none is.",
+    ],
+)
+def test_ordinary_no_concern_reasoning_is_not_called_a_contradiction(rule_set, reasoning):
+    report = _first(rule_set, reasoning=reasoning, missing_information="None.")
+    assert report.overall.outcome == "no_concerns_identified"
+
+
+def test_unreviewed_provision_prevents_a_reassuring_result(rule_set):
+    # Confirmed defect: rules could be missing from the extraction and the result was still green.
+    findings = [_finding(r) for r in ("R01", "R02", "R03")]
+    report = _run(rule_set, findings)
+    assert rule_set.unreviewed_gaps and report.overall.outcome == "needs_review"
+    assert any("gave no rule" in r for r in report.overall.reasons)
+
+
+def test_replies_that_disagree_on_scope_are_unclear(rule_set):
+    # Confirmed defect: the second reply's scope was dropped without a word.
+    class Disagrees(_Sequence):
+        def generate(self, **kw):
+            output = super().generate(**kw)
+            if len(self.prompts) == 2:
+                output.scope_assessment.source_covers_product = "no"
+            return output
+
+    client = Disagrees([_finding("R01")], [_finding("R02"), _finding("R03")])
+    report = evaluate_ad(client, _reviewed(rule_set), AD)
+    assert report.scope_assessment.source_covers_product == "unclear"
+    assert report.overall.outcome == "scope_unclear"
+    assert any("disagreed on scope" in i for i in report.execution_issues)

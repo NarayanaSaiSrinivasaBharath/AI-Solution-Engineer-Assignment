@@ -103,9 +103,32 @@ class FakeLLM:
 DEFAULT_ANTHROPIC_MODEL = "claude-sonnet-5-5"
 # Thinking is on by default for this model and counts towards max_tokens, so leave headroom.
 MAX_TOKENS = 16_000
-TIMEOUT_SECONDS = 120.0  # per attempt; the SDK default is 10 minutes
+TIMEOUT_SECONDS = 180.0  # per attempt; one live extraction took 76 s. The SDK default is 10 minutes
 MAX_RETRIES = 1
 PLACEHOLDER_KEY = "your-anthropic-api-key"  # the value shipped in .env.example
+
+
+def _call_error_message(sdk, exc: Exception) -> str:
+    """What went wrong and what to do about it. The provider's own text can be long JSON."""
+    if isinstance(exc, sdk.APITimeoutError):  # a subclass of APIConnectionError, so it goes first
+        return "The AI service took too long to reply. Try again in a minute."
+    if isinstance(exc, sdk.APIConnectionError):
+        return "Could not reach the AI service. Check your internet connection, then try again."
+    if isinstance(exc, sdk.AuthenticationError):
+        return "The API key was rejected. Check ANTHROPIC_API_KEY in .env, then restart the app."
+    if isinstance(exc, sdk.PermissionDeniedError):
+        return "This API key is not allowed to make this request. Check its access in the Anthropic Console."
+    if isinstance(exc, sdk.NotFoundError):
+        return "The AI model was not found. Check ANTHROPIC_MODEL in .env, then restart the app."
+    if isinstance(exc, sdk.RateLimitError):
+        return "The AI service's usage limit was reached. Wait a minute, then try again."
+    if "credit balance" in str(exc).lower():  # sent as a general 400 error, so only the text tells
+        return "The Anthropic account is out of credit. Add credit in the Anthropic Console, then try again."
+    status = getattr(exc, "status_code", None)
+    if status and status >= 500:
+        return f"The AI service is busy or has a problem (error {status}). Try again in a few minutes."
+    code = f"error {status}" if status else type(exc).__name__
+    return f"The AI service could not process the request ({code}). If it happens again, check the app's log."
 
 
 class AnthropicLLM:
@@ -168,10 +191,12 @@ class AnthropicLLM:
             )
         except self._anthropic.APIError as exc:
             logger.warning(
-                "llm_call schema=%s model=%s error=%s seconds=%.1f",
-                schema.__name__, self.model_name, type(exc).__name__, time.monotonic() - started,
+                "llm_call schema=%s model=%s error=%s status=%s request_id=%s seconds=%.1f",
+                schema.__name__, self.model_name, type(exc).__name__,
+                getattr(exc, "status_code", None), getattr(exc, "request_id", None),
+                time.monotonic() - started,
             )
-            raise LLMCallError(f"Anthropic call failed: {exc}") from exc
+            raise LLMCallError(_call_error_message(self._anthropic, exc)) from exc
 
         # Metadata only: never the prompt, the copy, the reply or the key.
         usage = getattr(response, "usage", None)
@@ -187,14 +212,19 @@ class AnthropicLLM:
 
         # Checked first: a truncated reply may also lack a tool call, and this is the real cause.
         if response.stop_reason == "max_tokens":
-            raise LLMOutputError("Output truncated (max_tokens reached)")
+            raise LLMOutputError("The AI's reply was too long and was cut off (truncated). Try again.")
+        if response.stop_reason == "refusal":
+            raise LLMOutputError("The AI service declined to process this text. Review the text before trying again.")
         block = next((b for b in response.content if b.type == "tool_use"), None)
         if block is None:
-            raise LLMOutputError("Model returned no tool call")
+            raise LLMOutputError("The AI replied without a structured result. Try again.")
         try:
             return schema.model_validate(block.input)
         except ValidationError as exc:
-            raise LLMOutputError(f"Output does not match {schema.__name__}: {exc}") from exc
+            # Field names and error types only: the values could contain the copy.
+            problems = [f"{'.'.join(map(str, e['loc']))}:{e['type']}" for e in exc.errors()[:5]]
+            logger.warning("llm_output schema=%s invalid=%s", schema.__name__, problems)
+            raise LLMOutputError("The AI's reply was not in the expected format. Try again.") from exc
 
 
 # Anthropic is the live provider; fake replays fixtures for offline tests/demos.

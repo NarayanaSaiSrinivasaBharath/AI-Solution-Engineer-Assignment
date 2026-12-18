@@ -1,8 +1,10 @@
 """Checks on the LLM seam, using the fixture-driven FakeLLM (no network)."""
 
+from pathlib import Path
+
 import pytest
 
-from regcheck.llm import FakeLLM, LLMConfigError, LLMOutputError, get_client
+from regcheck.llm import MAX_RETRIES, PLACEHOLDER_KEY, TIMEOUT_SECONDS, FakeLLM, LLMConfigError, LLMOutputError, get_client
 from regcheck.models import EvaluationOutput, ExtractionOutput
 
 
@@ -40,6 +42,16 @@ def test_missing_fixture_raises_output_error():
 def test_real_provider_without_key_raises_config_error():
     with pytest.raises(LLMConfigError, match="ANTHROPIC_API_KEY"):
         get_client(env={"LLM_PROVIDER": "anthropic"})
+
+
+def test_placeholder_key_from_env_example_is_a_config_error():
+    with pytest.raises(LLMConfigError, match="ANTHROPIC_API_KEY"):
+        get_client(env={"LLM_PROVIDER": "anthropic", "ANTHROPIC_API_KEY": PLACEHOLDER_KEY})
+
+
+def test_placeholder_matches_env_example():
+    example = Path(__file__).resolve().parent.parent / ".env.example"
+    assert f"ANTHROPIC_API_KEY={PLACEHOLDER_KEY}" in example.read_text(encoding="utf-8")
 
 
 def test_openai_is_not_implemented():
@@ -96,7 +108,34 @@ def test_anthropic_uses_structured_tool_and_validates():
     adapter, create = _adapter(_reply(GOOD))
     out = adapter.generate(system="s", user="u", schema=ExtractionOutput)
     assert out.rules[0].provision_id == "p"
-    assert create.kwargs["tool_choice"] == {"type": "auto"}
+    # Forced tool choice is rejected by this model, so "auto" it is; one call at most.
+    assert create.kwargs["tool_choice"] == {"type": "auto", "disable_parallel_tool_use": True}
+    tool = create.kwargs["tools"][0]
+    assert tool["strict"] is True
+    assert tool["input_schema"]["additionalProperties"] is False
+
+
+@pytest.mark.parametrize("schema", [ExtractionOutput, EvaluationOutput])
+def test_every_field_is_required_in_the_schema_sent(schema):
+    # Live defect: with strict mode, optional fields such as marketing_evidence were left out.
+    sent = AnthropicLLM(api_key="test-key-not-real")._strict_schema(schema)
+    parts = [p for p in (sent, *sent["$defs"].values()) if "properties" in p]
+    assert len(parts) >= 2
+    assert all(p["required"] == list(p["properties"]) for p in parts)
+
+
+def test_anthropic_client_has_a_bounded_wait():
+    client = AnthropicLLM(api_key="test-key-not-real")._client
+    assert (client.timeout, client.max_retries) == (TIMEOUT_SECONDS, MAX_RETRIES)
+
+
+def test_calls_are_logged_without_content_or_key(caplog):
+    adapter, _ = _adapter(_reply(GOOD))
+    with caplog.at_level("INFO", logger="regcheck"):
+        adapter.generate(system="SYS-TEXT", user="AD-TEXT", schema=ExtractionOutput)
+    assert "schema=ExtractionOutput" in caplog.text and "seconds=" in caplog.text
+    for secret in ("SYS-TEXT", "AD-TEXT", "test-key-not-real"):
+        assert secret not in caplog.text
 
 
 def test_anthropic_bad_shape_is_output_error():
@@ -111,10 +150,17 @@ def test_anthropic_truncation_is_output_error():
         adapter.generate(system="s", user="u", schema=ExtractionOutput)
 
 
-def test_anthropic_api_failure_is_call_error():
+def test_truncation_is_reported_even_without_a_tool_call():
+    adapter, _ = _adapter(SimpleNamespace(stop_reason="max_tokens", content=[]))
+    with pytest.raises(LLMOutputError, match="truncated"):
+        adapter.generate(system="s", user="u", schema=ExtractionOutput)
+
+
+def test_anthropic_api_failure_is_call_error(caplog):
     import anthropic
 
     err = anthropic.APIConnectionError(request=SimpleNamespace())
     adapter, _ = _adapter(error=err)
-    with pytest.raises(LLMCallError):
+    with caplog.at_level("INFO", logger="regcheck"), pytest.raises(LLMCallError):
         adapter.generate(system="s", user="u", schema=ExtractionOutput)
+    assert "error=APIConnectionError" in caplog.text

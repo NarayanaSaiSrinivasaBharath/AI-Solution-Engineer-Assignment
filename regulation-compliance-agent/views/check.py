@@ -4,6 +4,7 @@ import streamlit as st
 
 from regcheck.evaluate import evaluate_ad
 from regcheck.llm import LLMError
+from regcheck.validation import InputError
 from views.common import EXAMPLE_ADS, current_rule_set, get_llm, page_header, sidebar_status
 
 client = get_llm()
@@ -34,5 +35,5 @@ if st.button("Run check", type="primary", disabled=not active or not ad_text.str
             st.session_state["report"] = evaluate_ad(client, rule_set, ad_text)
             st.session_state["report_ad"] = ad_text
             st.switch_page("views/results.py")
-        except LLMError as exc:
+        except (LLMError, InputError) as exc:
             st.error(f"Check failed: {exc}")

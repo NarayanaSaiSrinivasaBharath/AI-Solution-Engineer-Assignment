@@ -8,21 +8,23 @@ Providers:
 * ``fake``  - replays labelled JSON fixtures from ``fixtures/``. No network,
               no key. Used for tests and for running the UI without a key.
               Its output is NOT model output and the UI says so.
-* real provider - added in checkpoint 1, once we know which API key is
-              available. Only a provider that has actually been tested will
-              be listed as supported.
+* ``anthropic`` - the live provider. Needs ANTHROPIC_API_KEY.
 """
 
 from __future__ import annotations
 
 import json
+import logging
 import os
+import time
 from pathlib import Path
 from typing import Mapping, Protocol, TypeVar
 
 from pydantic import BaseModel, ValidationError
 
 T = TypeVar("T", bound=BaseModel)
+
+logger = logging.getLogger(__name__)
 
 DEFAULT_FIXTURES_DIR = Path(__file__).resolve().parent.parent / "fixtures"
 
@@ -99,14 +101,20 @@ class FakeLLM:
 
 
 DEFAULT_ANTHROPIC_MODEL = "claude-sonnet-5-5"
+# Thinking is on by default for this model and counts towards max_tokens, so leave headroom.
+MAX_TOKENS = 16_000
+TIMEOUT_SECONDS = 120.0  # per attempt; the SDK default is 10 minutes
+MAX_RETRIES = 1
+PLACEHOLDER_KEY = "your-anthropic-api-key"  # the value shipped in .env.example
 
 
 class AnthropicLLM:
-    """Real provider. Structured output via tool use.
+    """Real provider. Structured output via strict tool use.
 
-    The Pydantic schema becomes the tool's ``input_schema`` and the model is
-    instructed to call that tool, so the answer arrives as JSON arguments rather
-    than free text.
+    The Pydantic schema becomes the tool's ``input_schema``, so the answer arrives as JSON
+    arguments rather than free text. ``strict`` makes the API enforce that schema.
+    ``tool_choice`` stays ``auto`` because Claude Sonnet 5.5 rejects forced tool use, so the
+    prompts tell the model to call the tool, and a reply without a call is an error here.
     We still validate with Pydantic: the API constrains the model, it does not replace
     our own check (decision 5).
 
@@ -114,18 +122,34 @@ class AnthropicLLM:
     Fixture mode remains independently selectable for offline tests and demos.
     """
 
-    def __init__(self, api_key: str, model: str = DEFAULT_ANTHROPIC_MODEL, max_tokens: int = 4096):
+    def __init__(self, api_key: str, model: str = DEFAULT_ANTHROPIC_MODEL, max_tokens: int = MAX_TOKENS):
         try:
             import anthropic  # lazy: the fake provider must work without the SDK installed
         except ImportError as exc:
             raise LLMConfigError("Install the SDK: pip install anthropic") from exc
         self._anthropic = anthropic
-        self._client = anthropic.Anthropic(api_key=api_key)
+        self._client = anthropic.Anthropic(
+            api_key=api_key, timeout=TIMEOUT_SECONDS, max_retries=MAX_RETRIES
+        )
         self.model_name = model
         self._max_tokens = max_tokens
 
+    def _strict_schema(self, schema: type[BaseModel]) -> dict:
+        """The schema in the form strict mode accepts, with every field required.
+
+        ``transform_schema`` moves limits the API cannot enforce (e.g. minLength) into the
+        descriptions; Pydantic still enforces them. Fields with a default would be optional, and
+        in live runs the model then left ``marketing_evidence`` out of every finding.
+        """
+        result = self._anthropic.transform_schema(schema)
+        for part in (result, *result.get("$defs", {}).values()):
+            if "properties" in part:
+                part["required"] = list(part["properties"])
+        return result
+
     def generate(self, *, system: str, user: str, schema: type[T]) -> T:
         tool_name = f"return_{schema.__name__}"
+        started = time.monotonic()
         try:
             response = self._client.messages.create(
                 model=self.model_name,
@@ -136,19 +160,37 @@ class AnthropicLLM:
                     {
                         "name": tool_name,
                         "description": f"Return the {schema.__name__} result.",
-                        "input_schema": schema.model_json_schema(),
+                        "strict": True,
+                        "input_schema": self._strict_schema(schema),
                     }
                 ],
-                tool_choice={"type": "auto"},
+                tool_choice={"type": "auto", "disable_parallel_tool_use": True},
             )
         except self._anthropic.APIError as exc:
+            logger.warning(
+                "llm_call schema=%s model=%s error=%s seconds=%.1f",
+                schema.__name__, self.model_name, type(exc).__name__, time.monotonic() - started,
+            )
             raise LLMCallError(f"Anthropic call failed: {exc}") from exc
 
+        # Metadata only: never the prompt, the copy, the reply or the key.
+        usage = getattr(response, "usage", None)
+        logger.info(
+            "llm_call schema=%s model=%s stop=%s input_tokens=%s output_tokens=%s seconds=%.1f",
+            schema.__name__,
+            self.model_name,
+            response.stop_reason,
+            getattr(usage, "input_tokens", None),
+            getattr(usage, "output_tokens", None),
+            time.monotonic() - started,
+        )
+
+        # Checked first: a truncated reply may also lack a tool call, and this is the real cause.
+        if response.stop_reason == "max_tokens":
+            raise LLMOutputError("Output truncated (max_tokens reached)")
         block = next((b for b in response.content if b.type == "tool_use"), None)
         if block is None:
             raise LLMOutputError("Model returned no tool call")
-        if response.stop_reason == "max_tokens":
-            raise LLMOutputError("Output truncated (max_tokens reached)")
         try:
             return schema.model_validate(block.input)
         except ValidationError as exc:
@@ -168,7 +210,7 @@ def get_client(env: Mapping[str, str] | None = None) -> LLMClient:
         return FakeLLM.from_dir()
 
     if provider == "anthropic":
-        if not env.get("ANTHROPIC_API_KEY"):
+        if env.get("ANTHROPIC_API_KEY", "").strip() in ("", PLACEHOLDER_KEY):
             raise LLMConfigError("LLM_PROVIDER=anthropic but ANTHROPIC_API_KEY is not set")
         model = env.get("ANTHROPIC_MODEL") or DEFAULT_ANTHROPIC_MODEL
         return AnthropicLLM(api_key=env["ANTHROPIC_API_KEY"], model=model)

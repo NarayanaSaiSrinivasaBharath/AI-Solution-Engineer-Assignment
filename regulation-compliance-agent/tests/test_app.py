@@ -27,7 +27,7 @@ def test_full_flow_in_fixture_mode(monkeypatch):
 
     at.button[0].click().run()  # Extract rules
     assert not at.exception
-    assert "NOT found verbatim" in _texts(at.warning)  # fixture rule R03
+    assert "failed source verification" not in _texts(at.warning)
 
     at.switch_page("views/check.py").run()
     assert not at.exception
@@ -40,6 +40,74 @@ def test_full_flow_in_fixture_mode(monkeypatch):
     assert any("Potential concern" in e.label for e in at.expander)
 
 
+def _checked_app(monkeypatch):
+    at = _app(monkeypatch)
+    at.button[0].click().run()
+    at.switch_page("views/check.py").run()
+    next(b for b in at.button if b.label == "Run check").click().run()
+    return at
+
+
+def _set_included(at, index, value):
+    # AppTest cannot click a data_editor cell, so change the state that the editor writes to.
+    rule_set = at.session_state["rule_set"].model_copy(deep=True)
+    rule_set.rules[index].included = value
+    at.session_state["rule_set"] = rule_set
+
+
+def test_rule_that_fails_verification_is_flagged(monkeypatch):
+    at = _app(monkeypatch)
+    at.button[0].click().run()
+    rule_set = at.session_state["rule_set"].model_copy(deep=True)
+    rule_set.rules[0].verification_issues = ["Source quote not found"]
+    at.session_state["rule_set"] = rule_set
+    at.run()
+    assert "failed source verification" in _texts(at.warning)
+
+
+def test_custom_copy_survives_a_visit_to_results(monkeypatch):
+    at = _app(monkeypatch)
+    at.button[0].click().run()
+    at.switch_page("views/check.py").run()
+    at.text_area[0].set_value("My own advert").run()
+    next(b for b in at.button if b.label == "Run check").click().run()
+    at.switch_page("views/results.py").run()
+    at.switch_page("views/check.py").run()
+    assert at.text_area[0].value == "My own advert"
+
+
+def test_results_are_withheld_when_selected_rules_change(monkeypatch):
+    at = _checked_app(monkeypatch)
+    _set_included(at, 0, False)
+    at.switch_page("views/results.py").run()
+    assert not at.exception
+    assert "out of date" in _texts(at.warning)
+    assert not at.metric and not at.expander  # no old findings on screen
+    assert "**Last check:** out of date" in _texts(at.sidebar.markdown)
+
+    _set_included(at, 0, True)  # same selection as the check: the results are valid again
+    at.run()
+    assert at.metric and "out of date" not in _texts(at.warning)
+
+
+def test_out_of_scope_result_is_shown_as_an_error_not_a_success(monkeypatch):
+    at = _checked_app(monkeypatch)
+    report = at.session_state["report"].model_copy(deep=True)
+    report.overall.outcome = "out_of_scope"
+    at.session_state["report"] = report
+    at.switch_page("views/results.py").run()
+    assert "Out of scope" in _texts(at.error)
+    assert not at.success
+
+
+def test_empty_copy_cannot_be_checked(monkeypatch):
+    at = _app(monkeypatch)
+    at.button[0].click().run()
+    at.switch_page("views/check.py").run()
+    at.text_area[0].set_value("   ").run()
+    assert next(b for b in at.button if b.label == "Run check").disabled
+
+
 def test_results_without_check_prompts_user(monkeypatch):
     at = _app(monkeypatch)
     at.switch_page("views/results.py").run()
@@ -50,7 +118,7 @@ def test_how_it_works_shows_prompts(monkeypatch):
     at = _app(monkeypatch)
     at.switch_page("views/how_it_works.py").run()
     assert not at.exception
-    assert any("extraction_v1" in e.label for e in at.expander)
+    assert any("extraction_v2" in e.label for e in at.expander)
 
 
 def test_missing_key_shows_config_error(monkeypatch):

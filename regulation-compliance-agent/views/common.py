@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import html
+import re
+
 import streamlit as st
 
 from regcheck.evaluate import DEFAULT_PROMPT as EVAL_PROMPT
@@ -9,6 +12,7 @@ from regcheck.extract import DEFAULT_PROMPT as EXTRACT_PROMPT
 from regcheck.extract import load_source, sha256_text
 from regcheck.llm import LLMClient, LLMError, get_client
 from regcheck.models import SCHEMA_VERSION, Report, RuleSet, make_cache_key
+from regcheck.verify import find_quote
 
 STATUS_LABEL = {
     "potential_concern": "🔴 Potential concern",
@@ -16,6 +20,16 @@ STATUS_LABEL = {
     "insufficient_evidence": "🟡 Insufficient evidence",
     "not_applicable": "⚪ Not applicable",
     "evaluation_failed": "⚠️ Evaluation failed",
+}
+
+# How each overall outcome is shown: (Streamlit box, headline). Only one is green.
+OUTCOME_DISPLAY = {
+    "out_of_scope": (st.error, "Out of scope: this source cannot assess the copy"),
+    "concerns_identified": (st.error, "Potential concerns identified"),
+    "incomplete": (st.warning, "Incomplete: the check did not finish"),
+    "scope_unclear": (st.warning, "Inconclusive: it is unclear whether this source applies"),
+    "needs_review": (st.warning, "Inconclusive: human review needed"),
+    "no_concerns_identified": (st.success, "No concerns identified under this source (not a clearance)"),
 }
 
 EXAMPLE_ADS = {
@@ -33,6 +47,30 @@ EXAMPLE_ADS = {
         "you confirm. SwiftPay Ltd is authorised by the FCA."
     ),
 }
+
+
+def plain(text: str) -> str:
+    """Escape text from the ad or the model so Streamlit shows it literally.
+
+    Unescaped, an ad could load a remote image or add links and formatting to the results page.
+    """
+    return re.sub(r"([!-/:-@\[-`{-~])", r"\\\1", " ".join(text.split()))
+
+
+def highlight(text: str, quotes: list[str]) -> str:
+    """HTML for the ad with the quotes marked. Everything from the ad is escaped."""
+    merged: list[list[int]] = []
+    for start, end in sorted(span for quote in quotes for span in find_quote(quote, text)):
+        if merged and start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+    parts, position = [], 0
+    for start, end in merged:
+        parts += [html.escape(text[position:start]), f"<mark>{html.escape(text[start:end])}</mark>"]
+        position = end
+    parts.append(html.escape(text[position:]))
+    return "".join(parts)
 
 
 @st.cache_resource
@@ -68,8 +106,9 @@ def sidebar_status(client: LLMClient) -> None:
     st.sidebar.markdown(f"**Prompts:** `{EXTRACT_PROMPT}`, `{EVAL_PROMPT}`")
     rule_set = current_rule_set(client)
     st.sidebar.markdown(f"**Rules:** {len(rule_set.included_rules)} active" if rule_set else "**Rules:** not extracted")
-    report = st.session_state.get("report")
-    st.sidebar.markdown("**Last check:** " + ("available" if report else "none"))
+    stale = report_is_stale(client)  # may clear a report whose rule set is gone
+    state = "available" if current_report(client) else "out of date" if stale else "none"
+    st.sidebar.markdown(f"**Last check:** {state}")
     st.sidebar.caption("Synthetic copy and public FCA text only. Not legal advice.")
 
 
@@ -90,5 +129,15 @@ def current_rule_set(client: LLMClient) -> RuleSet | None:
     return rule_set
 
 
-def current_report() -> Report | None:
-    return st.session_state.get("report")
+def current_report(client: LLMClient) -> Report | None:
+    """The last report, but only if it was made with the rules and prompt now in use."""
+    report: Report | None = st.session_state.get("report")
+    rule_set = current_rule_set(client)
+    if report is None or rule_set is None:
+        return None
+    current = (rule_set.selection_key, EVAL_PROMPT)
+    return report if (report.selection_key, report.prompt_version) == current else None
+
+
+def report_is_stale(client: LLMClient) -> bool:
+    return st.session_state.get("report") is not None and current_report(client) is None

@@ -3,10 +3,20 @@
 Navigation shell only. Pages live in ``views/``; all logic lives in ``regcheck``.
 """
 
+import logging
+
 import streamlit as st
 from dotenv import load_dotenv
 
 load_dotenv()
+logging.basicConfig(format="%(asctime)s %(levelname)s %(name)s %(message)s")
+logging.getLogger("regcheck").setLevel(logging.INFO)
+
+# Streamlit drops a widget's value when its page is not shown. Re-assigning it on every page
+# keeps the user's copy while they read the results.
+if "ad_text" in st.session_state:
+    st.session_state["ad_text"] = st.session_state["ad_text"]
+
 st.set_page_config(page_title="Regulation Compliance Agent (POC)", layout="wide", initial_sidebar_state="expanded")
 
 pages = [

@@ -1,6 +1,6 @@
 """Stage A: turn a regulatory source into a verified RuleSet.
 
-source text -> LLM (ExtractionOutput) -> code assigns IDs -> code verifies quotes -> RuleSet
+source text -> LLM (ExtractionOutput) -> code assigns IDs -> code verifies citations -> RuleSet
 """
 
 from __future__ import annotations
@@ -9,12 +9,23 @@ import hashlib
 from pathlib import Path
 
 from regcheck.llm import LLMClient
-from regcheck.models import ExtractionOutput, Rule, RuleSet
+from regcheck.models import ExtractedRule, ExtractionOutput, Rule, RuleSet
 from regcheck.prompts import Prompt, load_prompt
-from regcheck.verify import quote_in_text
+from regcheck.validation import MAX_SOURCE_CHARS, validate_text
+from regcheck.verify import check_citation
 
-DEFAULT_SOURCE = Path(__file__).resolve().parent.parent / "data" / "bcobs_2_2.txt"
-DEFAULT_PROMPT = "extraction_v1"
+DEFAULT_SOURCE = Path(__file__).resolve().parent.parent / "data" / "bcobs_2.txt"
+DEFAULT_PROMPT = "extraction_v2"
+
+# Told to the evaluation model so it can judge scope. Without it, the model sees only rules.
+# Hand-written summary of BCOBS 1.1.1R, 1.1.1AR and 2.1.3R; update it with the source.
+SOURCE_SCOPE = (
+    "FCA Handbook, BCOBS 2.2 (The fair, clear and not misleading rule) and BCOBS 2.3 (Other "
+    "general requirements for communications and financial promotions). BCOBS is the Banking: "
+    "Conduct of Business sourcebook. It covers communications about retail banking (deposit "
+    "accounts), payment services and electronic money. It does not cover investments, "
+    "insurance, lending other than overdrafts, or cryptoassets."
+)
 
 SYSTEM = "You are a careful regulatory compliance analyst. Follow the output schema exactly."
 
@@ -27,19 +38,33 @@ def load_source(path: Path = DEFAULT_SOURCE) -> str:
     return path.read_text(encoding="utf-8")
 
 
+def _verified_rule(extracted: ExtractedRule, rule_id: str, source_text: str) -> Rule:
+    """Attach the code-assigned ID and check the model's citation against the source."""
+    check = check_citation(
+        extracted.source_quote, extracted.provision_id, extracted.provision_type, source_text
+    )
+    fields = extracted.model_dump()
+    # The source's printed R/G label wins over the model's; the mismatch stays in the issues.
+    fields["provision_type"] = check.source_type or extracted.provision_type
+    return Rule(
+        **fields,
+        rule_id=rule_id,
+        quote_verified=check.quote_verified,
+        provision_verified=check.provision_verified,
+        verification_issues=check.issues,
+    )
+
+
 def extract_rules(
     client: LLMClient, source_text: str, prompt: Prompt | None = None
 ) -> RuleSet:
+    validate_text(source_text, label="regulatory source", max_chars=MAX_SOURCE_CHARS)
     prompt = prompt or load_prompt(DEFAULT_PROMPT)
     output = client.generate(
         system=SYSTEM, user=prompt.render(source_text=source_text), schema=ExtractionOutput
     )
     rules = [
-        Rule(
-            **extracted.model_dump(),
-            rule_id=f"R{i:02d}",  # code-assigned, deterministic (decision 6)
-            quote_verified=quote_in_text(extracted.source_quote, source_text),
-        )
+        _verified_rule(extracted, f"R{i:02d}", source_text)  # ID set by code (decision 6)
         for i, extracted in enumerate(output.rules, start=1)
     ]
     return RuleSet(

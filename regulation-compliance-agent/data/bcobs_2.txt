@@ -1,0 +1,92 @@
+BCOBS 2.2 The fair, clear and not misleading rule
+
+BCOBS 2.2.1 R
+A firm or other provider must take reasonable steps to ensure that a communication, financial promotion or payment service or electronic money promotion is fair, clear and not misleading.
+
+BCOBS 2.2.2 G
+The fair, clear and not misleading rule applies in a way that is appropriate and proportionate taking into account the means of communication and the information that it is intended to convey. So a communication addressed to a banking customer, a payment service customer or an electronic money customer who is not a consumer may not need to include the same information, or be presented in the same way, as a communication addressed to a consumer.
+
+BCOBS 2.2.3 G
+The rules in SYSC 3 (Systems and Controls) and SYSC 4 (General organisational requirements) require a firm to put in place systems and controls or policies and procedures in order to comply with the rules in COBS 4.6 (Past, simulated past and future performance), COBS 4.7.1 R (Direct offer financial promotions), COBS 4.10 (Approving and confirming compliance of financial promotions) and this chapter of BCOBS.
+
+BCOBS 2.2.4 G
+Part 7 (Offences relating to Financial Services) of the Financial Services Act 2012 create criminal offences relating to certain misleading statements and practices.
+
+BCOBS 2.2.5 G
+A communication, financial promotion or payment service or electronic money promotion should not describe a feature of a product or service as "guaranteed", "protected" or "secure", or use a similar term unless:
+(1) that term is capable of being a fair, clear and not misleading description of it; and
+(2) the firm or other provider communicates all of the information necessary, and presents that information with sufficient clarity and prominence, to make the use of that term fair, clear and not misleading.
+
+BCOBS 2.2.5A G
+A communication, or payment service or electronic money promotion relating to a currency transfer service is likely to be misleading if it presents an exchange rate in a way that is likely to give the impression that the rate is available to a person or a class of persons if that rate is unlikely to be obtained by that person or class of persons with respect to a typical transaction.
+
+BCOBS 2.2.5B G
+The inclusion of wording in a communication or payment service or electronic money promotion to the effect that an exchange rate shown is not available to particular customers will not necessarily prevent the presentation of the exchange rate being misleading.
+
+BCOBS 2.2.6 G
+A communication or a financial promotion that refers to sums available by way of an authorised non-business overdraft agreement should make clear that such sums constitute borrowing or credit.
+
+BCOBS 2.2.7 G
+A firm is reminded of its obligations under ESG 4.3.1R in relation to a communication, or when it communicates or approves a financial promotion, that references the sustainability characteristics of a product or service.
+
+BCOBS 2.3 Other general requirements for communications and financial promotions
+
+BCOBS 2.3.1 R
+A firm must ensure that each communication made to a banking customer and each financial promotion communicated or approved by the firm:
+(1) includes the name of the firm;
+(2) is accurate and, in particular, does not emphasise any potential benefits of a retail banking service without also giving a fair and prominent indication of any relevant risks;
+(3) is sufficient for, and presented in a way that is likely to be understood by, the average member of the group to whom it is directed, or by whom it is likely to be received; and
+(4) does not disguise, diminish or obscure important information, statements or warnings.
+
+BCOBS 2.3.1A R
+A provider must ensure that each communication made to a payment service customer or an electronic money customer and each payment service or electronic money promotion communicated by it:
+(1) includes the name of the provider;
+(2) is accurate and, in particular, does not emphasise any potential benefits of a payment service or electronic money product without also giving a fair and prominent indication of any relevant risks;
+(3) is sufficient for, and presented in a way that is likely to be understood by, the average member of the group to whom it is directed, or by whom it is likely to be received; and
+(4) does not disguise, diminish or obscure important information, statements or warnings.
+
+BCOBS 2.3.2 G
+The name of the firm or other provider may be a trading name or shortened version of the legal name of the firm, provided the banking customer, payment service customer or electronic money customer can identify the firm or provider communicating the information.
+
+BCOBS 2.3.3 G
+In deciding whether, and how, to communicate information to a particular target audience, a firm or other provider should take into account the nature of the retail banking service, the payment service or electronic money product, the banking customer's, payment service customer’s or electronic money customer’s likely or actual commitment, the likely information needs of a reasonable recipient, and the role of the communication, financial promotion or payment service or electronic money promotion in the sales process.
+
+BCOBS 2.3.4 G
+If a communication or a financial promotion or payment service or electronic money promotion names the FCA, PRA or both as the regulator of a firm or other provider, and refers to matters not regulated by the FCA, PRA or both, the firm or other provider should ensure that the communication, financial promotion or payment service or electronic money promotion makes clear that those matters are not regulated by the FCA, PRA or both.
+
+BCOBS 2.3.5 G
+When communicating information, a firm or other provider should consider whether omission of any relevant fact will result in information given to the banking customer, payment service customer or electronic money customer being insufficient, unclear, unfair or misleading.
+
+BCOBS 2.3.6 G
+The Depositor Protection Part of the PRA Rulebook may apply in relation to communications with a banking customer.
+
+BCOBS 2.3.7 R
+If a communication or a financial promotion compares a retail banking service with one or more other retail banking service (whether or not provided by the firm), the firm must ensure that the comparison is meaningful and presented in a fair and balanced way.
+
+BCOBS 2.3.7A G
+If a communication or a payment service or electronic money promotion compares a payment service or service in relation to electronic money with one or more other retail banking service, payment service or service in relation to electronic money (whether or not provided by the provider), the provider must ensure that the comparison is meaningful and presented in a fair and balanced way.
+
+BCOBS 2.3.7B R
+If a communication or payment service or electronic money promotion compares the cost of a currency transfer service with the cost of a service provided by any other provider or providers (whether identified or not):
+(1) the comparison must be meaningful and presented in a fair and balanced way; and
+(2) the firm or other provider must be able to substantiate the claims made.
+
+BCOBS 2.3.7C G
+For the purpose of BCOBS 2.3.7BR the cost of a currency transfer service includes:
+(1) any charges payable in relation to the currency conversion;
+(2) any charges payable in relation to a connected payment service or electronic money issuance; and
+(3) the margin between the exchange rate that would be offered to a majority of persons of the class at whom the promotion is directed and a currently applicable interbank exchange rate, calculated using an independently published interbank spot rate.
+
+BCOBS 2.3.8 R
+If a communication or a financial promotion in relation to a retail banking service refers to a particular tax treatment or rate of interest payable, a firm must ensure that a prominent statement that the tax treatment or the rate of interest payable:
+(1) depends on the individual circumstances of each banking customer; and
+(2) may be subject to change in the future;
+is either included in that communication or financial promotion, or provided to the banking customer on paper or in another durable medium in good time before the banking customer is bound by the contract for that retail banking service.
+
+BCOBS 2.3.10 R
+(1) This rule applies to the communication of the balance of a payment account within the meaning of the Payment Accounts Regulations, other than a current account mortgage.
+(2) The communication must not include a figure described as “available funds”, “balance”, “available balance” or any similar expression that includes both sums standing to the credit of the account and sums available under an authorised non-business overdraft agreement associated with the account.
+
+BCOBS 2.3.11 G
+(1) BCOBS 2.3.10R does not prohibit a firm from disclosing sums available for drawdown under an authorised non-business overdraft agreement alongside a “balance”, “available funds” or “available balance” figure.
+(2) Where an account is overdrawn, BCOBS 2.3.10R does not prohibit a firm from describing as a “balance” a negative figure that represents the amount by which the account is overdrawn.

@@ -3,88 +3,137 @@
 ad text + included rules -> LLM (EvaluationOutput) -> code checks -> Report
 
 The code checks are the point of this module (decisions 4, 10, 16):
-* coverage: every included rule gets exactly one finding. A missing one becomes
-  ``evaluation_failed`` (never a pass); unknown or duplicate IDs are dropped and reported.
+* coverage: every included rule gets exactly one finding. Missing ones are requested once more.
+  One still missing, or two that contradict each other, becomes ``evaluation_failed``.
 * evidence: every quoted passage is looked up in the ad. Unverified quotes stay visible.
+* overall: ``regcheck.assess`` combines scope, findings and checks into one outcome.
+
+Problems running the check (``execution_issues``) are kept apart from problems matching a
+quote to its text (``grounding_issues``), and both are separate from the findings.
 """
 
 from __future__ import annotations
 
 import json
-from collections import Counter
+import logging
 
-from regcheck.extract import sha256_text
-from regcheck.llm import LLMClient
-from regcheck.models import EvaluationOutput, EvidenceCheck, Finding, Report, RuleSet
+from regcheck.assess import assess_overall
+from regcheck.extract import SOURCE_SCOPE, sha256_text
+from regcheck.llm import LLMClient, LLMError
+from regcheck.models import (
+    EvaluationOutput,
+    EvidenceCheck,
+    Finding,
+    LLMFinding,
+    Report,
+    Rule,
+    RuleSet,
+)
 from regcheck.prompts import Prompt, load_prompt
+from regcheck.validation import MAX_AD_CHARS, InputError, validate_text
 from regcheck.verify import quote_in_text
 
-DEFAULT_PROMPT = "evaluation_v1"
+DEFAULT_PROMPT = "evaluation_v2"
+
+logger = logging.getLogger(__name__)
 
 SYSTEM = "You are a careful compliance reviewer. Follow the output schema exactly."
 
 
-def _rules_for_prompt(rule_set: RuleSet) -> str:
+def _rules_for_prompt(rules: list[Rule]) -> str:
     """Only what the model needs to judge a rule. No source quote, no verification flags."""
     return json.dumps(
         [
             {
                 "rule_id": r.rule_id,
                 "provision": r.provision_id,
+                "provision_type": r.provision_type,
                 "requirement": r.requirement,
                 "test_question": r.test_question,
                 "applies_when": r.applies_when,
                 "evidence_needed": r.evidence_needed,
             }
-            for r in rule_set.included_rules
+            for r in rules
         ],
         indent=2,
     )
 
 
+def _ask(client: LLMClient, prompt: Prompt, rules: list[Rule], ad_text: str) -> EvaluationOutput:
+    user = prompt.render(
+        source_scope=SOURCE_SCOPE, rules_json=_rules_for_prompt(rules), ad_text=ad_text
+    )
+    return client.generate(system=SYSTEM, user=user, schema=EvaluationOutput)
+
+
 def evaluate_ad(
     client: LLMClient, rule_set: RuleSet, ad_text: str, prompt: Prompt | None = None
 ) -> Report:
-    prompt = prompt or load_prompt(DEFAULT_PROMPT)
+    validate_text(ad_text, label="marketing copy", max_chars=MAX_AD_CHARS)
     expected = [r.rule_id for r in rule_set.included_rules]
-    # ad_text last, so braces or placeholders inside the ad are never re-substituted.
-    user = prompt.render(rules_json=_rules_for_prompt(rule_set), ad_text=ad_text)
-    output: EvaluationOutput = client.generate(system=SYSTEM, user=user, schema=EvaluationOutput)
+    if not expected:
+        raise InputError("No rules are selected. Tick at least one rule before running a check.")
 
-    issues: list[str] = []
-    counts = Counter(f.rule_id for f in output.findings)
+    prompt = prompt or load_prompt(DEFAULT_PROMPT)
+    output = _ask(client, prompt, rule_set.included_rules, ad_text)
 
-    unknown = sorted(set(counts) - set(expected))
+    returned: dict[str, list[LLMFinding]] = {}
+    for raw in output.findings:
+        returned.setdefault(raw.rule_id, []).append(raw)
+
+    execution_issues: list[str] = []
+    grounding_issues: list[str] = []
+
+    # In live runs the model sometimes ended its list early. Ask once more, for those rules only.
+    missing = [r for r in rule_set.included_rules if r.rule_id not in returned]
+    if missing:
+        logger.warning("findings missing for %d of %d rules; asking again", len(missing), len(expected))
+        missing_ids = {r.rule_id for r in missing}
+        try:
+            for raw in _ask(client, prompt, missing, ad_text).findings:
+                if raw.rule_id in missing_ids:
+                    returned.setdefault(raw.rule_id, []).append(raw)
+        except LLMError as exc:
+            execution_issues.append(f"Second request for the missing findings failed: {exc}")
+
+    unknown = sorted(set(returned) - set(expected))
     if unknown:
-        issues.append(f"Model returned findings for unknown rule IDs (ignored): {unknown}")
-    dupes = sorted(i for i in expected if counts[i] > 1)
-    if dupes:
-        issues.append(f"Model returned several findings for: {dupes} (first one kept)")
-
-    by_id = {}
-    for f in output.findings:
-        if f.rule_id in expected and f.rule_id not in by_id:
-            by_id[f.rule_id] = f
+        execution_issues.append(f"Findings for unknown rule IDs were ignored: {unknown}")
 
     findings: list[Finding] = []
     for rule_id in expected:
-        raw = by_id.get(rule_id)
-        if raw is None:
-            issues.append(f"No finding returned for {rule_id}")
+        raws = returned.get(rule_id, [])
+        statuses = sorted({raw.status for raw in raws})
+        if len(statuses) != 1:
+            problem = (
+                f"returned conflicting findings ({', '.join(statuses)})"
+                if raws
+                else "returned no finding"
+            )
+            execution_issues.append(f"{rule_id}: the model {problem}")
             findings.append(
                 Finding(
                     rule_id=rule_id,
                     status="evaluation_failed",
-                    reasoning="The model returned no finding for this rule. Re-run the check.",
+                    reasoning=f"The model {problem} for this rule. Re-run the check.",
                 )
             )
             continue
+        if len(raws) > 1:
+            execution_issues.append(f"{rule_id}: duplicate findings returned (first one kept)")
+
+        raw = raws[0]
         evidence = [
             EvidenceCheck(quote=q, verified=quote_in_text(q, ad_text))
             for q in raw.marketing_evidence
         ]
-        if raw.status == "potential_concern" and not any(e.verified for e in evidence):
-            issues.append(f"{rule_id}: potential concern has no verified quote from the copy")
+        if any(not e.verified for e in evidence):
+            grounding_issues.append(f"{rule_id}: an evidence quote was not found in the copy")
+        # Either judgement must point at the copy. Without a quote, "no concern" is only a claim.
+        judged = raw.status in ("potential_concern", "no_concern_identified")
+        if judged and not any(e.verified for e in evidence):
+            label = raw.status.replace("_", " ")
+            grounding_issues.append(f"{rule_id}: {label} has no verified quote from the copy")
         findings.append(
             Finding(
                 rule_id=rule_id,
@@ -95,15 +144,28 @@ def evaluate_ad(
             )
         )
 
-    unverified = [r.rule_id for r in rule_set.included_rules if not r.quote_verified]
-    if unverified:
-        issues.append(f"Rules with unverified source quotes were still evaluated: {unverified}")
+    ungrounded = [r.rule_id for r in rule_set.included_rules if not r.grounded]
+    if ungrounded:
+        grounding_issues.append(
+            f"Rules that failed source verification, not counted in the overall result: {ungrounded}"
+        )
 
     return Report(
         rule_set_key=rule_set.cache_key,
+        selection_key=rule_set.selection_key,
+        prompt_version=prompt.version,
         ad_sha256=sha256_text(ad_text),
         model_name=client.model_name,
         scope_assessment=output.scope_assessment,
+        overall=assess_overall(
+            output.scope_assessment,
+            findings,
+            execution_issues=execution_issues,
+            grounding_issues=grounding_issues,
+            ungrounded_rule_ids=ungrounded,
+            excluded_rule_ids=[r.rule_id for r in rule_set.rules if not r.included],
+        ),
         findings=findings,
-        coverage_issues=issues,
+        execution_issues=execution_issues,
+        grounding_issues=grounding_issues,
     )

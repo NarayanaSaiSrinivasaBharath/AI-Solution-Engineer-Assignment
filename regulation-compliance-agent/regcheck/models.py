@@ -16,6 +16,7 @@ not prove a rule is a correct reading of the regulation. Semantic checks
 
 from __future__ import annotations
 
+import hashlib
 from datetime import datetime, timezone
 from typing import Literal, Optional
 
@@ -23,7 +24,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 # Bump whenever a model below changes shape. Part of the rule-set cache key,
 # because a schema change can change what extraction produces.
-SCHEMA_VERSION = "1"
+SCHEMA_VERSION = "2"
 
 ProvisionType = Literal["R", "G"]  # R = binding rule, G = guidance
 
@@ -84,8 +85,17 @@ class Rule(ExtractedRule):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
     rule_id: str = Field(pattern=r"^R\d{2,3}$")  # assigned by code, not the model
-    quote_verified: bool = False  # set by verify step
+    # provision_type above is the source's own label whenever the cited provision exists there;
+    # the model's label is only a claim, and a mismatch is recorded in verification_issues.
+    quote_verified: bool = False  # quote appears in the source
+    provision_verified: bool = False  # ...and in the provision the model cited
+    verification_issues: list[str] = Field(default_factory=list)
     included: bool = True  # human reviewer can exclude a rule
+
+    @property
+    def grounded(self) -> bool:
+        """Quote, provision and R/G label all match the source."""
+        return self.quote_verified and self.provision_verified and not self.verification_issues
 
 
 class RuleSet(BaseModel):
@@ -115,6 +125,16 @@ class RuleSet(BaseModel):
     @property
     def included_rules(self) -> list[Rule]:
         return [r for r in self.rules if r.included]
+
+    @property
+    def selection_key(self) -> str:
+        """Identifies the exact rules a check would use.
+
+        ``cache_key`` covers how rules were produced, not which ones the reviewer ticked, so a
+        report must be tied to this key to notice a changed selection or a re-extraction.
+        """
+        content = "".join(r.model_dump_json() for r in self.included_rules)
+        return hashlib.sha256(f"{self.cache_key}|{content}".encode("utf-8")).hexdigest()
 
 
 def make_cache_key(
@@ -167,13 +187,46 @@ class Finding(BaseModel):
     missing_information: Optional[str] = None
 
 
+OverallOutcome = Literal[
+    "out_of_scope",
+    "concerns_identified",
+    "incomplete",
+    "scope_unclear",
+    "needs_review",
+    "no_concerns_identified",
+]
+
+
+class OverallAssessment(BaseModel):
+    """Set by code (``regcheck.assess``), never by the model."""
+
+    outcome: OverallOutcome
+    reasons: list[str] = Field(default_factory=list)
+
+
 class Report(BaseModel):
     rule_set_key: str
+    selection_key: str
+    prompt_version: str
     ad_sha256: str
     model_name: str
     scope_assessment: Optional[ScopeAssessment]
+    overall: OverallAssessment
     findings: list[Finding]
-    coverage_issues: list[str] = Field(
+    # Kept apart on purpose: a technical failure says nothing about the copy.
+    execution_issues: list[str] = Field(
         default_factory=list,
-        description="Problems found by the coverage check (missing/duplicate/unknown rule IDs)",
+        description="The run did not work as intended (missing/duplicate/unknown rule IDs)",
     )
+    grounding_issues: list[str] = Field(
+        default_factory=list,
+        description="A rule or evidence quote could not be matched to its original text",
+    )
+
+    @property
+    def regulatory_findings(self) -> list[Finding]:
+        return [f for f in self.findings if f.status != "evaluation_failed"]
+
+    @property
+    def failed_findings(self) -> list[Finding]:
+        return [f for f in self.findings if f.status == "evaluation_failed"]

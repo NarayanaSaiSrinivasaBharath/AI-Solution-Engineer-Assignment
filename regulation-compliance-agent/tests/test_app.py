@@ -5,6 +5,8 @@ from pathlib import Path
 import streamlit as st
 from streamlit.testing.v1 import AppTest
 
+from regcheck.models import EvidenceCheck
+
 APP = str(Path(__file__).resolve().parent.parent / "app.py")
 
 
@@ -153,3 +155,21 @@ def test_how_it_works_shows_prompts(monkeypatch):
 def test_missing_key_shows_config_error(monkeypatch):
     at = _app(monkeypatch, provider="anthropic")
     assert "ANTHROPIC_API_KEY" in _texts(at.error)
+
+
+def test_ad_quotes_are_labelled_without_a_pass_mark(monkeypatch):
+    at = _checked_app(monkeypatch)
+    report = at.session_state["report"].model_copy(deep=True)
+    finding = report.findings[0]
+    finding.status = "potential_concern"
+    finding.evidence = [
+        EvidenceCheck(quote="words in the ad", verified=True),
+        EvidenceCheck(quote="invented words", verified=False),
+    ]
+    at.session_state["report"] = report
+    at.switch_page("views/results.py").run()
+    assert not at.exception
+    blocks = [m.value for m in at.markdown]
+    assert any(b.startswith("**Quoted from the ad:**") and "words in the ad" in b and "invented" not in b for b in blocks)
+    assert any("not found in the ad" in b and "invented words" in b for b in blocks)
+    assert "✅" not in " ".join(blocks)

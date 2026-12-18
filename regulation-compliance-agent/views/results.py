@@ -77,8 +77,11 @@ rules_by_id = {r.rule_id: r for r in rule_set.rules}
 def show_finding(finding) -> None:
     rule = rules_by_id.get(finding.rule_id)
     st.markdown(f"**Reasoning:** {plain(finding.reasoning)}")
-    for ev in finding.evidence:
-        st.markdown(f"- {'✅' if ev.verified else '❌ not found in copy'} “{plain(ev.quote)}”")
+    # No tick on a verified quote: under a red heading it reads as "passed the rule".
+    for label, verified in (("Quoted from the ad:", True), ("⚠️ Quoted by the model, but not found in the ad:", False)):
+        quotes = [f"- “{plain(ev.quote)}”" for ev in finding.evidence if ev.verified == verified]
+        if quotes:
+            st.markdown("\n".join([f"**{label}**", "", *quotes]))
     if finding.missing_information:
         st.markdown(f"**Missing information:** {plain(finding.missing_information)}")
     if rule:

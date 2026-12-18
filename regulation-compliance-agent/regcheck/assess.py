@@ -69,7 +69,10 @@ def assess_overall(
     if grounding_issues:
         reasons.append("Some rules or evidence quotes failed verification. They are listed with the results.")
     if excluded_rule_ids:
-        reasons.append(f"Rules excluded by the reviewer: {', '.join(excluded_rule_ids)}.")
+        reasons.append(
+            f"Partial assessment: the reviewer excluded {len(excluded_rule_ids)} rule(s), which were not "
+            f"evaluated: {', '.join(excluded_rule_ids)}."
+        )
     if unreviewed_provisions:
         reasons.append(
             f"{len(unreviewed_provisions)} provision(s) of the source gave no rule and have not been "

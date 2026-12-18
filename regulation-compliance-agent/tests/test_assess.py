@@ -115,3 +115,10 @@ def test_only_a_reassuring_result_comes_without_reasons(covers, statuses):
         problems = {name: ["x"] for name, on in zip(PROBLEMS, flags) if on}
         result = _assess(covers, *statuses, **problems)
         assert bool(result.reasons) == (result.outcome != "no_concerns_identified")
+
+
+@pytest.mark.parametrize("covers", ["yes", "partly", "no", "unclear"])
+def test_excluded_rules_always_make_it_partial_and_never_reassuring(covers):
+    result = _assess(covers, "no_concern_identified", excluded=["R02"])
+    assert result.outcome != "no_concerns_identified"
+    assert any(r.startswith("Partial assessment") and "R02" in r for r in result.reasons)

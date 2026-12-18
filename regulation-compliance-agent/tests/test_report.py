@@ -90,3 +90,11 @@ def test_report_shows_a_doubtful_not_applicable(rule_set, report):
     report.findings[0].applicability_issue = "the copy mentions <interest>"
     page = build_report_html(report, rule_set, AD, fixture=False)
     assert "Decide whether this rule applies" in page and "&lt;interest&gt;" in page
+
+
+def test_report_with_excluded_rules_is_labelled_partial(rule_set):
+    assert "Partial assessment" not in build_report_html(evaluate_ad(FakeLLM.from_dir(), rule_set, AD), rule_set, AD, fixture=False)
+    rule_set.rules[2].included = False
+    page = build_report_html(evaluate_ad(FakeLLM.from_dir(), rule_set, AD), rule_set, AD, fixture=False)
+    assert "<h2>Partial assessment: " in page and "<h2>Overall" not in page
+    assert "Rules excluded by the reviewer, not evaluated" in page and "R03 · " in page

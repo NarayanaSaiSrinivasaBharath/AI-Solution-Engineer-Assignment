@@ -19,6 +19,11 @@ if rule_set is None:
 
 active = rule_set.included_rules
 st.write(f"The copy will be checked against **{len(active)}** active rule(s).")
+if rule_set.excluded_rules and active:
+    st.warning(
+        f"{len(rule_set.excluded_rules)} of {len(rule_set.rules)} rules are excluded, so the result will be a "
+        "**partial assessment**. Tick them on the Rules page for a full check."
+    )
 
 first_example = FIXTURE_AD if is_fixture(client) else next(iter(EXAMPLE_ADS))
 st.session_state.setdefault("ad_text", EXAMPLE_ADS[first_example])

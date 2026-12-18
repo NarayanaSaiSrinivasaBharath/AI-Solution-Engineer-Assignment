@@ -90,7 +90,10 @@ edited = st.data_editor(
 for rule, use in zip(rule_set.rules, edited["Use"]):
     rule.included = bool(use)
 sidebar_status(client)  # after the edits above, so the active-rule count is current
-st.caption("Untick **Use** to exclude a rule from the check.")
+st.caption(
+    "Every rule is checked unless you untick **Use**. Excluding any rule makes the result a partial assessment. "
+    "There is no need to exclude rules that do not apply: the check marks them as not applicable and says why."
+)
 
 if rule_set.gaps:
     st.subheader(f"Provisions without a rule ({len(rule_set.gaps)})")

@@ -113,6 +113,14 @@ def _contradiction(raw: LLMFinding) -> Optional[str]:
     return None
 
 
+# "This rule does not apply here." only repeats the status. "No overdraft is mentioned." is a reason.
+_ONLY_REPEATS_NOT_APPLICABLE = re.compile(
+    r"(?:(?:this|the|it|rule|guidance|provision|is|was)\s+)*"
+    r"(?:n/?a|not applicable|not relevant|irrelevant|(?:does not|doesn't|do not) (?:apply|concern))"
+    r"(?:\s+(?:here|to|for|in|this|the|marketing|copy|ad|advert|case|text))*"
+)
+
+
 def _checked_finding(raw: LLMFinding, ad_text: str) -> tuple[Finding, list[str], list[str]]:
     """Turn the model's finding into ours. Returns (finding, execution issues, grounding issues)."""
     rule_id, label = raw.rule_id, raw.status.replace("_", " ")
@@ -145,8 +153,11 @@ def _checked_finding(raw: LLMFinding, ad_text: str) -> tuple[Finding, list[str],
         reasoning=raw.reasoning,
         missing_information=raw.missing_information,
     )
-    if raw.status == "not_applicable" and (doubt := _contradiction(raw)):
-        finding.applicability_issue = f"the model {doubt}"
+    if raw.status == "not_applicable":
+        if doubt := _contradiction(raw):
+            finding.applicability_issue = f"the model {doubt}"
+        elif _ONLY_REPEATS_NOT_APPLICABLE.fullmatch(" ".join(raw.reasoning.lower().split()).strip(" .")):
+            finding.applicability_issue = "the model did not explain why the rule does not apply"
     if problem or contradiction:
         why = " and ".join(filter(None, (contradiction and f"the model {contradiction}", problem)))
         finding.status = "evaluation_failed"
@@ -177,7 +188,7 @@ def overall_for(
         execution_issues=execution_issues,
         grounding_issues=grounding_issues,
         ungrounded_rule_ids=[r.rule_id for r in rule_set.included_rules if not r.grounded],
-        excluded_rule_ids=[r.rule_id for r in rule_set.rules if not r.included],
+        excluded_rule_ids=[r.rule_id for r in rule_set.excluded_rules],
         unreviewed_provisions=rule_set.unreviewed_gaps,
     )
 

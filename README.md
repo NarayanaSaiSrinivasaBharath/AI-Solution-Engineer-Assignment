@@ -31,9 +31,10 @@ With `LLM_PROVIDER=anthropic`, a missing or invalid API key is reported as an er
 - Displays each rule with provision type, requirement, test question, applicability and source quote.
 - Verifies each rule's citation in code: the quote is in the source, it is in the cited provision and paragraph, and the rule/guidance (R/G) label matches the source.
 - Lists every provision of the source that gave no rule, with the model's reason if it gave one. Until a person has reviewed them, the result cannot be "No concerns identified".
-- Evaluates marketing copy against every selected rule and shows the status, reasoning, evidence and missing information for each finding.
+- Evaluates marketing copy against **every extracted rule by default** and shows the status, reasoning, evidence and missing information for each finding. A rule that does not apply is still listed, as "not applicable" with the reason. Nothing is skipped silently.
+- Labels a check as a **partial assessment** if the reviewer excluded any rule, and lists the rules that were not evaluated. A partial assessment can never end as "No concerns identified".
 - Verifies that evidence quotes are meaningful and really appear in the marketing copy. "No concern" without such a quote is rejected.
-- Compares each "not applicable" with the source and the copy. A doubtful one is left for a person to decide and blocks a "No concerns identified" result.
+- Compares each "not applicable" with the source and the copy. A doubtful one, or one without a reason, is left for a person to decide and blocks a "No concerns identified" result.
 - Gives one overall assessment, decided by code from the scope, findings and checks. Copy judged out of scope is never given a reassuring result.
 - Keeps technical failures (a missing, contradictory or unsupported finding becomes `evaluation_failed`) apart from regulatory findings.
 - Withholds earlier results when the selected rules change.
@@ -96,10 +97,10 @@ Rules that failed source verification are shown but do not count towards this re
 | Potential concerns identified | At least one rule raised a concern. |
 | Incomplete | At least one rule has no usable finding: it was missing, contradictory or not supported by acceptable evidence. |
 | Scope unclear | It is unclear whether the source covers the product, or it covers only part of what is advertised. |
-| Human review needed | Something could not be judged or verified (for example a rejected quote), a "not applicable" answer looks doubtful, no rule applied, the reviewer excluded a rule, or provisions without a rule have not been reviewed. |
+| Human review needed | Something could not be judged or verified (for example a rejected quote), a "not applicable" answer looks doubtful, no rule applied, the reviewer excluded a rule (a partial assessment), or provisions without a rule have not been reviewed. |
 | No concerns identified | None of the above. This is still not a clearance. |
 
-Every result except the last comes with the reasons for it.
+Every result except the last comes with the reasons for it. If the reviewer excluded rules, the headline starts with "Partial assessment" instead of "Overall".
 
 **Why a careful advert can still need human review.** BCOBS 2.3.1R(2) and 2.3.1AR(2) require copy to be accurate. The app sees only the copy. It can tell that "our fee is £2.49" is clear, but not that it is true: that needs the firm's price list, and "most transfers arrive within a day" needs its payment data. So the accuracy rule normally ends as "insufficient evidence", the finding says what proof is missing, and the overall result is "Human review needed". This does not mean that something is wrong with the copy. It means that a person with the evidence has to finish the check. Calling the copy fine without that proof would be a false assurance.
 

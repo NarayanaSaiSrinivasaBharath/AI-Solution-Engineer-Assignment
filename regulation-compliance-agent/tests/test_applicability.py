@@ -50,7 +50,7 @@ def _run(not_applicable=NOT_APPLICABLE, ad=AD, covers="yes", changes=None):
         {
             "rule_id": rule_id,
             "marketing_evidence": [] if rule_id in not_applicable else [" ".join(ad.split()[:3])],
-            "reasoning": "Does not concern this copy." if rule_id in not_applicable else "Consistent with the rule.",
+            "reasoning": "The copy does not mention this." if rule_id in not_applicable else "Consistent with the rule.",
             "missing_information": None,
             "status": "not_applicable" if rule_id in not_applicable else "no_concern_identified",
             **(changes or {}).get(rule_id, {}),
@@ -131,3 +131,14 @@ def test_doubtful_applicability_does_not_hide_a_concern():
     report = _run(NOT_APPLICABLE | {"R09"}, changes={"R01": {"status": "potential_concern"}})
     assert report.overall.outcome == "concerns_identified"
     assert any("may apply" in r for r in report.overall.reasons)
+
+
+@pytest.mark.parametrize("reasoning", ["N/A", "Not applicable.", "This rule does not apply to this copy.", "Not relevant here."])
+def test_not_applicable_without_a_reason_needs_a_person(reasoning):
+    report = _run(changes={"R04": {"reasoning": reasoning}})
+    assert _flagged(report) == {"R04"} and report.overall.outcome == "needs_review"
+
+
+@pytest.mark.parametrize("reasoning", ["No overdraft is mentioned.", "Does not apply, because no overdraft is offered."])
+def test_a_short_reason_is_still_a_reason(reasoning):
+    assert _flagged(_run(changes={"R04": {"reasoning": reasoning}})) == set()

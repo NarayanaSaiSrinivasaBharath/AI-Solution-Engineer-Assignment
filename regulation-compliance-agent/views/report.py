@@ -7,7 +7,7 @@ from typing import Optional
 
 from regcheck.assess import next_steps
 from regcheck.models import Finding, Report, Rule, RuleSet
-from views.common import OUTCOME_DISPLAY, STATUS_LABEL, STATUS_SHORT, highlight
+from views.common import STATUS_LABEL, STATUS_SHORT, headline, highlight
 
 _STYLE = """
 body{font:16px/1.5 system-ui,sans-serif;color:#222;max-width:820px;margin:2rem auto;padding:0 1rem}
@@ -41,6 +41,8 @@ def _finding(finding: Finding, rule: Optional[Rule]) -> str:
         parts.append(_line("Decide whether this rule applies", f"{finding.applicability_issue}."))
     if finding.missing_information:
         parts.append(_line("Missing information", finding.missing_information))
+    if rule and finding.status == "not_applicable":
+        parts.append(_line("The rule applies when", rule.applies_when))
     if rule:
         parts.append(_line("FCA source text", rule.source_quote))
         if not rule.grounded:
@@ -57,7 +59,7 @@ def build_report_html(report: Report, rule_set: RuleSet, ad_text: str, *, fixtur
             "<p class='notice'><strong>SAMPLE OUTPUT.</strong> No AI model was called. "
             "These findings are hand-written and unrelated to the copy.</p>"
         )
-    parts.append(f"<h2>Overall: {escape(OUTCOME_DISPLAY[report.overall.outcome][1])}</h2>")
+    parts.append(f"<h2>{escape(headline(report, rule_set))}</h2>")
     parts.append(_list(report.overall.reasons))
     parts.append(f"<h3>Suggested next step</h3>{_list(next_steps(report))}")
     if scope := report.scope_assessment:
@@ -80,6 +82,10 @@ def build_report_html(report: Report, rule_set: RuleSet, ad_text: str, *, fixtur
         if group:
             parts.append(f"<h3>{STATUS_LABEL[status]} ({len(group)})</h3>")
             parts += [_finding(f, rules.get(f.rule_id)) for f in group]
+
+    if rule_set.excluded_rules:
+        excluded = [f"{r.rule_id} · {r.provision_id}: {r.requirement}" for r in rule_set.excluded_rules]
+        parts.append(f"<h2>Rules excluded by the reviewer, not evaluated</h2>{_list(excluded)}")
 
     if rule_set.unreviewed_gaps:
         parts.append(f"<h2>Provisions without a rule, not yet reviewed</h2>{_list(rule_set.unreviewed_gaps)}")

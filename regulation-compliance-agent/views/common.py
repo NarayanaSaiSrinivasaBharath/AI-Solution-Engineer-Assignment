@@ -63,6 +63,15 @@ EXAMPLE_ADS = {
 FIXTURE_AD = "Payments: absolute claims"
 
 
+PARTIAL = "Partial assessment"
+
+
+def headline(report: Report, rule_set: RuleSet) -> str:
+    """The overall result in words, labelled when the reviewer left rules out."""
+    text = OUTCOME_DISPLAY[report.overall.outcome][1]
+    return f"{PARTIAL}: {text[0].lower()}{text[1:]}" if rule_set.excluded_rules else f"Overall: {text}"
+
+
 def plain(text: str) -> str:
     """Escape text from the ad or the model so Streamlit shows it literally.
 

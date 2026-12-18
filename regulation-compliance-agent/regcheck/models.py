@@ -147,6 +147,11 @@ class RuleSet(BaseModel):
         return [r for r in self.rules if r.included]
 
     @property
+    def excluded_rules(self) -> list[Rule]:
+        """Not evaluated, by the reviewer's choice. Any at all makes a check a partial assessment."""
+        return [r for r in self.rules if not r.included]
+
+    @property
     def unreviewed_gaps(self) -> list[str]:
         return [g.reference for g in self.gaps if not g.reviewed]
 

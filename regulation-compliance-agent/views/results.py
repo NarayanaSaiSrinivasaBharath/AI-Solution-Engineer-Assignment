@@ -12,6 +12,7 @@ from views.common import (
     current_report,
     current_rule_set,
     get_llm,
+    headline,
     highlight,
     is_fixture,
     page_header,
@@ -41,8 +42,8 @@ if is_fixture(client):
     st.warning("FIXTURE OUTPUT: these findings are canned and unrelated to the copy.")
 
 # ---- summary ----------------------------------------------------------------
-show_box, headline = OUTCOME_DISPLAY[report.overall.outcome]
-show_box("\n".join([f"**Overall: {headline}**", "", *(f"- {r}" for r in report.overall.reasons)]))
+show_box = OUTCOME_DISPLAY[report.overall.outcome][0]
+show_box("\n".join([f"**{headline(report, rule_set)}**", "", *(f"- {r}" for r in report.overall.reasons)]))
 
 with st.container(border=True):
     st.markdown("\n".join(["**Suggested next step**", "", *(f"- {step}" for step in next_steps(report))]))
@@ -104,6 +105,8 @@ def show_finding(finding) -> None:
     if rule:
         st.markdown(f"**Rule:** {plain(rule.requirement)}")
         st.markdown(f"**Test question:** {plain(rule.test_question)}")
+        if finding.status == "not_applicable":
+            st.markdown(f"**The rule applies when:** {plain(rule.applies_when)}")
     if rule and not rule.grounded:
         st.caption("⚠️ This rule failed source verification: " + plain("; ".join(rule.verification_issues)))
 
@@ -121,15 +124,15 @@ for status in STATUS_SHORT:
     if not group:
         continue
     label = f"{STATUS_LABEL[status]} ({len(group)})"
-    if status == "not_applicable":  # usually the longest group and the least useful: one row
-        with st.expander(label, expanded=any(f.applicability_issue for f in group)):
-            for finding in group:
-                st.markdown(f"##### {reference(finding)}")
-                show_finding(finding)
-        continue
     st.subheader(label)
     for finding in group:
         rule = rules_by_id.get(finding.rule_id)
         title = f"{plain(shorten(rule.requirement, 55))} · {reference(finding)}" if rule else reference(finding)
-        with st.expander(title, expanded=status in ("potential_concern", "evaluation_failed")):
+        needs_attention = status in ("potential_concern", "evaluation_failed") or finding.applicability_issue
+        with st.expander(title, expanded=bool(needs_attention)):
             show_finding(finding)
+
+if rule_set.excluded_rules:
+    st.subheader(f"🚫 Excluded by the reviewer, not evaluated ({len(rule_set.excluded_rules)})")
+    for rule in rule_set.excluded_rules:
+        st.markdown(f"- {rule.rule_id} · {plain(rule.provision_id)}: {plain(rule.requirement)}")

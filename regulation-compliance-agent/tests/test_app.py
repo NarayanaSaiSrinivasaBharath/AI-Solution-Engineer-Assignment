@@ -61,10 +61,11 @@ def test_findings_are_grouped_with_concerns_first_and_every_rule_shown(monkeypat
     assert not at.exception
     groups = [s.value for s in at.subheader if s.value.endswith("(1)")]
     assert ["Potential concern" in groups[0], "No concern" in groups[1]] == [True, True]
+    assert "Not applicable" in groups[2]
     concern = next(e for e in at.expander if "R03" in e.label)
     assert concern.proto.expanded
-    assert "Not applicable (1)" in at.expander[-1].label and not at.expander[-1].proto.expanded
-    assert "R01" in _texts(at.expander[-1].markdown)  # still there, one click away
+    skipped = next(e for e in at.expander if "R01" in e.label)  # a row of its own, like any other
+    assert "Reasoning" in _texts(skipped.markdown) and "The rule applies when" in _texts(skipped.markdown)
 
 
 def test_unverified_rule_is_marked_in_its_finding_heading(monkeypatch):
@@ -254,5 +255,28 @@ def test_doubtful_not_applicable_is_explained_and_not_hidden(monkeypatch):
     at.session_state["report"] = report
     at.switch_page("views/results.py").run()
     assert not at.exception
-    group = next(e for e in at.expander if "Not applicable" in e.label)
-    assert group.proto.expanded and "Decide whether this rule applies" in _texts(group.markdown)
+    row = next(e for e in at.expander if "R03" in e.label)
+    assert row.proto.expanded and "Decide whether this rule applies" in _texts(row.markdown)
+
+
+def test_every_rule_is_checked_by_default(monkeypatch):
+    at = _checked_app(monkeypatch)
+    rule_set, report = at.session_state["rule_set"], at.session_state["report"]
+    assert all(r.included for r in rule_set.rules)
+    assert [f.rule_id for f in report.findings] == [r.rule_id for r in rule_set.rules]
+    at.switch_page("views/results.py").run()
+    assert "Partial assessment" not in _texts(at.error) and "Excluded" not in _texts(at.subheader)
+
+
+def test_excluding_a_rule_is_labelled_a_partial_assessment(monkeypatch):
+    at = _app(monkeypatch)
+    at.button[0].click().run()
+    _set_included(at, 2, False)
+    at.switch_page("views/check.py").run()
+    assert "partial assessment" in _texts(at.warning)
+    next(b for b in at.button if b.label == "Run check").click().run()
+    at.switch_page("views/results.py").run()
+    assert not at.exception
+    assert "**Partial assessment: potential concerns identified**" in _texts(at.error)
+    assert "Excluded by the reviewer, not evaluated (1)" in _texts(at.subheader)
+    assert any(m.value.startswith("- R03") for m in at.markdown)

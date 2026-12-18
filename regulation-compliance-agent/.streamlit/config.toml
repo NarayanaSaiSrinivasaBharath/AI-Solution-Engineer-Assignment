@@ -1,0 +1,3 @@
+[client]
+# Hides the Deploy button and developer menu, which are not part of this app.
+toolbarMode = "viewer"

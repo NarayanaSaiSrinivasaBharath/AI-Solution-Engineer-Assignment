@@ -30,7 +30,7 @@ if example != st.session_state.get("_example_used"):
 ad_text = st.text_area("Marketing copy (synthetic text only)", key="ad_text", height=160)
 
 if st.button("Run check", type="primary", disabled=not active or not ad_text.strip()):
-    with st.spinner("Checking copy against each rule…"):
+    with st.spinner("Checking the copy against each rule. This usually takes 15 to 35 seconds…", show_time=True):
         try:
             st.session_state["report"] = evaluate_ad(client, rule_set, ad_text)
             st.session_state["report_ad"] = ad_text

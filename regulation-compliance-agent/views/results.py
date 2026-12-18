@@ -7,6 +7,7 @@ import streamlit as st
 from views.common import (
     OUTCOME_DISPLAY,
     STATUS_LABEL,
+    STATUS_SHORT,
     current_report,
     current_rule_set,
     get_llm,
@@ -14,6 +15,7 @@ from views.common import (
     page_header,
     plain,
     report_is_stale,
+    shorten,
     sidebar_status,
 )
 
@@ -40,13 +42,13 @@ show_box, headline = OUTCOME_DISPLAY[report.overall.outcome]
 show_box("\n".join([f"**Overall: {headline}**", "", *(f"- {r}" for r in report.overall.reasons)]))
 
 counts = Counter(f.status for f in report.findings)
-cols = st.columns(len(STATUS_LABEL))
-for col, (status, label) in zip(cols, STATUS_LABEL.items()):
+cols = st.columns(len(STATUS_SHORT))
+for col, (status, label) in zip(cols, STATUS_SHORT.items()):
     col.metric(label, counts.get(status, 0))
 
 scope = report.scope_assessment
 if scope:
-    msg = f"**Scope:** {plain(scope.product_type)}. Source covers it: **{scope.source_covers_product}**. {plain(scope.note)}"
+    msg = f"**Scope:** {plain(scope.product_type.rstrip('.'))}. Source covers it: **{scope.source_covers_product}**. {plain(scope.note)}"
     (st.info if scope.source_covers_product == "yes" else st.warning)(msg)
 
 for title, issues in (
@@ -68,25 +70,46 @@ st.html(f"<div style='padding:0.75rem;border:1px solid #ddd;border-radius:6px;wh
 if ad_text and not any(e.verified for f in report.findings for e in f.evidence):
     st.caption("No quoted evidence could be matched in this copy.")
 
-# ---- findings -----------------------------------------------------------------
-st.subheader("Findings")
-only_issues = st.toggle("Show only concerns and failures", value=False)
+# ---- findings, most important first -------------------------------------------
 rules_by_id = {r.rule_id: r for r in rule_set.rules}
-for finding in report.regulatory_findings + report.failed_findings:
-    if only_issues and finding.status not in ("potential_concern", "evaluation_failed"):
-        continue
+
+
+def show_finding(finding) -> None:
     rule = rules_by_id.get(finding.rule_id)
-    title = f"{STATUS_LABEL[finding.status]} · {finding.rule_id}"
+    st.markdown(f"**Reasoning:** {plain(finding.reasoning)}")
+    for ev in finding.evidence:
+        st.markdown(f"- {'✅' if ev.verified else '❌ not found in copy'} “{plain(ev.quote)}”")
+    if finding.missing_information:
+        st.markdown(f"**Missing information:** {plain(finding.missing_information)}")
     if rule:
-        title += f" · {plain(rule.provision_id)}"
-    with st.expander(title, expanded=finding.status in ("potential_concern", "evaluation_failed")):
-        if rule:
-            st.markdown(f"**Rule:** {plain(rule.requirement)}")
-            st.markdown(f"**Test question:** {plain(rule.test_question)}")
-        st.markdown(f"**Reasoning:** {plain(finding.reasoning)}")
-        for ev in finding.evidence:
-            st.markdown(f"- {'✅' if ev.verified else '❌ not found in copy'} “{plain(ev.quote)}”")
-        if finding.missing_information:
-            st.markdown(f"**Missing information:** {plain(finding.missing_information)}")
-        if rule and not rule.grounded:
-            st.caption("⚠️ This rule failed source verification: " + plain("; ".join(rule.verification_issues)))
+        st.markdown(f"**Rule:** {plain(rule.requirement)}")
+        st.markdown(f"**Test question:** {plain(rule.test_question)}")
+    if rule and not rule.grounded:
+        st.caption("⚠️ This rule failed source verification: " + plain("; ".join(rule.verification_issues)))
+
+
+def reference(finding) -> str:
+    rule = rules_by_id.get(finding.rule_id)
+    if rule is None:
+        return finding.rule_id
+    mark = "" if rule.grounded else " · ⚠️ unverified rule"
+    return f"{finding.rule_id} · {plain(rule.provision_id)}{mark}"
+
+
+for status in STATUS_SHORT:
+    group = [f for f in report.findings if f.status == status]
+    if not group:
+        continue
+    label = f"{STATUS_LABEL[status]} ({len(group)})"
+    if status == "not_applicable":  # usually the longest group and the least useful: one row
+        with st.expander(label):
+            for finding in group:
+                st.markdown(f"##### {reference(finding)}")
+                show_finding(finding)
+        continue
+    st.subheader(label)
+    for finding in group:
+        rule = rules_by_id.get(finding.rule_id)
+        title = f"{plain(shorten(rule.requirement, 55))} · {reference(finding)}" if rule else reference(finding)
+        with st.expander(title, expanded=status in ("potential_concern", "evaluation_failed")):
+            show_finding(finding)

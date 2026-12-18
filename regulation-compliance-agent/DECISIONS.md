@@ -47,6 +47,7 @@ Later entries may refine or replace earlier ones; where they do, the earlier ent
 | 40 | Reject invisible characters; show ad and model text literally (escaped, no Markdown) | Hidden text could carry instructions, and an ad could load a remote image on the results page | Strip them silently | The zero-width joiner stays allowed, because emoji need it |
 | 41 | Strict tool schema with every field required; one call at most; 16,000 output tokens, 120 s timeout, one retry; metadata-only logs | The model rejects forced tool choice. In live runs with strict mode, optional `marketing_evidence` was left out of every finding until it was required | Non-strict schema | Limits such as minimum length are still checked only by Pydantic |
 | 42 | If findings are missing, ask once more for those rules only | In live runs with 22 or more rules the list sometimes ended early (once with 1 of 22) | Report the failure at once | One extra paid call in those cases; still `evaluation_failed` if it does not help |
+| 43 | Results are grouped by status, concerns first; "not applicable" rules share one collapsed section | With 21 to 25 rules, concerns were scattered among rules that did not apply | Rule order with a filter | Findings are no longer in source order |
 
 ## Terminology
 

@@ -37,7 +37,7 @@ def test_full_flow_in_fixture_mode(monkeypatch):
     at.switch_page("views/results.py").run()
     assert not at.exception
     assert "FIXTURE OUTPUT" in _texts(at.warning)
-    assert any("Potential concern" in e.label for e in at.expander)
+    assert "Potential concern" in _texts(at.subheader)
 
 
 def _checked_app(monkeypatch):
@@ -46,6 +46,35 @@ def _checked_app(monkeypatch):
     at.switch_page("views/check.py").run()
     next(b for b in at.button if b.label == "Run check").click().run()
     return at
+
+
+def test_findings_are_grouped_with_concerns_first_and_every_rule_shown(monkeypatch):
+    at = _checked_app(monkeypatch)
+    report = at.session_state["report"].model_copy(deep=True)
+    statuses = ("not_applicable", "no_concern_identified", "potential_concern")
+    for finding, status in zip(report.findings, statuses):
+        finding.status = status
+    at.session_state["report"] = report
+    at.switch_page("views/results.py").run()
+    assert not at.exception
+    groups = [s.value for s in at.subheader if s.value.endswith("(1)")]
+    assert ["Potential concern" in groups[0], "No concern" in groups[1]] == [True, True]
+    concern = next(e for e in at.expander if "R03" in e.label)
+    assert concern.proto.expanded
+    assert "Not applicable (1)" in at.expander[-1].label and not at.expander[-1].proto.expanded
+    assert "R01" in _texts(at.expander[-1].markdown)  # still there, one click away
+
+
+def test_unverified_rule_is_marked_in_its_finding_heading(monkeypatch):
+    at = _app(monkeypatch)
+    at.button[0].click().run()
+    rule_set = at.session_state["rule_set"].model_copy(deep=True)
+    rule_set.rules[0].verification_issues = ["Source quote not found"]
+    at.session_state["rule_set"] = rule_set
+    at.switch_page("views/check.py").run()
+    next(b for b in at.button if b.label == "Run check").click().run()
+    at.switch_page("views/results.py").run()
+    assert any("R01" in e.label and "unverified rule" in e.label for e in at.expander)
 
 
 def _set_included(at, index, value):

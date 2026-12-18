@@ -22,6 +22,15 @@ STATUS_LABEL = {
     "evaluation_failed": "⚠️ Evaluation failed",
 }
 
+# Short labels for the count row, where the full ones are cut off.
+STATUS_SHORT = {
+    "potential_concern": "🔴 Concern",
+    "evaluation_failed": "⚠️ Failed",
+    "insufficient_evidence": "🟡 Insufficient",
+    "no_concern_identified": "🟢 No concern",
+    "not_applicable": "⚪ N/A",
+}
+
 # How each overall outcome is shown: (Streamlit box, headline). Only one is green.
 OUTCOME_DISPLAY = {
     "out_of_scope": (st.error, "Out of scope: this source cannot assess the copy"),
@@ -55,6 +64,14 @@ def plain(text: str) -> str:
     Unescaped, an ad could load a remote image or add links and formatting to the results page.
     """
     return re.sub(r"([!-/:-@\[-`{-~])", r"\\\1", " ".join(text.split()))
+
+
+def shorten(text: str, limit: int) -> str:
+    """The text on one line, cut at a word so it fits in a heading."""
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    return text[:limit].rsplit(" ", 1)[0].rstrip(" ,;:.") + "…"
 
 
 def highlight(text: str, quotes: list[str]) -> str:
